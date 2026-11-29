@@ -825,6 +825,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.imp&&PL[d.imp]&&!plat){plat=d.imp;try{localStorage.setItem("setlists_plat",plat)}catch(x){}importSheet(d.imp)}
   else if(d.pickv!==undefined)pickVersion(+d.pickv);
   else if(d.memocapo)memoCapo();
+  else if(b.id==="forceUp"){location.replace(location.pathname+"?v="+Date.now()+location.hash)}
   else if(b.id==="qrScan")qrStart();
   else if(b.id==="qrStop")qrEnd();
   else if(b.id==="nmHas"){$("nmCode").hidden=false;b.hidden=true;$("nmC").focus()}
@@ -951,7 +952,7 @@ function meSheet(){setTimeout(async()=>{const c=await myCode();const e=$("myCode
   <p class="lbl">Tes groupes</p><div class="chips" style="margin-bottom:14px">${G.length?G.map(g=>`<button data-grp="${esc(g.id)}">${esc(g.name)}</button>`).join(""):`<span class="lbl">Aucun pour l'instant.</span>`}<button id="newGrp">+ Créer un groupe</button></div>
   <button id="myProf" style="width:100%;margin-bottom:14px">Voir mes playlists, comme les autres les voient</button>${ME&&ME.id===ADMIN?`<button id="statsBtn" class="pri" style="width:100%;margin-bottom:14px">Statistiques d'usage</button>`:""}
   <p class="lbl">Tes autres appareils</p><p style="margin:4px 0 8px">Pour retrouver tes listes et tes groupes sur un ordinateur, une tablette ou un autre navigateur, ouvre ce lien dessus, ou entre ton code à la connexion.</p><div class="qrbox" id="qrBox" hidden></div><p class="onlymob"><b>Pour ton ordinateur :</b> ouvre l'appli dessus, tape ton prénom, puis ce code. Un ordinateur ne peut pas scanner de QR code, le code est fait pour ça.</p><div class="codebox"><b id="myCode">······</b><button id="cpLink">Copier le lien</button><button id="waLink">Envoyer par WhatsApp</button></div>
-  <p class="lbl" style="margin-top:14px">Changer de prénom</p><input class="in" id="meIn" maxlength="40" value="${esc(MYNAME)}" aria-label="Prénom"><button class="pri" id="meGo" style="width:100%;margin-top:8px">Enregistrer</button>`)}
+  <p class="lbl verl">Version ${new Date(+APPVER*1000).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · <button class="lnk" id="forceUp">Rechercher une mise à jour</button></p><p class="lbl" style="margin-top:14px">Changer de prénom</p><input class="in" id="meIn" maxlength="40" value="${esc(MYNAME)}" aria-label="Prénom"><button class="pri" id="meGo" style="width:100%;margin-top:8px">Enregistrer</button>`)}
 async function renameMe(n){if(!n)return;MYNAME=n;try{localStorage.setItem("setlists_nom",n)}catch(e){}try{await sb.from("profiles").upsert({id:ME.id,name:n})}catch(e){}meUI();closeSheet();pushAll();route()}
 // ---------- fiches complétées automatiquement (vidéo, tuto, tempo) ----------
 const ENR=new Set();
@@ -1285,7 +1286,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.prof||PR.co);const takeR=r&&(r.prof||r.co)&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.prof||PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795964802";
+const APPVER="1795964843";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
