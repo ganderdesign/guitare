@@ -1677,6 +1677,184 @@
     }
    ],
    "note": "Le refrain « Hip hip » reste sur la même boucle."
+  },
+  {
+   "a": "Low",
+   "t": "Rome (Always in the Dark)",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Low",
+   "t": "Dancing and Fire",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Low",
+   "t": "Poor Sucker",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Low",
+   "t": "Disarray",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Khruangbin",
+   "t": "White Gloves",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Jesse Marchant",
+   "t": "Words Underlined",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Puddle Of Mudd",
+   "t": "The Joker",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Metallica",
+   "t": "Nothing Else Matters",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "David Bowie",
+   "t": "The Man Who Sold the World - 2015 Remaster",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Led Zeppelin",
+   "t": "Stairway to Heaven",
+   "key": "Am",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro / Couplets 1-2",
+     "c": "Am E+ C D F G Am"
+    },
+    {
+     "s": "Couplets suivants",
+     "c": "C G Am | C G F Am"
+    },
+    {
+     "s": "Interlude",
+     "c": "D Dsus2 D Dsus4 | C Cadd9 C"
+    },
+    {
+     "s": "Final",
+     "c": "Am G F G (×7) | F G Am"
+    }
+   ],
+   "note": "Grille simplifiée (enrichissements Fmaj7, G/B omis ; pont non concordant selon les sources). Grille à vérifier en répétition."
+  },
+  {
+   "a": "Elvis Presley",
+   "t": "Don't Be Cruel",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Rock'n'roll"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "D G D Em A D"
+    },
+    {
+     "s": "Refrain",
+     "c": "G A G A D"
+    }
+   ],
+   "note": "Une source note Em7 et A7. Riff d'intro en drop D. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Ricky Nelson",
+   "t": "Lonesome Town",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock'n'roll"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "G Em C D (×2)"
+    },
+    {
+     "s": "Couplet",
+     "c": "G B | C D G Em | C Cm G Em | C D G D"
+    },
+    {
+     "s": "Pont",
+     "c": "C Bm | C D G"
+    },
+    {
+     "s": "Coda",
+     "c": "C Cm G Em | C D G C | G"
+    }
+   ],
+   "note": "Formes de G ; tonalité et capo d'origine non confirmés (une source : B, capo 4). Em parfois noté G7 dans le couplet ; fin de pont incertaine. Grille simplifiée. Grille à vérifier en répétition."
   }
  ]
 }
