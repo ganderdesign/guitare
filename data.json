@@ -1855,6 +1855,232 @@
     }
    ],
    "note": "Formes de G ; tonalité et capo d'origine non confirmés (une source : B, capo 4). Em parfois noté G7 dans le couplet ; fin de pont incertaine. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Creedence Clearwater Revival",
+   "t": "Suzie Q",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E7 (×8)"
+    },
+    {
+     "s": "Couplet",
+     "c": "E7 | A C7 B7 E7"
+    }
+   ],
+   "note": "Tonique notée E ou E7 selon les sources. Longues parties instrumentales sur E7. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Pink Floyd",
+   "t": "Wish You Were Here - 2011 Remaster",
+   "key": "G",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro / riff",
+     "c": "Em7 G Em7 A7sus4 G"
+    }
+   ],
+   "note": "Grille partielle : seul le riff d'intro concorde selon les sources ; couplet et refrain non relevés. Grille à vérifier en répétition."
+  },
+  {
+   "a": "David Bowie",
+   "t": "Ziggy Stardust - 2012 Remaster",
+   "key": "G",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "G Bm C D G Em Am C"
+    },
+    {
+     "s": "Refrain",
+     "c": "Am G F G (×2) | D E"
+    }
+   ],
+   "note": "Grille simplifiée (intro au riff non relevée, accords enrichis omis). Grille à vérifier en répétition."
+  },
+  {
+   "a": "David Bowie",
+   "t": "Starman - 2012 Remaster",
+   "key": "F",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Pop"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Gm F C C7 Ab Bb | Gm F C C7 A G"
+    },
+    {
+     "s": "Refrain",
+     "c": "F Dm Am C C7 (×2)"
+    }
+   ],
+   "note": "Grille partielle : fin de refrain et intro non concordantes selon les sources. Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Beatles",
+   "t": "Sexy Sadie",
+   "key": "G",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Pop"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "C D G F# F D"
+    },
+    {
+     "s": "Couplet",
+     "c": "G F# Bm | C D G F# | C D G F# | F D"
+    },
+    {
+     "s": "Pont",
+     "c": "G Am Bm C"
+    }
+   ],
+   "note": "3e accord du couplet noté Bm ou A#m selon les sources ; fin du pont non relevée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Radiohead",
+   "t": "Karma Police",
+   "key": "Am",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Am D Em G | Am F Em G | Am D G C | Am Bm D"
+    },
+    {
+     "s": "Refrain",
+     "c": "C D G F# (×2) | C D G | Bm C Bm D"
+    },
+    {
+     "s": "Outro",
+     "c": "Bm D G D G D E (×2)"
+    }
+   ],
+   "note": "Grille simplifiée (accords de passage D/F#, C/B omis). Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Cure",
+   "t": "Boys Don't Cry",
+   "key": "A",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "New wave"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro / refrain",
+     "c": "A Bm C#m D D C#m Bm A"
+    },
+    {
+     "s": "Couplet",
+     "c": "A Bm C#m D"
+    }
+   ],
+   "note": "Une source transcrit la chanson un ton et demi plus haut (C). Grille à vérifier en répétition."
+  },
+  {
+   "a": "Steve Miller Band",
+   "t": "The Joker",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro / couplet",
+     "c": "G C D C"
+    },
+    {
+     "s": "Refrain",
+     "c": "G C D C (×3) | G C D Dsus4"
+    }
+   ],
+   "note": "Formes de G ; tonalité d'origine non confirmée (une source : original accordé un ton plus bas). Fin de refrain parfois notée D7. Grille à vérifier en répétition."
+  },
+  {
+   "a": "ZZ Top",
+   "t": "Tush",
+   "key": "G",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Blues"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet (blues 12 mesures)",
+     "c": "G | C | G | D C | G"
+    }
+   ],
+   "note": "Grille simplifiée : le morceau repose sur un riff shuffle en G. Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Beatles",
+   "t": "Blackbird",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "Lenny Kravitz",
+   "t": "Sister",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
+  },
+  {
+   "a": "John Mayer",
+   "t": "Gravity",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
   }
  ]
 }
