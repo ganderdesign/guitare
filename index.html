@@ -144,7 +144,7 @@ textarea.in{min-height:110px}
 .lime{background:linear-gradient(172deg,#ff9b22 0%,#ff7a24 70%,#ff6a3a 100%)}.pink{background:linear-gradient(172deg,#f5899c 0%,#f8a196 100%)}.mint{background:radial-gradient(140% 75% at 50% 118%,rgba(255,112,72,.85) 0%,rgba(247,137,150,.45) 32%,rgba(198,209,212,0) 62%),#c6d1d4}.blue{background:radial-gradient(140% 70% at 50% 120%,rgba(255,170,110,.45) 0%,rgba(242,239,233,0) 60%),#f2efe9}.sage{background:radial-gradient(140% 75% at 50% 118%,rgba(222,236,120,.9) 0%,rgba(176,206,150,.5) 34%,rgba(184,204,182,0) 64%),#b9ccb6}
 #vers button.avail{box-shadow:0 0 0 3px var(--orange,#f08a3c);position:relative}#vers button.avail::after{content:"disponible";position:absolute;top:-9px;right:6px;font-size:10px;background:#f08a3c;color:#fff;padding:1px 6px;border-radius:2px}
 .addrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:18px;border:2px dashed rgba(242,239,233,.4);color:#f2efe9;margin-top:6px;border-radius:3px;cursor:pointer;font-weight:700;font-size:18px}.addrow .num{font-size:26px;width:44px;text-align:center}.addrow:hover{background:rgba(255,138,30,.18);border-color:var(--lime)}
-.logo{transition:background .15s,color .15s,border-color .15s;cursor:pointer}body.sub .logo{background:var(--lime);border-color:var(--lime);color:#fff}.logo:hover,.logo:focus-visible{background:var(--lime);border-color:var(--lime);color:#fff}body.sub .logo:hover{background:var(--ink);border-color:var(--ink)}
+.logo{transition:background .15s,color .15s,border-color .15s;cursor:pointer}.logo:hover,.logo:focus-visible{background:var(--lime);border-color:var(--lime);color:#fff}
 </style>
 </head>
 <body>
@@ -501,6 +501,7 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
     <section class="b mint" style="--tab:60%"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Grille d'accords</h3><p>Change le capo : la grille suit.</p></div></div>
       <div class="stepper"><button id="cm" aria-label="Capo moins">−</button><span id="capoV"></span><button id="cp" aria-label="Capo plus">+</button></div>
       <div class="stepper"><button id="tm" aria-label="Baisser la tonalité">−</button><span id="keyV"></span><button id="tp" aria-label="Monter la tonalité">+</button></div>
+      <button id="gReset" hidden style="width:100%;margin-top:8px">↺ Revenir à la tonalité et au capo d'origine</button>
       <div id="grid" style="margin-top:12px"></div></section>
     <section class="b pink" style="--tab:25%"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Métronome</h3><p>Bip ou batterie</p></div></div>
       <div class="bpm"><span id="bpmV"></span><small> bpm</small></div><div class="beats" id="beats"></div>
@@ -513,7 +514,7 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
 function versHint(){const s=cur;if(!s)return;const vs=s.versions||[];document.querySelectorAll("#vers [data-v]").forEach(x=>{const v=vs[+x.dataset.v];x.classList.toggle("avail",!!v&&v.capo!=null&&v.capo===capo&&!x.classList.contains("on"))});
   const h=$("versHint");if(!h)return;const i=vs.findIndex(v=>v.capo!=null&&v.capo===capo);const onI=[...document.querySelectorAll("#vers [data-v]")].findIndex(x=>x.classList.contains("on"));
   h.innerHTML=i>=0&&i===onI?"":i>=0?`<button data-v="${i}" class="pri" style="width:100%;margin-top:8px">Vidéo disponible ${capo?"avec capo "+capo:"sans capo"} : l'afficher</button>`:(capo!==(s.capo||0)?`<p class="lbl" style="margin:8px 0 0">Pas encore de vidéo ${capo?"avec capo "+capo:"sans capo"}.</p>`:"")}
-function drawGrid(){setTimeout(versHint,0);const s=cur;const n=(s.capo||0)-capo+shift;if(!(s.grid||[]).length){$("grid").innerHTML=`<p class="lbl">Pas encore de grille. Une ligne par partie, par exemple « Couplet: G D Em C ».</p><textarea class="in" id="gT" rows="5" placeholder="Intro: G D\nCouplet: G D Em C\nRefrain: C G D"></textarea><button class="pri" id="gGo" style="width:100%;margin-top:8px">Enregistrer la grille</button>`;$("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";$("keyV").textContent="Tonalité : à préciser";return}
+function drawGrid(){setTimeout(versHint,0);const s=cur;{const r=$("gReset");if(r)r.hidden=!(shift||capo!==(s.capo||0))}const n=(s.capo||0)-capo+shift;if(!(s.grid||[]).length){$("grid").innerHTML=`<p class="lbl">Pas encore de grille. Une ligne par partie, par exemple « Couplet: G D Em C ».</p><textarea class="in" id="gT" rows="5" placeholder="Intro: G D\nCouplet: G D Em C\nRefrain: C G D"></textarea><button class="pri" id="gGo" style="width:100%;margin-top:8px">Enregistrer la grille</button>`;$("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";$("keyV").textContent="Tonalité : à préciser";return}
   $("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";
   const kr=(s.key||"").match(/^([A-G][#b]?)(m?)/);$("keyV").textContent=kr?`Tonalité ${tr(kr[1],shift)}${kr[2]}${shift?"":" (origine)"}`:(shift?`Tonalité ${shift>0?"+":""}${shift}`:"Tonalité d'origine");
   const uniq=[...new Set(s.grid.flatMap(g=>g.c.split(/\s+/).map(t=>tr(t,n)).filter(Boolean)))];
@@ -605,6 +606,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="la")P(p=>{loopA=p.getCurrentTime();b.textContent="A "+fmt(loopA);b.classList.add("on")});
   else if(b.id==="lb")P(p=>{if(loopA==null)return;loopB=p.getCurrentTime();if(loopB<=loopA){loopB=null;return}b.textContent="B "+fmt(loopB);b.classList.add("on");p.seekTo(loopA,true)});
   else if(b.id==="lx"){loopA=loopB=null;$("la").textContent="Début A";$("lb").textContent="Fin B";$("la").classList.remove("on");$("lb").classList.remove("on")}
+  else if(b.id==="gReset"&&cur){capo=cur.capo||0;shift=0;drawGrid()}
   else if(b.id==="cm"&&capo>0){capo--;drawGrid()}else if(b.id==="cp"&&capo<9){capo++;drawGrid()}
   else if(b.id==="tm"&&shift>-6){shift--;drawGrid()}else if(b.id==="tp"&&shift<6){shift++;drawGrid()}
   else if(b.id==="mp")on?stopMet():startMet();
