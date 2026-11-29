@@ -488,6 +488,7 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
       <p class="lbl">Tonalité de la vidéo</p>
       <button id="pitchHelp" style="width:100%">Changer la tonalité de la vidéo (Transpose)</button>
     </section>
+    ${ampBento(s)}
     <section class="b sand" id="audioBox"></section>
   </div><div>
     <section class="b mint" style="--tab:60%"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Grille d'accords</h3><p>Change le capo : la grille suit.</p></div></div>
@@ -499,7 +500,6 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
       <div class="r3"><button id="m5" aria-label="Moins 5 bpm">−5</button><button class="pri ic" id="mp">${ICO.play} Démarrer</button><button id="p5" aria-label="Plus 5 bpm">+5</button></div>
       <select id="mode" aria-label="Son du métronome"><option value="click">Bip</option><option value="rock">Batterie · rock</option><option value="ballade">Batterie · ballade</option><option value="shuffle">Batterie · shuffle</option><option value="funk">Batterie · funk</option></select>
     </section>
-    ${ampBento(s)}
   </div></div>`;
   met.bpm=s.bpm||80;met.sig=s.sig||4;met.mode=s.sig==6?"click":(s.groove||"click");$("mode").value=met.mode;$("mode").disabled=s.sig==6;
   drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);V.dataset.song=id;auInit(id);scrollTo(0,0)}
