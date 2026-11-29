@@ -1,0 +1,7 @@
+Logos officiels des plateformes pour Setlists (un fichier SVG par plateforme, icône carrée ou ronde de préférence) :
+  spotify.svg   — Spotify : https://developer.spotify.com/design/ (ou newsroom.spotify.com/media-kit/logo-and-brand-assets/)
+  deezer.svg    — Deezer : kit presse Deezer (newsroom-deezer.com)
+  apple.svg     — Apple Music : https://artists.apple.com/support/1117-apple-music-marketing-tools
+  ytm.svg       — YouTube Music : https://www.youtube.com/howyoutubeworks/resources/brand-resources/
+  youtube.svg   — YouTube : même page
+Tant qu'un fichier manque, l'appli affiche le nom de la plateforme à la place.
