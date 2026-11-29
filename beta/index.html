@@ -285,6 +285,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .cfoot .mosaic{display:grid!important;position:static;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;height:calc(var(--bnf)*.73 + 21px);aspect-ratio:1;width:auto;margin:0}.cfoot .mosaic .mcov{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:1024px){.cfoot{--bnf:clamp(48px,7vw,64px)}}
 @media(max-width:640px){.cfoot{display:contents}.cfoot .mosaic{height:auto;aspect-ratio:auto;grid-template-columns:repeat(2,16px);grid-template-rows:repeat(2,16px)}.cfoot .mosaic .mcov{width:16px;height:16px}}
+.prat .kicker{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top{position:relative;overflow:hidden}header.top>.brand{position:relative;z-index:1}
 header.top.blue{background:radial-gradient(90% 120% at 85% 140%,rgba(255,122,36,.28) 0%,rgba(255,122,36,0) 60%),#121212!important;color:#fff}
 header.top .play,header.top .logo,header.top .back{color:#fff}header.top .logo,header.top .back{border-color:#fff}
@@ -1311,7 +1312,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795966052";
+const APPVER="1795966070";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
