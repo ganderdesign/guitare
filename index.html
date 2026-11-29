@@ -266,6 +266,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .tunstr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}.tunstr button{height:auto!important;min-height:64px!important;flex-direction:column;gap:2px;font-size:17px!important;font-weight:700;white-space:normal}.tunstr small{font-size:11px;opacity:.6;font-weight:400}.tunstr em{font-style:normal;font-size:11px;opacity:.6;font-weight:400}.tunstr button.hit{border-color:#4cd37a;box-shadow:inset 0 0 0 2px #4cd37a}
 @media(max-width:640px){.tunbox{grid-template-columns:1fr}.tunread{text-align:center}}
 .mobsel{display:none}@media(max-width:640px){.mobsel{display:block;width:100%;height:40px;margin:6px 0 10px;padding:0 12px;border:1.5px solid rgba(242,239,233,.45);border-radius:3px;background:#1a1918;color:#f2efe9;font:600 15px "Inter Tight",sans-serif;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#f2efe9 50%),linear-gradient(135deg,#f2efe9 50%,transparent 50%);background-position:calc(100% - 18px) 17px,calc(100% - 13px) 17px;background-size:5px 5px;background-repeat:no-repeat}.chips.fil,.wholists{display:none!important}}
+.qrbox{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:center;margin:6px 0 10px}.qrbox .qrimg{grid-row:1/3;background:#fff;padding:6px;border-radius:3px}.qrbox .qrimg svg{width:100%;height:auto;display:block}.qrbox p{margin:0}@media(max-width:640px){.qrbox{display:none!important}}
 </style>
 </head>
 <body>
@@ -941,10 +942,10 @@ async function joinFlow(code){try{sessionStorage.setItem("setlists_join",code)}c
   if(G.some(g=>g.invite===code)){try{sessionStorage.removeItem("setlists_join")}catch(e){}location.replace("#");return}
   sheet(`<h3 style="font-size:26px;text-transform:uppercase">Rejoindre « ${esc(info.name)} »</h3><p>${info.members} membre${info.members>1?"s":""}. Tu verras les listes partagées dans ce groupe.</p><button class="pri" id="joinGo" data-code="${esc(code)}" style="width:100%">Rejoindre le groupe</button><p class="lbl" id="jMsg"></p>`)}
 async function joinGroup(code){$("joinGo").disabled=true;try{const {error}=await sb.rpc("join_group",{code,who:MYNAME});if(error)throw error;try{sessionStorage.removeItem("setlists_join")}catch(e){}await pull();closeSheet();location.replace("#");route()}catch(e){$("joinGo").disabled=false;$("jMsg").textContent="Impossible de rejoindre le groupe. Réessaie."}}
-function meSheet(){setTimeout(async()=>{const c=await myCode();const e=$("myCode");if(e&&c){e.textContent=c;e.dataset.c=c}},0);sheet(`<h3 style="font-size:26px;text-transform:uppercase">${esc(MYNAME)}</h3>
+function meSheet(){setTimeout(async()=>{const c=await myCode();const e=$("myCode");if(e&&c){e.textContent=c;e.dataset.c=c;qrShow(APPURL+"#me-"+c)}},0);sheet(`<h3 style="font-size:26px;text-transform:uppercase">${esc(MYNAME)}</h3>
   <p class="lbl">Tes groupes</p><div class="chips" style="margin-bottom:14px">${G.length?G.map(g=>`<button data-grp="${esc(g.id)}">${esc(g.name)}</button>`).join(""):`<span class="lbl">Aucun pour l'instant.</span>`}<button id="newGrp">+ Créer un groupe</button></div>
   <button id="myProf" style="width:100%;margin-bottom:14px">Voir mes playlists, comme les autres les voient</button>${ME&&ME.id===ADMIN?`<button id="statsBtn" class="pri" style="width:100%;margin-bottom:14px">Statistiques d'usage</button>`:""}
-  <p class="lbl">Tes autres appareils</p><p style="margin:4px 0 8px">Pour retrouver tes listes et tes groupes sur un ordinateur, une tablette ou un autre navigateur, ouvre ce lien dessus, ou entre ton code à la connexion.</p><div class="codebox"><b id="myCode">······</b><button id="cpLink">Copier le lien</button><button id="waLink">Envoyer par WhatsApp</button></div>
+  <p class="lbl">Tes autres appareils</p><p style="margin:4px 0 8px">Pour retrouver tes listes et tes groupes sur un ordinateur, une tablette ou un autre navigateur, ouvre ce lien dessus, ou entre ton code à la connexion.</p><div class="qrbox" id="qrBox" hidden></div><div class="codebox"><b id="myCode">······</b><button id="cpLink">Copier le lien</button><button id="waLink">Envoyer par WhatsApp</button></div>
   <p class="lbl" style="margin-top:14px">Changer de prénom</p><input class="in" id="meIn" maxlength="40" value="${esc(MYNAME)}" aria-label="Prénom"><button class="pri" id="meGo" style="width:100%;margin-top:8px">Enregistrer</button>`)}
 async function renameMe(n){if(!n)return;MYNAME=n;try{localStorage.setItem("setlists_nom",n)}catch(e){}try{await sb.from("profiles").upsert({id:ME.id,name:n})}catch(e){}meUI();closeSheet();pushAll();route()}
 // ---------- fiches complétées automatiquement (vidéo, tuto, tempo) ----------
@@ -972,7 +973,7 @@ function memoCapo(){const s=cur;const on=[...document.querySelectorAll("#vers [d
 // ---------- Votre pratique (bêta) ----------
 const BETA=/\/beta\//.test(location.pathname);
 let PR={};try{PR=JSON.parse(localStorage.getItem("setlists_prat")||"{}")}catch(e){}
-const savePR=()=>{try{localStorage.setItem("setlists_prat",JSON.stringify(PR))}catch(e){}};
+const savePR=(nosync)=>{if(!nosync)PR._at=Date.now();try{localStorage.setItem("setlists_prat",JSON.stringify(PR))}catch(e){}if(!nosync){clearTimeout(window.__prt);window.__prt=setTimeout(pushPR,1500)}};
 const LVL=()=>(PR.prof||{}).lvl||"inter";
 const LVN={deb:"Débutant",inter:"Intermédiaire",conf:"Confirmé"};
 const WARM=[
@@ -1270,15 +1271,23 @@ function tunLoop(){if(!TU.on)return;if(!$("tnote")){tunStop();return}TU.fr=(TU.f
     $("tneedle").style.transform=`rotate(${cl/50*60}deg)`;$("tnote").textContent=nFR(tgt)+" · corde "+(6-i);const ok=Math.abs(cents)<=4;$("tcents").textContent=ok?"Juste !":cents<0?`Trop bas de ${-cents} cents : resserre`:`Trop haut de ${cents} cents : desserre`;
     $("tcents").className=ok?"ok":"";document.querySelectorAll("[data-tstr]").forEach(b=>b.classList.toggle("hit",+b.dataset.tstr===i))}
   TU.raf=requestAnimationFrame(tunLoop)}
+function qrShow(u){const box=$("qrBox");if(!box)return;const go=()=>{try{const q=qrcode(0,"M");q.addData(u);q.make();box.innerHTML=`<div class="qrimg">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}</div><p><b>Sur ton téléphone :</b> ouvre l'appareil photo et vise ce code. L'appli s'ouvre déjà reliée à ton compte.</p><p class="lbl">Dans l'autre sens, du téléphone vers l'ordinateur, entre le code ci-dessous à la connexion.</p>`;box.hidden=false}catch(e){}};
+  if(window.qrcode)go();else{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=go;document.head.appendChild(s)}}
+// ---------- la pratique suit le compte ----------
+async function pushPR(){if(!sb||!ME||!(PR.prof||PR.co||PR.log))return;try{await sb.from("pratique").upsert({uid:ME.id,data:PR,updated_at:new Date().toISOString()},{onConflict:"uid"})}catch(e){}}
+async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("pratique").select("data").eq("uid",ME.id).limit(1);const r=data&&data[0]&&data[0].data;
+  const rich=x=>((x&&x.log)||[]).length+((x&&x.co&&x.co.hist)||[]).length+(x&&x.co?2:0)+(x&&x.prof?1:0);
+  const takeR=r&&(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR));
+  if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.prof||PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 async function whoami(){try{const {data}=await sb.rpc("me");if(data)ME={id:data}}catch(e){}}
 async function myCode(){try{const {data}=await sb.rpc("my_code");return data||""}catch(e){return""}}
 async function linkDevice(code,msgEl){try{if(!ME){const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;ME=data.user}
     const {data,error}=await sb.rpc("link_device",{c:code});if(error||!data||!data[0])throw error||1;ME={id:data[0].id};MYNAME=data[0].name;try{localStorage.setItem("setlists_nom",MYNAME);sessionStorage.removeItem("setlists_link")}catch(e){}
-    R.lists=[];await pull();await pushAll();logEv("appareil");closeSheet();meUI();location.replace("#");route();sheet(`<h3 style="font-size:24px;text-transform:uppercase">Te revoilà, ${esc(MYNAME)} !</h3><p>Cet appareil est maintenant relié à ton compte : tu retrouves tes listes et tes groupes.</p>`);return true}
+    R.lists=[];await pull();await pushAll();await pullPR();logEv("appareil");closeSheet();meUI();location.replace("#");route();sheet(`<h3 style="font-size:24px;text-transform:uppercase">Te revoilà, ${esc(MYNAME)} !</h3><p>Cet appareil est maintenant relié à ton compte : tu retrouves tes listes et tes groupes.</p>`);return true}
   catch(e){try{sessionStorage.removeItem("setlists_link")}catch(x){}if(msgEl)msgEl.textContent="Ce code ne correspond à personne. Vérifie-le dans ton profil, sur ton autre appareil.";else{nameSheet();$("nmCode").hidden=false;$("nmHas").hidden=true;$("nmMsg").textContent="Ce lien ne correspond à personne. Entre ton code, ou ton prénom si tu es nouveau."}return false}}
 async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_URL,SB_KEY);try{const {data}=await sb.auth.getSession();ME=data.session?.user||null}catch(e){}
   if(ME)await whoami();let lk=null;try{lk=sessionStorage.getItem("setlists_link")}catch(e){}if(lk){await linkDevice(lk);return}
-  if(ME&&MYNAME){await pull();logEv("open",devName());trackView();meUI();route();pushAll();enrichMine()}else nameSheet()}
+  if(ME&&MYNAME){await pull();pullPR();logEv("open",devName());trackView();meUI();route();pushAll();enrichMine()}else nameSheet()}
 fetch((BETA?"../":"")+"data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 }
 </script>
