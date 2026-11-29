@@ -741,7 +741,7 @@ async function enrichId(id,redraw){if(!sb||!ME||ENR.has(id))return;const s=SG(id
     if(data.tuto&&!tgt.tuto){tgt.tuto=data.tuto;ch=1}if(data.bpm&&!tgt.bpm){tgt.bpm=data.bpm;ch=1}
     if(ch){saveLocal();pushSong(SG(id));if(redraw&&V.dataset.song===id&&location.hash.startsWith("#s-"))route()}}catch(e){}}
 async function enrichMany(ids){for(const id of ids.slice(0,40)){await enrichId(id,false)}}
-function enrichMine(){const ids=[...new Set(L.lists.flatMap(l=>l.songs))].filter(id=>{const s=SG(id);return s&&!(s.versions||[]).length});enrichMany(ids)}
+function enrichMine(){const all=[...new Set([...L.lists,...R.lists].flatMap(l=>l.songs))];const ids=[...all.filter(id=>{const s=SG(id);return s&&!(s.versions||[]).length}),...all.filter(id=>{const s=SG(id);return s&&(s.versions||[]).length&&!s.tuto})];enrichMany([...new Set(ids)])}
 let VCAND=[];
 async function versSheet(){const s=cur;if(!s)return;if(!sb||!ME){nameSheet();return}
   sheet(`<h3 style="font-size:24px;text-transform:uppercase">Autres versions</h3><p class="lbl">Recherche de versions acoustiques, live et reprises de « ${esc(s.t)} »…</p>`);
