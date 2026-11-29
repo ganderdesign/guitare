@@ -28,7 +28,7 @@ button{font:600 17px "Inter Tight",sans-serif;min-height:52px;padding:0 18px;bor
 button.on,button.pri{background:var(--ink);color:#fff}
 button:disabled{opacity:.35}
 button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.back{min-height:44px;padding:0 16px}
+.crumb{margin:6px 0 0}.crumb:has(#backBtn[hidden]){display:none}.back{min-height:44px;padding:0 16px;border:0;background:transparent;font-size:16px;opacity:.75}.back:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 6px}
 .card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;cursor:pointer;border-radius:3px;padding:20px 22px;min-height:23px;margin-top:6px}
 .card .row{display:flex;align-items:center;gap:12px}
@@ -144,11 +144,12 @@ textarea.in{min-height:110px}
 .lime{background:linear-gradient(172deg,#ff9b22 0%,#ff7a24 70%,#ff6a3a 100%)}.pink{background:linear-gradient(172deg,#f5899c 0%,#f8a196 100%)}.mint{background:radial-gradient(140% 75% at 50% 118%,rgba(255,112,72,.85) 0%,rgba(247,137,150,.45) 32%,rgba(198,209,212,0) 62%),#c6d1d4}.blue{background:radial-gradient(140% 70% at 50% 120%,rgba(255,170,110,.45) 0%,rgba(242,239,233,0) 60%),#f2efe9}.sage{background:radial-gradient(140% 75% at 50% 118%,rgba(222,236,120,.9) 0%,rgba(176,206,150,.5) 34%,rgba(184,204,182,0) 64%),#b9ccb6}
 #vers button.avail{box-shadow:0 0 0 3px var(--orange,#f08a3c);position:relative}#vers button.avail::after{content:"disponible";position:absolute;top:-9px;right:6px;font-size:10px;background:#f08a3c;color:#fff;padding:1px 6px;border-radius:2px}
 .addrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:18px;border:2px dashed rgba(26,25,24,.35);cursor:pointer;font-weight:700;font-size:18px}.addrow .num{font-size:26px;width:44px;text-align:center}.addrow:hover{background:rgba(255,255,255,.4)}
+.logo{transition:background .15s,color .15s,border-color .15s;cursor:pointer}body.sub .logo{background:var(--lime);border-color:var(--lime);color:#fff}.logo:hover,.logo:focus-visible{background:var(--lime);border-color:var(--lime);color:#fff}body.sub .logo:hover{background:var(--ink);border-color:var(--ink)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="play">Let's play</span></div></div><button class="back" id="backBtn" hidden>← Retour</button></header>
+<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="play">Let's play</span></div></div></header><nav class="crumb"><button class="back" id="backBtn" hidden>← Retour</button></nav>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
@@ -326,7 +327,7 @@ function suggPick(n){const inLists=new Set(allLists().flatMap(l=>l.songs).map(SG
   const pool=CAT.filter(c=>!inLists.has(nk(c.a,c.t))&&!SGS.seen.has(c.id)&&!SGS.keep.has(c.id));
   const sc=c=>(SGS.styles.size&&c.styles.some(s=>SGS.styles.has(s))?4:0)+(SGS.decs.size&&SGS.decs.has(c.d)?2:0)+Math.random()*1.5;
   return pool.map(c=>[sc(c),c]).sort((x,y)=>y[0]-x[0]).slice(0,n).map(x=>x[1])}
-async function suggView(){$("backBtn").hidden=false;$("backBtn").dataset.to="home";await loadCat();
+async function suggView(){subOn();$("backBtn").dataset.to="home";await loadCat();
   const allStyles=[...new Set(CAT.flatMap(c=>c.styles))].sort((a,b)=>a.localeCompare(b));
   V.innerHTML=`<section class="b pink title"><span class="kicker">Suggestions</span><h2>Selon vos goûts</h2><p>Choisis des styles et, si tu veux, une époque. Ce sont des préférences, pas des filtres stricts.</p>
     <p class="lbl">Styles</p><div class="chips">${allStyles.map(s=>`<button data-sst="${esc(s)}" class="${SGS.styles.has(s)?"on":""}">${esc(s)}</button>`).join("")}</div>
@@ -400,6 +401,8 @@ const ICO={group:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
 // ---------- listes perso (sur cet appareil) ----------
 let L={lists:[],songs:{}};try{const o=JSON.parse(localStorage.getItem("setlists_perso")||"{}");L.lists=o.lists||[];L.songs=o.songs||{};L.over=o.over||{}}catch(e){}
 const saveL=()=>{try{localStorage.setItem("setlists_perso",JSON.stringify(L))}catch(e){}};
+function subOff(){$("backBtn").hidden=true;document.body.classList.remove("sub")}
+function subOn(){const b=$("backBtn");b.hidden=false;document.body.classList.add("sub");setTimeout(()=>{const t=b.dataset.to;const l=t&&t!=="home"&&t!=="all"?findList(t):null;b.textContent="← "+(t==="all"?"Tous les morceaux":l?l.name:"Accueil")},0)}
 const allLists=()=>[...D.lists.map(l=>({...l,ro:1,songs:(L.over||{})[l.id]||l.songs})),...L.lists];
 const editable=id=>{const o=L.lists.find(x=>x.id===id);if(o)return o;const g=D.lists.find(x=>x.id===id);if(!g)return null;L.over=L.over||{};if(!L.over[id])L.over[id]=[...g.songs];return {id,songs:L.over[id]}};
 const findList=id=>allLists().find(x=>x.id===id);
@@ -412,7 +415,7 @@ const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/e
 let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
 const PL={spotify:"Spotify",deezer:"Deezer",apple:"Apple Music",ytm:"YouTube Music",youtube:"YouTube"};
 let yearF="";
-function home(){$("backBtn").hidden=true;const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
+function home(){subOff();const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF)).sort((x,y)=>(y.year||0)-(x.year||0));const nAll=Object.keys({...D.songs,...L.songs}).length;
   V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div><h2 class="sectitle">Vos setlists</h2><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
   <div class="grid2">
@@ -421,7 +424,7 @@ function home(){$("backBtn").hidden=true;const A=allLists();const years=[...new 
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
   <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button><button class="card newcard" id="suggBtn"><span class="plus">✦</span><h2>Suggestions selon vos goûts</h2><span class="lbl" style="color:#c9d2df">Styles, époque : 10 idées à la fois</span></button></div><section class="b sand conn"><span class="kicker">Vous avez une plateforme ?</span><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section>`}
 let F={q:"",style:"",artist:"",year:"",list:"",sort:"t"};
-function allView(){$("backBtn").hidden=false;$("backBtn").dataset.to="home";const S={...D.songs,...L.songs};const E=Object.entries(S);
+function allView(){subOn();$("backBtn").dataset.to="home";const S={...D.songs,...L.songs};const E=Object.entries(S);
   const yrs=s=>(s.y||[]);const styles=[...new Set(E.flatMap(([,s])=>s.styles||[]))].sort();const artists=[...new Set(E.map(([,s])=>s.a))].sort((a,b)=>a.localeCompare(b));
   const years=[...new Set(E.flatMap(([,s])=>yrs(s)))].sort((a,b)=>b-a);const A=allLists();
   const opt=(k,label,arr)=>`<select data-f="${k}" aria-label="${label}"><option value="">${label}</option>${arr.map(v=>{const [val,lab]=Array.isArray(v)?v:[v,v];return `<option ${String(F[k])===String(val)?"selected":""} value="${esc(val)}">${esc(lab)}</option>`}).join("")}</select>`;
@@ -435,7 +438,7 @@ function drawAll(){const S={...D.songs,...L.songs};const norm=x=>String(x||"").t
   const k={t:([,s])=>norm(s.t),a:([,s])=>norm(s.a)+norm(s.t),y:([,s])=>String(9999-Math.max(0,...(s.y||[])))+norm(s.t),s:([,s])=>norm((s.styles||[])[0]||"zzz")+norm(s.t)}[F.sort];
   E.sort((x,y)=>k(x)<k(y)?-1:1);
   $("allRows").innerHTML=E.length?E.map(([id,s],i)=>`<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(id)}" data-from="all"><span class="num">${esc((s.t||"?")[0])}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${(s.y||[]).length?" · "+esc(s.y.join(", ")):""}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</span></span><span class="go">›</span></button></div>`).join(""):`<section class="b mint"><p style="margin:0">Aucun morceau ne correspond.</p></section>`}
-function list(id){const l=findList(id);if(!l)return home();$("backBtn").hidden=false;$("backBtn").dataset.to="";
+function list(id){const l=findList(id);if(!l)return home();subOn();$("backBtn").dataset.to="";
   V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${l.ro?"Liste du groupe":"Ma liste · sur cet appareil"}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
     <div class="acts"><button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button>${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>`:`<button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
   (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
@@ -477,7 +480,7 @@ function exportList(l){const items=l.songs.map(SG).filter(Boolean);const txt=ite
 
 let capo=0,shift=0,cur=null,player=null,loopA=null,loopB=null,loopT=null;
 function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;shift=0;loopA=loopB=null;stopMet();
-  $("backBtn").hidden=false;$("backBtn").dataset.to=from||"";
+  subOn();$("backBtn").dataset.to=from||"";
   V.innerHTML=`<section class="b lime title" style="--tab:70%"><h2>${esc(s.t)}</h2><p>${esc(s.a)}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</p>
     <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
     ${s.note?`<p class="note">${esc(s.note)}</p>`:""}<div class="acts"><button class="pri" data-addsheet="${esc(id)}">+ Ajouter à une liste</button>${(D.suggestions||{})[id]?'<span class="lbl" style="align-self:center">Suggestion du jour</span>':""}</div></section>
