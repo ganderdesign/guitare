@@ -196,6 +196,7 @@ textarea.in{min-height:110px}
 .addbox{margin-top:16px;padding-top:12px;border-top:1.5px solid rgba(26,25,24,.2)}
 
 /* boutons : une seule hauteur partout */
+button.tb,a.tb{margin:0!important;padding-top:0!important;border-top:1.5px solid var(--ink)!important}
 :root{--bh:40px}
 button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.back):not(.subtitle):not(#meBtn),.gbtn,a.tb,a.lsn,.chipa{min-height:var(--bh)!important;height:var(--bh);padding:0 14px;font-size:14px!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .glist button,.doors button,.vlist button,.acts button{height:auto!important;white-space:normal!important;overflow:visible}
@@ -1057,7 +1058,7 @@ function wzClick(b){const W=WZ;if(!W)return;const d=b.dataset;
       if(!same&&c.t)PR.co.t.gamme=Math.max(PR.co.t.gamme,baseT());savePR();logEv("objectif",W.tgts.map(x=>x.id).join(","));WZ=null;closeSheet();const h="coach-"+PR.co.dur;if(location.hash==="#"+h)coachView(PR.co.dur);else location.hash=h;return}
     W.step=+d.wzgo;wzDraw()}}
 // ----- tuile d'accueil -----
-function pratTile(){if(!BETA)return"";const c=CO(),t=c&&tgtInfo(c.tgt);
+function pratTile(){const c=CO(),t=c&&tgtInfo(c.tgt);
   if(!t)return `<h2 class="sectitle">Votre pratique</h2><section class="b sand prat"><span class="kicker">Ton coach guitare</span><h3>Progresse en jouant 10 à 30 minutes</h3><p class="lbl" style="margin:6px 0 12px">Dis combien de temps tu as, choisis une gamme et un morceau : l'appli te prépare des séances qui avancent semaine après semaine, comme avec un prof.</p><div class="tchips"><button class="pri big" data-wzopen="1">Commencer</button><button class="tb t5" data-prat="5">Juste un échauffement · 5 min</button></div></section>`;
   const w=Math.min(4,c.week),si=scInfo(c.sc.ty);return `<h2 class="sectitle">Votre pratique</h2><section class="b sand prat"><div class="prow"><div><span class="kicker">Semaine ${w} sur 4 · ${WK[w-1].t}</span><h3>${esc(tName(t))}</h3><p class="lbl" style="margin:4px 0 0">${esc(t.a||"")}${c.tgts.length>1?` + ${c.tgts.length-1} autre${c.tgts.length>2?"s":""}`:""} · gamme${c.scs.length>1?"s":""} : ${c.scs.map(g=>scInfo(g.ty)[1].toLowerCase()).join(", ")} de ${NFR[c.sc.key]}</p></div><div class="ringbox">${ringSVG(weekSess(),c.freq)}<small>séances<br>cette semaine</small></div></div>${sparkSVG()}
   <div class="tchips"><button class="pri big" data-coach="${c.dur}">▶ Lancer la séance · ${c.dur} min</button><button class="tb t10" data-wzopen="1">Modifier</button></div></section>`}
@@ -1103,7 +1104,7 @@ function rate(r){const c=CO();if(!c)return;const dT=[-4,3,6][r];const oldG=c.t.g
 // textes trop longs dans les blocs du jour : la police se réduit jusqu'à tenir
 function fitText(el,min){if(!el)return;el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize);const lh=()=>parseFloat(getComputedStyle(el).lineHeight)||fs*1.05;let n=0;
   while(n++<40&&fs>min&&(el.scrollWidth>el.clientWidth+1||el.offsetHeight>lh()*2.3)){fs-=1;el.style.fontSize=fs+"px"}}
-function fitAll(){document.querySelectorAll(".gtxt h2").forEach(e=>fitText(e,16));document.querySelectorAll(".gtxt p").forEach(e=>{e.style.overflowWrap="anywhere"})}
+function fitAll(){document.querySelectorAll(".gtxt h2").forEach(e=>fitText(e,16));document.querySelectorAll(".gtxt p").forEach(e=>{e.style.overflowWrap="anywhere"});document.querySelectorAll("button,a.gbtn,a.tb,a.lsn").forEach(b=>{if(!b.offsetParent||b.closest(".glist,.doors,.vlist"))return;if(b.dataset.fs){b.style.fontSize="";delete b.dataset.fs}let fs=parseFloat(getComputedStyle(b).fontSize),n=0;while(n++<6&&fs>11&&b.scrollWidth>b.clientWidth+1){fs-=1;b.style.setProperty("font-size",fs+"px","important");b.dataset.fs=1}})}
 let FTT=null;new MutationObserver(()=>{clearTimeout(FTT);FTT=setTimeout(fitAll,30)}).observe(document.body,{childList:true,subtree:true});addEventListener("resize",()=>{clearTimeout(FTT);FTT=setTimeout(fitAll,80)});
 async function whoami(){try{const {data}=await sb.rpc("me");if(data)ME={id:data}}catch(e){}}
 async function myCode(){try{const {data}=await sb.rpc("my_code");return data||""}catch(e){return""}}
