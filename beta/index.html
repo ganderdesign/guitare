@@ -1279,6 +1279,10 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const rich=x=>((x&&x.log)||[]).length+((x&&x.co&&x.co.hist)||[]).length+(x&&x.co?2:0)+(x&&x.prof?1:0);
   const takeR=r&&(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.prof||PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
+// ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
+const APPVER="1795964487";
+async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
+setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkVer()});
 async function whoami(){try{const {data}=await sb.rpc("me");if(data)ME={id:data}}catch(e){}}
 async function myCode(){try{const {data}=await sb.rpc("my_code");return data||""}catch(e){return""}}
 async function linkDevice(code,msgEl){try{if(!ME){const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;ME=data.user}
