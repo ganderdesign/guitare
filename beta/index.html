@@ -194,6 +194,18 @@ textarea.in{min-height:110px}
 .tadj{display:flex;gap:6px;margin:-4px 0 10px}.tadj button{min-height:30px;padding:0 10px;font-size:13px}
 .warn{margin:10px 0;padding:10px 12px;border:1.5px solid #ff8a1e;background:rgba(255,138,30,.12);border-radius:3px;font-size:14px}.picked{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.picked button{min-height:30px;padding:0 10px;font-size:13px;background:var(--ink);color:#fff}
 .addbox{margin-top:16px;padding-top:12px;border-top:1.5px solid rgba(26,25,24,.2)}
+
+/* boutons : une seule hauteur partout */
+:root{--bh:40px}
+button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.back):not(.subtitle):not(#meBtn),.gbtn,a.tb,a.lsn,.chipa{min-height:var(--bh)!important;height:var(--bh);padding:0 14px;font-size:14px!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.glist button,.doors button,.vlist button,.acts button{height:auto!important;white-space:normal!important;overflow:visible}
+.glist button,.vlist button{justify-content:center;align-items:flex-start}
+.doors button{display:grid!important}
+.gtr>button,.day>button{width:var(--bh)!important;padding:0!important;font-size:18px!important}
+.stepper button{font-size:22px!important}.bpm+.beats+.r3 button,.r3 button{padding:0 8px}
+.tb b,.pri.big b{font-size:16px}.timer{line-height:1}
+.gacts{gap:6px}.gacts .gbtn{flex:0 1 auto;min-width:0}
+.gtxt h2{overflow-wrap:break-word;hyphens:auto}
 </style>
 </head>
 <body>
@@ -998,7 +1010,7 @@ function tgtInfo(tg){if(!tg)return null;if(tg.k==="g"){const g=GOALS.find(x=>x.i
   const s=SG(tg.id);if(!s||!s.t)return null;const yt=(s.tuto&&s.tuto.yt)||((s.versions||[]).find(v=>v.yt)||{}).yt;const so=tg.solo||s.solo;return {n:s.t,sub:so?"le solo":"",a:s.a,yt:s.tuto&&s.tuto.yt?yt:null,vyt:yt,q:s.tuto&&s.tuto.yt?null:`${s.t} ${s.a} ${so?"solo ":""}tuto guitare`,parts:so?["la première phrase du solo","la deuxième phrase","le solo lentement en entier","le solo sur l'original"]:["l'intro ou le riff","le couplet","le refrain","le morceau entier"],grid:s.grid||[],songId:tg.id,key:s.key,capo:s.capo,bpm:s.bpm,set:1}}
 const tName=x=>x.n+(x.sub?" · "+x.sub:"");
 function matchScale(k){const m=String(k||"").match(/^([A-G])([#b]?)(m?)/);if(!m)return null;let i=NN.indexOf(m[1]);if(m[2]==="#")i++;if(m[2]==="b")i--;const key=NN[(i+12)%12];return m[3]?["pentaMin",key]:["pentaMaj",key]}
-function matchBtn(t,ty,key,attr){const ms=t&&matchScale(t.key);if(!ms)return"";const same=ms[0]===ty&&ms[1]===key;return `<button class="match${same?" on":""}" ${attr}>${same?"✓ Gamme assortie au morceau":"✨ Gamme assortie au morceau"} : ${scInfo(ms[0])[1].toLowerCase()} de ${NFR[ms[1]]}</button>`}
+function matchBtn(t,ty,key,attr){const ms=t&&matchScale(t.key);if(!ms)return"";const same=ms[0]===ty&&ms[1]===key;return `<button class="match${same?" on":""}" ${attr}>${same?"✓":"✨"} Gamme assortie : ${scInfo(ms[0])[1].toLowerCase()} de ${NFR[ms[1]]}</button>`}
 function ringSVG(n,max){const r=16,c=2*Math.PI*r,p=Math.min(1,n/max);return `<svg viewBox="0 0 40 40" class="ring"><circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(26,25,24,.15)" stroke-width="4"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="#1a1918" stroke-width="4" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 20 20)" stroke-linecap="round"/><text x="20" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1918">${n}/${max}</text></svg>`}
 function sparkSVG(){const h=(CO()?.hist||[]).slice(-12);if(h.length<2)return"";const mn=Math.min(...h)-4,mx=Math.max(...h)+4;const pts=h.map((v,i)=>`${(i/(h.length-1)*120).toFixed(1)},${(28-(v-mn)/(mx-mn)*26).toFixed(1)}`).join(" ");return `<span class="spark"><svg viewBox="0 0 120 30"><polyline points="${pts}" fill="none" stroke="#1a1918" stroke-width="2"/></svg><small>tempo de la gamme : ${h[h.length-1]} bpm</small></span>`}
 // ----- l'assistant : 1 temps, 2 gamme, 3 ce qu'on travaille, 4 niveau et goûts -----
@@ -1088,6 +1100,11 @@ function rate(r){const c=CO();if(!c)return;const dT=[-4,3,6][r];const oldG=c.t.g
   c.cred+=[0,1,1.5][r];let msg="";if(c.cred>=c.freq){c.cred=0;c.week++;msg=c.week>4?"Objectif atteint, bravo !":`On passe à la semaine ${c.week} : ${WK[c.week-1].t.toLowerCase()}.`}
   c.log=[...(c.log||[]),{d:Date.now(),r}].slice(-200);PR.log=[...(PR.log||[]),Date.now()].slice(-200);savePR();logEv("seance",c.tgt.id+":"+r);const done=c.week>4;const left=Math.ceil(c.freq-c.cred);
   V.innerHTML=`<section class="b lime title"><span class="kicker">Séance enregistrée</span><h2>${done?"Objectif atteint !":"Bien joué !"}</h2><p>${msg||(r===0?"On garde la même étape et on ralentit un peu. Ça viendra.":`Semaine ${c.week} sur 4 · encore ${left} bonne${left>1?"s":""} séance${left>1?"s":""} avant l'étape suivante.`)}</p><p>Tempo de la gamme : ${oldG} → <b>${c.t.gamme} bpm</b>.</p><p class="lbl">Ta prochaine séance t'attend sur l'accueil, dans « Votre pratique ».</p><div class="acts">${done?`<button class="pri" data-wzonly="3">Et maintenant, qu'est-ce que tu as envie d'apprendre ?</button>`:`<button class="pri" id="home2">Retour à l'accueil</button>`}</div></section>`;PS=null}
+// textes trop longs dans les blocs du jour : la police se réduit jusqu'à tenir
+function fitText(el,min){if(!el)return;el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize);const lh=()=>parseFloat(getComputedStyle(el).lineHeight)||fs*1.05;let n=0;
+  while(n++<40&&fs>min&&(el.scrollWidth>el.clientWidth+1||el.offsetHeight>lh()*2.3)){fs-=1;el.style.fontSize=fs+"px"}}
+function fitAll(){document.querySelectorAll(".gtxt h2").forEach(e=>fitText(e,16));document.querySelectorAll(".gtxt p").forEach(e=>{e.style.overflowWrap="anywhere"})}
+let FTT=null;new MutationObserver(()=>{clearTimeout(FTT);FTT=setTimeout(fitAll,30)}).observe(document.body,{childList:true,subtree:true});addEventListener("resize",()=>{clearTimeout(FTT);FTT=setTimeout(fitAll,80)});
 async function whoami(){try{const {data}=await sb.rpc("me");if(data)ME={id:data}}catch(e){}}
 async function myCode(){try{const {data}=await sb.rpc("my_code");return data||""}catch(e){return""}}
 async function linkDevice(code,msgEl){try{if(!ME){const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;ME=data.user}
