@@ -1084,6 +1084,332 @@
    ],
    "grid": [],
    "note": "Grille à relever."
+  },
+  {
+   "a": "Nirvana",
+   "t": "Dumb",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Grunge"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "11G9j9utRCs"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "The Rolling Stones",
+   "t": "Mother's Little Helper",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "QAszapI0unE"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Ed Sheeran",
+   "t": "Perfect",
+   "key": "Ab",
+   "capo": 1,
+   "styles": [
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Ab",
+     "yt": "2Vv-BfVoq4g"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "G Em C D"
+    },
+    {
+     "s": "Refrain",
+     "c": "Em C G D"
+    }
+   ],
+   "bpm": 63,
+   "note": "Capo 1, formes de G. Mesure 6/8. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Bill Withers",
+   "t": "Ain't No Sunshine",
+   "key": "Am",
+   "capo": 0,
+   "styles": [
+    "Soul",
+    "Folk"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Am",
+     "yt": "YuKfiH0Scao"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Am Em G Am"
+    },
+    {
+     "s": "« I know, I know… »",
+     "c": "Am"
+    }
+   ],
+   "bpm": 78
+  },
+  {
+   "a": "Lou Reed",
+   "t": "Perfect Day",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "9wxI4KK9ZYo"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Am D Am D | G C F E"
+    },
+    {
+     "s": "Refrain",
+     "c": "Dm C E"
+    }
+   ],
+   "note": "Grille à vérifier en répétition."
+  },
+  {
+   "a": "Simon & Garfunkel",
+   "t": "A Hazy Shade of Winter",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Folk",
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "FQRTpN_UuFs"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "The Beatles",
+   "t": "And I Love Her",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "5tc0gLSSU1M"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Bob Dylan",
+   "t": "Just Like a Woman",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Folk"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "dRLXZVojdhQ"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Bruno Mars",
+   "t": "The Lazy Song",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "fLexgOxsZu0"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Creedence Clearwater Revival",
+   "t": "Proud Mary",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "D",
+     "yt": "8quvq_GFEbQ"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "C A | C A | C A G F G"
+    },
+    {
+     "s": "Couplet",
+     "c": "D"
+    },
+    {
+     "s": "Refrain",
+     "c": "A Bm | D"
+    }
+   ],
+   "note": "Grille à vérifier en répétition."
+  },
+  {
+   "a": "Elvis Presley",
+   "t": "Blue Suede Shoes",
+   "key": "A",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "A",
+     "yt": "HeXnFx7aPOE"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Blues en 12 mesures",
+     "c": "A | A | A | A7 | D | D | A | A | E | D | A | E"
+    }
+   ],
+   "note": "Rock'n'roll en 12 mesures. Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Kinks",
+   "t": "Sunny Afternoon",
+   "key": "Dm",
+   "capo": 0,
+   "styles": [
+    "Pop",
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Dm",
+     "yt": "zhjW5bcqIQw"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "The Little Rabbits",
+   "t": "Uncle Charly, Pt. One",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "QbM67ReFmlA"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Roger Glover",
+   "t": "Love Is All",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "0K2-3-hZOf8"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Weezer",
+   "t": "Island In The Sun",
+   "key": "Em",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Em",
+     "yt": "erG5rgNYSdk"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Tout le morceau",
+     "c": "Em Am D G (en boucle)"
+    }
+   ],
+   "note": "Le refrain « Hip hip » reste sur la même boucle."
   }
  ]
 }
