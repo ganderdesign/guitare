@@ -167,6 +167,7 @@ textarea.in{min-height:110px}
 .mlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.mlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1.5px solid rgba(26,25,24,.15);border-radius:3px;font-weight:600}.mlist small{font-weight:400;opacity:.6}.mlist button{min-height:34px;font-size:13px;padding:0 10px}
 .platfr{width:100%;border:0;border-radius:3px;display:block;margin-top:6px}
 .codebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.codebox b{font-size:22px;letter-spacing:.14em;margin-right:6px}
+.lsn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -518,7 +519,7 @@ function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" –
     <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
     ${s.note?`<p class="note">${esc(s.note)}</p>`:""}<div class="acts"><button class="pri" data-addsheet="${esc(id)}">+ Ajouter à une liste</button>${(D.suggestions||{})[id]?'<span class="lbl" style="align-self:center">Suggestion du jour</span>':""}</div></section>
   <div class="desk"><div>
-    <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)}${v.k?" · "+esc(v.k):""}${v.capo!=null?" · "+(v.capo?"capo "+v.capo:"sans capo"):""}</button>`).join("")}<button data-morev="1" class="morev">+ Autres versions</button></div><div id="versHint"></div><div class="video"><div id="yt"></div></div>
+    <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)}${v.k?" · "+esc(v.k):""}${v.capo!=null?" · "+(v.capo?"capo "+v.capo:"sans capo"):""}</button>`).join("")}<button data-morev="1" class="morev" id="morevB" hidden>+ Autres versions</button>${lsnBtn(s)}</div><div id="versHint"></div><div class="video"><div id="yt"></div></div>
     <section class="b blue ctrl" style="--tab:30%">
       <div class="r3"><button id="rw" aria-label="Reculer de 5 secondes">−5 s</button><button class="pri ic" id="pp">${ICO.play} Lecture</button><button id="ff" aria-label="Avancer de 5 secondes">+5 s</button></div>
       <p class="lbl">Vitesse · la tonalité reste juste</p>
@@ -564,7 +565,18 @@ async function platPlay(s){const box=$("platPlay");if(!box||!s)return;const q=s.
   if(SPT){try{const j=await spFetch("/search?type=track&limit=1&q="+encodeURIComponent(q));const id=j.tracks?.items?.[0]?.id;if(id)html+=`<iframe class="platfr" src="https://open.spotify.com/embed/track/${id}" height="152" allow="encrypted-media; clipboard-write" loading="lazy" title="Écouter sur Spotify"></iframe>`}catch(e){}}
   if(!html||plat==="deezer"){try{const j=await jsonp("https://api.deezer.com/search?q="+encodeURIComponent(q));const id=j.data?.[0]?.id;if(id)html+=`<iframe class="platfr" src="https://widget.deezer.com/widget/dark/track/${id}" height="150" allow="encrypted-media; clipboard-write" loading="lazy" title="Écouter sur Deezer"></iframe>`}catch(e){}}
   const b=$("platPlay");if(!b)return;b.innerHTML=html?html+`<p class="lbl" style="color:#c9d2df;margin:6px 0 0">${SPT?"Connecté à Spotify : écoute complète.":"Extrait de 30 s, ou écoute complète si tu es connecté à Deezer dans ce navigateur."}</p>`:`<p class="lbl" style="color:#c9d2df">Morceau introuvable sur les plateformes.</p>`}
-function mkPlayer(vid){clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p style="margin-top:0"><b style="color:#fff">Vidéo pas encore trouvée.</b> La recherche YouTube a une limite par jour : elle reprend demain matin. En attendant, écoute le morceau sur ta plateforme :</p><div id="platPlay"><p class="lbl" style="color:#c9d2df">Recherche du morceau…</p></div><p style="margin:14px 0 6px">Ou colle un lien YouTube :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';platPlay(cur);return}
+const PLS={spotify:q=>"https://open.spotify.com/search/"+encodeURIComponent(q),deezer:q=>"https://www.deezer.com/search/"+encodeURIComponent(q),apple:q=>"https://music.apple.com/fr/search?term="+encodeURIComponent(q),ytm:q=>"https://music.youtube.com/search?q="+encodeURIComponent(q),youtube:q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q)};
+const sq=s=>s.a+" "+String(s.t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"");
+function lsnBtn(s){return plat&&PLS[plat]?`<a class="morev lsn" href="${PLS[plat](sq(s))}" target="_blank" rel="noopener">Écouter sur ${PL[plat]} ↗</a>`:`<button data-lsn="1" class="morev lsn">Écouter sur votre plateforme</button>`}
+function lsnSheet(){const s=cur;if(!s)return;sheet(`<h3 style="font-size:24px;text-transform:uppercase">Écouter « ${esc(s.t)} »</h3><p class="lbl">Choisis ta plateforme : elle sera retenue pour les autres morceaux.</p><div class="glist">${Object.entries(PL).map(([k,v])=>`<a class="gbtn" data-lsnp="${k}" href="${PLS[k](sq(s))}" target="_blank" rel="noopener" style="justify-content:flex-start">${v} ↗</a>`).join("")}</div>`)}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-lsnp]");if(!a)return;plat=a.dataset.lsnp;try{localStorage.setItem("setlists_plat",plat)}catch(x){}setTimeout(()=>{closeSheet();const b=document.querySelector(".lsn");if(b&&cur)b.outerHTML=lsnBtn(cur)},60)});
+let VCM={};try{VCM=JSON.parse(localStorage.getItem("setlists_vc")||"{}")}catch(e){}
+async function vcCheck(s){if(!s||!s.a||!s.t)return;const k=libKey(s.a,s.t);const show=l=>{const n=(l||[]).filter(v=>!(s.versions||[]).some(x=>x.yt===v.id)).length;const b=$("morevB");if(b&&cur===s)b.hidden=!n};
+  let l=VCM[k]||(R.songs[k]||{}).vc||s.vc;if(l){show(l);return}if(!sb||!ME)return;
+  try{const {data}=await sb.from("songs").select("data").eq("key",k).limit(1);const v=data&&data[0]&&data[0].data&&data[0].data.vc;if(v){VCM[k]=v;show(v);return}}catch(e){}
+  try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});const d=r.data;if(!d||!d.youtube)return;l=d.versions||[];VCM[k]=l;try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}show(l);
+    const {data}=await sb.from("songs").select("data").eq("key",k).limit(1);if(data&&data[0])await sb.from("songs").update({data:{...data[0].data,vc:l}}).eq("key",k);else await sb.from("songs").insert({key:k,a:s.a,t:s.t,data:{vc:l}})}catch(e){}}
+function mkPlayer(vid){vcCheck(cur);clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p style="margin-top:0"><b style="color:#fff">Vidéo pas encore trouvée.</b> La recherche YouTube a une limite par jour : elle reprend demain matin. En attendant, écoute le morceau sur ta plateforme :</p><div id="platPlay"><p class="lbl" style="color:#c9d2df">Recherche du morceau…</p></div><p style="margin:14px 0 6px">Ou colle un lien YouTube :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';platPlay(cur);return}
   if(!ytReady){$("yt").innerHTML='<p class="empty">La vidéo s\'affichera ici dans la version en ligne.</p>';return}player=new YT.Player("yt",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onStateChange:e=>{$("pp")&&($("pp").innerHTML=e.data===1?ICO.pause+" Pause":ICO.play+" Lecture")}}});
   loopT=setInterval(()=>{if(player&&player.getCurrentTime&&loopA!=null&&loopB!=null&&player.getCurrentTime()>=loopB)player.seekTo(loopA,true)},200)}
 const P=f=>{if(player&&player.getCurrentTime)f(player)};
@@ -640,6 +652,8 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.gdel)deleteGroup(d.gdel,b);
   else if(b.id==="meBtn")meSheet();
   else if(d.morev)versSheet();
+  else if(d.lsn)lsnSheet();
+  else if(d.imp&&PL[d.imp]&&!plat){plat=d.imp;try{localStorage.setItem("setlists_plat",plat)}catch(x){}importSheet(d.imp)}
   else if(d.pickv!==undefined)pickVersion(+d.pickv);
   else if(d.memocapo)memoCapo();
   else if(b.id==="nmHas"){$("nmCode").hidden=false;b.hidden=true;$("nmC").focus()}
@@ -686,7 +700,7 @@ const SB_URL="https://gtpcduoouahkwwnsxkdi.supabase.co",SB_KEY="sb_publishable_h
 let sb=null,ME=null,MYNAME="";const R={lists:[],songs:{}};
 try{MYNAME=localStorage.getItem("setlists_nom")||""}catch(e){}
 const songRef=id=>{const s=SG(id);return s?{k:libKey(s.a,s.t),a:s.a,t:s.t}:null};
-const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
+const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp","tuto","vc"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
 async function pushList(l){if(!sb||!ME)return;const row={name:l.name,year:l.year||null,songs:l.songs.map(songRef).filter(Boolean),src:l.src||null,owner_name:MYNAME,updated_at:new Date().toISOString()};if(Array.isArray(l.gids)){row.group_ids=l.gids;row.is_public=l.gids.length>0;row.collab=!!l.collab}
   if(l.rid){await sb.from("lists").update(row).eq("id",l.rid)}else{const {data}=await sb.from("lists").insert(row).select("id").single();if(data){l.rid=data.id;saveLocal();if(V.dataset.list===l.id&&location.hash==="#l-"+l.id)list(l.id)}}
   const rows=l.songs.map(SG).filter(Boolean).map(songRow);if(rows.length)await sb.from("songs").upsert(rows,{onConflict:"key",ignoreDuplicates:true})}
@@ -767,7 +781,7 @@ function enrichMine(){const all=[...new Set([...L.lists,...R.lists].flatMap(l=>l
 let VCAND=[];
 async function versSheet(){const s=cur;if(!s)return;if(!sb||!ME){nameSheet();return}
   sheet(`<h3 style="font-size:24px;text-transform:uppercase">Autres versions</h3><p class="lbl">Recherche de versions acoustiques, live et reprises de « ${esc(s.t)} »…</p>`);
-  let data=null;try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});data=r.data}catch(e){}
+  let data=null;const kk=libKey(s.a,s.t);if(VCM[kk])data={youtube:true,versions:VCM[kk]};else{try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});data=r.data}catch(e){}}
   if(!data||!data.youtube){sheet(`<h3 style="font-size:24px;text-transform:uppercase">Autres versions</h3><p>La recherche de versions s'activera dès que la clé YouTube sera enregistrée dans Supabase.</p>`);return}
   VCAND=(data.versions||[]).filter(v=>!(s.versions||[]).some(x=>x.yt===v.id));
   sheet(`<h3 style="font-size:24px;text-transform:uppercase">Autres versions</h3><p class="lbl">Choisis une version : elle s'ajoute aux boutons au-dessus de la vidéo, pour toi et le groupe.</p>
