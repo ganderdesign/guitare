@@ -78,7 +78,9 @@ select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:3px;
 .intro{max-width:62ch;margin-top:10px!important;font-size:15px;color:var(--ink)!important;opacity:.75}
 .kicker{display:block;font:500 13px/1.25 "Inter Tight";text-transform:uppercase;letter-spacing:.01em;margin:0}
 .hright{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.logo{border:2px solid var(--ink);border-radius:0;min-height:0;padding:5px 9px 4px;font:600 22px/.92 "Inter Tight";text-transform:uppercase;letter-spacing:-.03em;text-align:left;background:transparent}
+.brandrow{display:flex;align-items:center;gap:clamp(14px,2.5vw,28px);margin-bottom:16px}
+.play{font:400 clamp(40px,7vw,84px)/.9 "Inter Tight";letter-spacing:-.05em}
+.logo{border:3px solid var(--ink);border-radius:0;min-height:0;padding:8px 12px 6px;font:600 clamp(30px,5vw,54px)/.9 "Inter Tight";text-transform:uppercase;letter-spacing:-.03em;text-align:left;background:transparent}
 .top{align-items:flex-start}.top .kicker{font-size:15px}
 .card h2{font-size:clamp(26px,3.6vw,34px);text-transform:uppercase;margin-top:4px}
 .card ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
@@ -132,7 +134,7 @@ textarea.in{min-height:110px}
 </head>
 <body>
 <div class="wrap">
-<header class="b blue top"><div><p class="kicker">Vos morceaux, prêts à jouer.</p><p class="intro" id="intro">Cette application centralise vos playlists pour apprendre à jouer vos morceaux. Les vidéos viennent de YouTube, et vous pouvez ajouter vos playlists directement depuis vos plateformes de streaming.</p></div><div class="hright"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><button class="back" id="backBtn" hidden>← Retour</button></div></header>
+<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="play">Let's play</span></div><p class="kicker">Vos morceaux, prêts à jouer.</p><p class="intro" id="intro">Cette application centralise vos playlists pour apprendre à jouer vos morceaux. Les vidéos viennent de YouTube, et vous pouvez ajouter vos playlists directement depuis vos plateformes de streaming.</p></div><button class="back" id="backBtn" hidden>← Retour</button></header>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
