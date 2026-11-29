@@ -182,6 +182,8 @@ textarea.in{min-height:110px}
 .doors{display:grid;gap:8px;margin-top:12px}.doors button{display:grid;grid-template-columns:1fr auto;text-align:left;padding:14px 16px;min-height:64px;background:transparent;border:1.5px solid var(--ink)}.doors button b{font-size:17px}.doors button small{grid-column:1;opacity:.7;font-weight:400}.doors button i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:22px}.doors button:hover{background:radial-gradient(120% 160% at 80% 120%,#f5899c 0%,#fbd3db 65%)}
 .glist button.on{background:var(--ink);color:#fff}.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lsn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.neckwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.fret.full{min-width:640px;max-width:none}.nt circle{fill:#1a1918;transition:fill .12s,r .12s}.nt text{fill:#fff;pointer-events:none}.nt.rt circle{stroke:#f5899c;stroke-width:3.5}.nt.on circle{fill:#f5899c;stroke:#1a1918;stroke-width:2}.nt.on text{fill:#1a1918}
+.pwin rect{fill:rgba(255,255,255,.28);stroke:rgba(26,25,24,.18)}.pwin.cur rect{fill:rgba(245,137,156,.35);stroke:#f5899c}.scv{margin:10px 0 6px}.scv button{min-height:32px;padding:0 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -586,9 +588,10 @@ function lsnSheet(){const s=cur;if(!s)return;sheet(`<h3 style="font-size:24px;te
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-lsnp]");if(!a)return;plat=a.dataset.lsnp;try{localStorage.setItem("setlists_plat",plat)}catch(x){}setTimeout(()=>{closeSheet();const b=document.querySelector(".lsn");if(b&&cur)b.outerHTML=lsnBtn(cur)},60)});
 let VCM={};try{VCM=JSON.parse(localStorage.getItem("setlists_vc")||"{}")}catch(e){}
 async function vcCheck(s){if(!s||!s.a||!s.t)return;const k=libKey(s.a,s.t);const show=l=>{const n=(l||[]).filter(v=>!(s.versions||[]).some(x=>x.yt===v.id)).length;const b=$("morevB");if(b&&cur===s)b.hidden=!n};
-  let l=VCM[k]||(R.songs[k]||{}).vc||s.vc;if(l){show(l);return}if(!sb||!ME)return;
-  try{const {data}=await sb.from("songs").select("data").eq("key",k).limit(1);const v=data&&data[0]&&data[0].data&&data[0].data.vc;if(v){VCM[k]=v;show(v);return}}catch(e){}
-  try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});const d=r.data;if(!d||!d.youtube)return;l=d.versions||[];VCM[k]=l;try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}show(l);
+  let l=VCM[k]||(R.songs[k]||{}).vc||s.vc;if(l&&l.length){show(l);return}if(!sb||!ME)return;
+  try{const {data}=await sb.from("songs").select("data").eq("key",k).limit(1);const v=data&&data[0]&&data[0].data&&data[0].data.vc;if(v&&v.length){VCM[k]=v;show(v);return}}catch(e){}
+  if(Date.now()-(VCM[k+"#t"]||0)<2*864e5)return;
+  try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});const d=r.data;l=(d&&d.youtube&&d.versions)||[];if(!l.length){VCM[k+"#t"]=Date.now();try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}return}VCM[k]=l;try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}show(l);
     const {data}=await sb.from("songs").select("data").eq("key",k).limit(1);if(data&&data[0])await sb.from("songs").update({data:{...data[0].data,vc:l}}).eq("key",k);else await sb.from("songs").insert({key:k,a:s.a,t:s.t,data:{vc:l}})}catch(e){}}
 function mkPlayer(vid){vcCheck(cur);clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p style="margin-top:0"><b style="color:#fff">Vidéo pas encore trouvée.</b> La recherche YouTube a une limite par jour : elle reprend demain matin. En attendant, écoute le morceau sur ta plateforme :</p><div id="platPlay"><p class="lbl" style="color:#c9d2df">Recherche du morceau…</p></div><p style="margin:14px 0 6px">Ou colle un lien YouTube :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';platPlay(cur);return}
   if(!ytReady){$("yt").innerHTML='<p class="empty">La vidéo s\'affichera ici dans la version en ligne.</p>';return}player=new YT.Player("yt",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onStateChange:e=>{$("pp")&&($("pp").innerHTML=e.data===1?ICO.pause+" Pause":ICO.play+" Lecture")}}});
@@ -679,7 +682,9 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.easy)easySheet();
   else if(d.skipw){const c=CO();c.week=4;c.cred=0;savePR();closeSheet();coachView(c.dur)}
   else if(d.swap){const i=d.swap.indexOf(":");swapTgt(d.swap.slice(0,i),d.swap.slice(i+1))}
-  else if(b.id==="scPlay"&&PS){const st=PS.plan[PS.i];playScale(...st.sc,met.bpm)}
+  else if(b.id==="scPlay"){SCP&&!SCP.chain?scStop():scStart(0)}
+  else if(b.id==="scChain"){SCP&&SCP.chain?scStop():scStart(1)}
+  else if(d.scv){scStop();SCV.view=d.scv==="all"?"all":+d.scv;scRender()}
   else if(d.gsp&&GP){try{GP.setPlaybackRate(+d.gsp)}catch(e){}document.querySelectorAll("[data-gsp]").forEach(x=>x.classList.toggle("on",x===b))}
   else if(b.id==="gA"&&GP&&GP.getCurrentTime){GA=GP.getCurrentTime();$("gLoop").textContent="Début marqué. Marque la fin du passage."}
   else if(b.id==="gB"&&GP&&GP.getCurrentTime&&GA!=null){GB=GP.getCurrentTime();if(GB<=GA)GB=null;else{$("gLoop").textContent="Boucle active : le passage se répète.";GP.seekTo(GA,true)}}
@@ -885,20 +890,34 @@ function pratDone(){clearInterval(PT);stopMet();PR.log=[...(PR.log||[]),Date.now
 // ---------- Coaching : objectif, gammes, progression (bêta) ----------
 const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],NFR={C:"Do","C#":"Do#",D:"Ré","D#":"Ré#",E:"Mi",F:"Fa","F#":"Fa#",G:"Sol","G#":"Sol#",A:"La","A#":"La#",B:"Si"};
 const SC={pentaMin:{n:"Pentatonique mineure",iv:[0,3,5,7,10]},blues:{n:"Gamme blues",iv:[0,3,5,6,7,10]},pentaMaj:{n:"Pentatonique majeure",iv:[0,2,4,7,9]},major:{n:"Gamme majeure",iv:[0,2,4,5,7,9,11]},minor:{n:"Mineure naturelle",iv:[0,2,3,5,7,8,10]}};
-const BOX=[[0,3],[2,5],[4,8],[7,10],[9,12]],OPS=[40,45,50,55,59,64];
-function scaleNotes(type,key,pos){const rt=NN.indexOf(key);const iv=SC[type].iv.map(x=>(rt+x)%12);let r=(rt-4+12)%12;if(r<1)r+=12;
-  let [a,b]=type.startsWith("penta")||type==="blues"?BOX[(pos-1)%5]:[-1,3];if(type==="pentaMaj"){a-=3;b-=3}let lo=r+a,hi=r+b;if(lo<0){lo+=12;hi+=12}if(hi>17){lo-=12;hi-=12}
-  const out=[];OPS.forEach((o,s)=>{for(let f=Math.max(0,lo);f<=hi;f++){const pc=(o+f)%12;if(iv.includes(pc))out.push({s,f,m:o+f,root:pc===rt})}});return {notes:out,lo:Math.max(0,lo),hi}}
-function fretSVG(type,key,pos){const {notes,lo,hi}=scaleNotes(type,key,pos);const n=hi-lo+1,W=46,H=26,x0=34,y0=18;const w=x0+n*W+10,h=y0+5*H+34;
-  let g=`<svg viewBox="0 0 ${w} ${h}" class="fret" role="img" aria-label="${SC[type].n} de ${NFR[key]}, position ${pos}">`;
-  for(let i=0;i<=n;i++)g+=`<line x1="${x0+i*W}" y1="${y0}" x2="${x0+i*W}" y2="${y0+5*H}" stroke="#1a1918" stroke-width="${i===0&&lo===0?5:1.5}"/>`;
-  ["Mi","Si","Sol","Ré","La","Mi"].forEach((l,i)=>{g+=`<line x1="${x0}" y1="${y0+i*H}" x2="${x0+n*W}" y2="${y0+i*H}" stroke="#1a1918" stroke-width="${1+i*.35}"/><text x="${x0-8}" y="${y0+i*H+4}" font-size="11" text-anchor="end" fill="#1a1918">${l}</text>`});
-  for(let i=0;i<n;i++)g+=`<text x="${x0+i*W+W/2}" y="${y0+5*H+22}" font-size="12" text-anchor="middle" fill="#1a1918" opacity=".7">${lo+i||""}</text>`;
-  notes.forEach(p=>{const cx=p.f===0?x0-2:x0+(p.f-lo)*W-W/2,cy=y0+(5-p.s)*H;g+=`<circle cx="${cx}" cy="${cy}" r="11" fill="${p.root?"#f5899c":"#1a1918"}"/><text x="${cx}" y="${cy+4}" font-size="10" text-anchor="middle" fill="${p.root?"#1a1918":"#fff"}" font-weight="700">${NFR[NN[p.m%12]].replace("#","♯")}</text>`});
+const BOX=[[0,3],[2,5],[4,8],[7,10],[9,12]],OPS=[40,45,50,55,59,64],NECK=15;
+const isPenta=ty=>ty.startsWith("penta")||ty==="blues";
+// fenêtre (cases) de la position p, pour toutes les gammes
+function posWin(ty,key,p){const rt=NN.indexOf(key);const maj=ty==="pentaMaj"||ty==="major";const base=((maj?rt-3:rt)-4+24)%12||12;let [a,b]=BOX[(p-1)%5];if(!isPenta(ty))a-=1;let lo=base+a,hi=base+b;if(lo>12){lo-=12;hi-=12}if(hi>NECK){lo-=12;hi-=12}if(lo<0){lo+=12;hi+=12}return [Math.max(0,lo),hi]}
+function neckNotes(ty,key,lo,hi){const rt=NN.indexOf(key);const iv=SC[ty].iv.map(x=>(rt+x)%12);const out=[];OPS.forEach((o,s)=>{for(let f=lo;f<=hi;f++){const pc=(o+f)%12;if(iv.includes(pc))out.push({s,f,m:o+f,root:pc===rt})}});return out}
+function neckSVG(ty,key,view){const full=view==="all";const [lo,hi]=full?[0,NECK]:posWin(ty,key,view);const notes=neckNotes(ty,key,lo,hi);const n=hi-lo+(lo===0?0:1),W=full?40:50,H=26,x0=34,y0=30;const w=x0+n*W+12,h=y0+5*H+30;const fx=f=>lo===0?(f===0?x0-12:x0+(f-.5)*W):x0+(f-lo+.5)*W;
+  let g=`<svg viewBox="0 0 ${w} ${h}" class="fret${full?" full":""}" role="img" aria-label="${SC[ty].n} de ${NFR[key]}${full?", tout le manche":", position "+view}">`;
+  if(full)for(let p=1;p<=5;p++){const [a,b]=posWin(ty,key,p);const x1=a===0?x0-24:x0+(a-1)*W,x2=x0+b*W;g+=`<g id="pw${p}" class="pwin"><rect x="${x1}" y="${y0-6}" width="${x2-x1}" height="${5*H+12}" rx="4"/></g><text x="${(x1+x2)/2}" y="${y0-12}" font-size="11" text-anchor="middle" fill="#1a1918" opacity=".6">P${p}</text>`}
+  const off=lo===0?0:lo-1;for(let i=0;i<=n;i++)g+=`<line x1="${x0+i*W}" y1="${y0}" x2="${x0+i*W}" y2="${y0+5*H}" stroke="#1a1918" stroke-width="${i===0&&lo===0?5:1.3}"/>`;
+  ["Mi","Si","Sol","Ré","La","Mi"].forEach((l,i)=>{g+=`<line x1="${x0}" y1="${y0+i*H}" x2="${x0+n*W}" y2="${y0+i*H}" stroke="#1a1918" stroke-width="${1+i*.35}"/><text x="${x0-(lo===0?22:8)}" y="${y0+i*H+4}" font-size="11" text-anchor="end" fill="#1a1918">${l}</text>`});
+  for(let i=1;i<=n;i++){const f=off+i;g+=`<text x="${x0+(i-.5)*W}" y="${y0+5*H+20}" font-size="11" text-anchor="middle" fill="#1a1918" opacity="${[3,5,7,9,12,15].includes(f)?.9:.45}">${f}</text>`}
+  notes.forEach(p=>{const cx=fx(p.f),cy=y0+(5-p.s)*H;g+=`<g class="nt${p.root?" rt":""}" id="nt-${p.s}-${p.f}"><circle cx="${cx}" cy="${cy}" r="${full?10:11}"/><text x="${cx}" y="${cy+3.5}" font-size="${full?8.5:10}" text-anchor="middle" font-weight="700">${NFR[NN[p.m%12]].replace("#","♯")}</text></g>`});
   return g+`</svg>`}
-function playScale(type,key,pos,bpm){try{A();const {notes}=scaleNotes(type,key,pos);const up=[...notes].sort((a,b)=>a.m-b.m||a.s-b.s);const seq=[...up,...up.slice(0,-1).reverse()];const dt=60/(bpm||80);let t=ac.currentTime+.1;
-  seq.forEach(p=>{const f=440*Math.pow(2,(p.m-69)/12);const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();o.type="triangle";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2;lp.type="lowpass";lp.frequency.value=2400;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dt*1.6);o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+dt*1.7);o2.stop(t+dt*1.7);t+=dt});return seq.length*dt}catch(e){return 0}}
+// lecteur de gamme : un seul à la fois, vitesse = métronome, note jouée allumée
+let SCV={ty:"pentaMin",key:"A",view:1},SCP=null;
+function scBlock(ty,key,pos){SCV={ty,key,view:SCV.ty===ty&&SCV.key===key&&SCV.view?SCV.view:pos};const pz=isPenta(ty)||true;return `<section class="b sage" id="scbox"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Sur le manche</h3><p>${esc(SC[ty].n)} de ${NFR[key]} · une note par clic du métronome</p></div></div>
+  <div class="chips scv">${[1,2,3,4,5].map(p=>`<button data-scv="${p}">Position ${p}</button>`).join("")}<button data-scv="all">Tout le manche</button></div><div class="neckwrap" id="neck"></div>
+  <p class="lbl" style="margin:6px 0 8px">Cerclé de rose : ${NFR[key]}, la note de base. La note jouée s'allume en rose.</p>
+  <div class="r2"><button class="pri" id="scPlay">▶ Écouter la position</button><button id="scChain">▶ Enchaîner les 5 positions</button></div></section>`}
+function scRender(){const e=$("neck");if(!e)return;e.innerHTML=neckSVG(SCV.ty,SCV.key,SCV.view);document.querySelectorAll("[data-scv]").forEach(b=>b.classList.toggle("on",String(SCV.view)===b.dataset.scv));const pb=$("scPlay");if(pb)pb.textContent=SCP&&!SCP.chain?"■ Arrêter":(SCV.view==="all"?"▶ Écouter tout le manche":"▶ Écouter la position "+SCV.view);const cb=$("scChain");if(cb)cb.textContent=SCP&&SCP.chain?"■ Arrêter":"▶ Enchaîner les 5 positions"}
+function scSeq(p){const [lo,hi]=posWin(SCV.ty,SCV.key,p);const up=neckNotes(SCV.ty,SCV.key,lo,hi).sort((a,b)=>a.m-b.m||b.s-a.s);return [...up,...up.slice(0,-1).reverse()].map(x=>({...x,p}))}
+function scNote(m,dur){try{A();const t=ac.currentTime+.01,f=440*Math.pow(2,(m-69)/12);const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();o.type="triangle";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2;lp.type="lowpass";lp.frequency.value=2400;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+Math.min(1.2,dur*1.5));o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+1.3);o2.stop(t+1.3)}catch(e){}}
+function scStop(){if(SCP){clearTimeout(SCP.tm);SCP=null}document.querySelectorAll(".nt.on").forEach(x=>x.classList.remove("on"));scRender()}
+function scStart(chain){scStop();let seq;if(chain){seq=[1,2,3,4,5].flatMap(scSeq);SCV.view="all"}else if(SCV.view==="all"){seq=[1,2,3,4,5].flatMap(scSeq)}else seq=scSeq(SCV.view);SCP={seq,i:0,chain:!!chain};scRender();scStep()}
+function scStep(){const P=SCP;if(!P||!$("neck")){SCP=null;return}const n=P.seq[P.i];if(!n){scStop();return}document.querySelectorAll(".nt.on").forEach(x=>x.classList.remove("on"));
+  if(SCV.view==="all")document.querySelectorAll(".pwin").forEach(x=>x.classList.toggle("cur",x.id==="pw"+n.p));
+  const el=document.getElementById(`nt-${n.s}-${n.f}`);if(el)el.classList.add("on");const dt=60/(met.bpm||80);scNote(n.m,dt);P.i++;P.tm=setTimeout(scStep,dt*1000)}
 
 // ---------- Pratique : temps, gamme, ce qu'on travaille ----------
 const SCALES=[["pentaMin","Pentatonique mineure","la base du rock et du blues","A","YH6KGcpHUOg"],["blues","Gamme blues","la pentatonique + la blue note","A","iqkaFBs_n28"],["pentaMaj","Pentatonique majeure","le son country-rock","G",""],["major","Gamme majeure","do ré mi fa sol la si do","C",""],["minor","Mineure naturelle","le son mélancolique","A",""]];
@@ -972,18 +991,18 @@ let GP=null,GA=null,GB=null,GLT=null;
 function songCard(t){return `<section class="b mint"><span class="kicker">${t.set?"Ton morceau":"Ton objectif"}</span><h3 style="margin:2px 0 4px">${esc(tName(t))}</h3><p class="lbl" style="margin:0 0 8px">${esc(t.a||"")}${t.key?" · tonalité "+esc(t.key):""}${t.capo?" · capo "+t.capo:""}</p>
   ${t.grid&&t.grid.length?`<div class="cgrid">${t.grid.map(x=>`<p><b>${esc(x.s)}</b>${esc(x.c)}</p>`).join("")}</div>`:`<p class="lbl">Pas encore de grille : elle arrive avec la mise à jour de nuit.</p>`}
   <div class="tchips" style="margin-top:10px">${t.songId?`<a class="tb t10" href="#s-${esc(t.songId)}~home" style="display:inline-flex;align-items:center">Fiche complète</a>`:""}<button class="tb t15" data-easy="1">Trop facile ?</button><button class="tb t20" data-wzonly="3">Autre morceau</button><button class="tb t5" data-wzonly="2">Autre gamme</button></div></section>`}
-function drawCoach(){const P=PS,st=P.plan[P.i],c=CO(),t=tgtInfo(c.tgt),w=Math.min(4,c.week);const mm=Math.floor(P.left/60),ss=String(P.left%60).padStart(2,"0");if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);GA=GB=null;
+function drawCoach(){if(SCP){clearTimeout(SCP.tm);SCP=null}const P=PS,st=P.plan[P.i],c=CO(),t=tgtInfo(c.tgt),w=Math.min(4,c.week);const mm=Math.floor(P.left/60),ss=String(P.left%60).padStart(2,"0");if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);GA=GB=null;
   const lab=x=>x.k==="doigts"?"Échauffement":x.k==="gamme"?"Gamme":t.set?"Morceau":"Objectif";const sess=Math.min(c.freq,weekSess()+1);
   V.innerHTML=`<section class="b lime title"><span class="kicker">Séance ${sess} sur ${c.freq} cette semaine · semaine ${w} sur 4 · ${WK[w-1].t}</span><h2>${esc(tName(t))}</h2>
    <div class="steps">${P.plan.map((x,i)=>`<span class="${i===P.i?"on":i<P.i?"done":""}">${i+1}. ${lab(x)} · ${x.min} min</span>`).join("")}</div>
    ${P.intro?`<p style="margin-top:12px">Appuie sur « Démarrer la séance ». Le minuteur passe d'une étape à l'autre tout seul, une cloche te prévient. À la fin, tu dis comment ça s'est passé et la séance suivante s'ajuste.</p>`:""}</section>
   <div class="pcols"><div><section class="b blue"><span class="kicker">Étape ${P.i+1} sur ${P.plan.length} · ${lab(st)}</span><h3 style="margin:4px 0 0">${esc(st.t)}</h3><div class="timer" id="ptime">${mm}:${ss}</div><p>${esc(st.how)}</p>
    <div class="r3"><button id="pPrev" ${P.i?"":"disabled"}>‹ Étape</button><button class="pri" id="pRun">${P.run?"Pause":P.intro?"▶ Démarrer la séance":"Reprendre"}</button><button id="pNext">${P.i<P.plan.length-1?"Étape ›":"Bilan ›"}</button></div></section>
-   ${st.sc?`<section class="b sage"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Sur le manche</h3><p>${esc(st.t)}</p></div></div>${fretSVG(...st.sc)}<button id="scPlay" style="width:100%;margin-top:10px">▶ Écouter la gamme</button></section>`:""}
+   ${st.sc?scBlock(...st.sc):""}
    ${st.k==="obj"?`<section class="b sage"><div class="head"><span class="dot">${ICO.play}</span><div><h3>Le tuto</h3><p>Vitesse conseillée cette semaine : ${Math.round(st.sp*100)} %</p></div></div>${t.yt?`<div class="tutobox"><div id="gvid"></div></div>
      <div class="r3b" style="margin-top:8px">${[.6,.75,.9,1].map(s=>`<button data-gsp="${s}" class="${s===st.sp?"on":""}">${Math.round(s*100)} %</button>`).join("")}</div><div class="r3" style="margin-top:6px"><button id="gA">Début A</button><button id="gB">Fin B</button><button id="gX">Effacer</button></div><p class="lbl" id="gLoop">Boucle : marque le début puis la fin du passage à travailler, il se répète tout seul.</p>`:`<div class="tutobox" id="pvid"><p class="lbl" style="padding:12px">Recherche d'un tuto…</p></div>`}</section>`:""}</div>
    <div>${songCard(t)}${st.bpm?`<section class="b pink"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Métronome</h3><p>Ton tempo actuel, ajusté après chaque bilan</p></div></div><div class="bpm"><span id="bpmV"></span><small> bpm</small></div><div class="beats" id="beats"></div><div class="r3"><button id="m5" aria-label="Moins 5 bpm">−5</button><button class="pri ic" id="mp">${ICO.play} Démarrer</button><button id="p5" aria-label="Plus 5 bpm">+5</button></div></section>`:""}</div></div>`;
-  if(st.bpm){met.bpm=st.bpm;met.sig=4;met.mode="click";metUI()}
+  if(st.bpm){met.bpm=st.bpm;met.sig=4;met.mode="click";metUI()}if(st.sc)scRender();
   if(st.k==="obj"&&!t.yt&&t.q)loadVid(t.q,0);
   if(st.k==="obj"&&t.yt){const mk=()=>{GP=new YT.Player("gvid",{videoId:t.yt,width:"100%",height:"100%",playerVars:{rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{try{e.target.setPlaybackRate(st.sp)}catch(x){}}}})};if(window.YT&&YT.Player)mk();else{const tm=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(tm);if($("gvid"))mk()}},300)}
     GLT=setInterval(()=>{if(GP&&GA!=null&&GB!=null&&GP.getCurrentTime&&GP.getCurrentTime()>=GB)GP.seekTo(GA,true)},200)}}
@@ -994,7 +1013,7 @@ function easySheet(){const c=CO(),t=tgtInfo(c.tgt);let pool=[];
   <button class="pri" data-skipw="1" style="width:100%;margin:8px 0 14px">Passer à la semaine 4 · au tempo</button><p class="wzq">Ou un autre défi</p><div class="glist">${pool.map(p=>`<button data-swap="${p.tg.k}:${esc(p.tg.id)}"><b>${esc(p.n)}</b><small>${esc(p.a||"")}</small></button>`).join("")}</div><button class="lnk" data-wzonly="3" style="margin-top:10px">Choisir dans toutes les catégories</button>`)}
 function swapTgt(k,id){const c=CO();c.tgt={k,id};c.week=1;c.cred=0;savePR();closeSheet();coachView(c.dur)}
 function coachStep(d){const P=PS;const n=P.i+d;if(n>=P.plan.length){bilanView();return}if(n<0)return;P.i=n;P.intro=0;P.left=P.plan[n].min*60;stopMet();drawCoach();if(P.run&&P.plan[n].bpm)startMet()}
-function bilanView(){clearInterval(PT);stopMet();if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);
+function bilanView(){if(SCP){clearTimeout(SCP.tm);SCP=null}clearInterval(PT);stopMet();if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);
   V.innerHTML=`<section class="b lime title"><span class="kicker">Bilan</span><h2>Comment ça s'est passé ?</h2><p>Ta réponse règle la prochaine séance : le tempo, et le moment où tu passes à l'étape suivante.</p><div class="acts"><button data-rate="2">😎 Facile</button><button data-rate="1">👍 Juste bien</button><button data-rate="0">😅 Trop dur</button></div></section>`}
 function rate(r){const c=CO();if(!c)return;const dT=[-4,3,6][r];const oldG=c.t.gamme;c.t.doigts=Math.max(40,c.t.doigts+dT);c.t.gamme=Math.max(40,c.t.gamme+dT);c.hist=[...(c.hist||[]),c.t.gamme].slice(-30);
   c.cred+=[0,1,1.5][r];let msg="";if(c.cred>=c.freq){c.cred=0;c.week++;msg=c.week>4?"Objectif atteint, bravo !":`On passe à la semaine ${c.week} : ${WK[c.week-1].t.toLowerCase()}.`}
