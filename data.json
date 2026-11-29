@@ -263,5 +263,187 @@
     }
    ]
   }
+ },
+ "suggestions": {
+  "wonderwall": {
+   "t": "Wonderwall",
+   "a": "Oasis",
+   "styles": [
+    "Rock",
+    "Pop"
+   ],
+   "key": "F#m",
+   "capo": 2,
+   "bpm": 87,
+   "sig": 4,
+   "groove": "rock",
+   "versions": [
+    {
+     "l": "Original",
+     "k": "F#m",
+     "yt": "bx1Bh8ZvH84"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Em7 G Dsus4 A7sus4 (×4)"
+    },
+    {
+     "s": "Couplet",
+     "c": "Em7 G Dsus4 A7sus4"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "Cadd9 Dsus4 Em7 (×3) | Cadd9 Dsus4 A7sus4"
+    },
+    {
+     "s": "Refrain",
+     "c": "Cadd9 Em7 G Em7 (×3) | Cadd9 Em7 G A7sus4"
+    }
+   ],
+   "note": "Capo 2 et formes de Em : les doigts 3 et 4 restent posés sur les cordes aiguës presque tout le morceau."
+  },
+  "knockin": {
+   "t": "Knockin' on Heaven's Door",
+   "a": "Bob Dylan",
+   "styles": [
+    "Folk",
+    "Rock"
+   ],
+   "key": "G",
+   "capo": 0,
+   "bpm": 69,
+   "sig": 4,
+   "groove": "ballade",
+   "versions": [
+    {
+     "l": "Original",
+     "k": "G",
+     "yt": "rm9coqlk8fY"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "G D Am | G D C"
+    },
+    {
+     "s": "Refrain",
+     "c": "G D Am | G D C (×2)"
+    }
+   ],
+   "note": "Deux enchaînements seulement : idéal pour travailler un strumming régulier en groupe."
+  },
+  "horse": {
+   "t": "A Horse with No Name",
+   "a": "America",
+   "styles": [
+    "Folk"
+   ],
+   "key": "Em",
+   "capo": 0,
+   "bpm": 122,
+   "sig": 4,
+   "groove": "rock",
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Em",
+     "yt": "na47wMFfQCo"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Tout le morceau",
+     "c": "Em D6add9 (en boucle)"
+    }
+   ],
+   "note": "Deux accords tout le long : on se concentre sur la rythmique et la régularité."
+  },
+  "zombie": {
+   "t": "Zombie",
+   "a": "The Cranberries",
+   "styles": [
+    "Rock"
+   ],
+   "key": "Em",
+   "capo": 0,
+   "bpm": 84,
+   "sig": 4,
+   "groove": "rock",
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Em",
+     "yt": "6Ejga4kJUts"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Tout le morceau",
+     "c": "Em Cmaj7 G D/F# (en boucle)"
+    }
+   ],
+   "note": "Même grille du début à la fin : on joue sur les nuances, arpèges dans les couplets et saturation dans le refrain."
+  },
+  "wishyou": {
+   "t": "Wish You Were Here",
+   "a": "Pink Floyd",
+   "styles": [
+    "Rock",
+    "Folk"
+   ],
+   "key": "G",
+   "capo": 0,
+   "bpm": 61,
+   "sig": 4,
+   "groove": "ballade",
+   "versions": [
+    {
+     "l": "Original",
+     "k": "G",
+     "yt": "4K6cvc27_CE"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Em7 G | Em7 G | Em7 A7sus4 | Em7 A7sus4 | G"
+    },
+    {
+     "s": "Couplet",
+     "c": "C D/F# Am G | D/F# C Am G"
+    }
+   ],
+   "note": "L'intro est un riff joué entre les accords Em7 et G : commence lentement."
+  },
+  "standbyme": {
+   "t": "Stand By Me",
+   "a": "Ben E. King",
+   "styles": [
+    "Soul",
+    "Pop"
+   ],
+   "key": "A",
+   "capo": 2,
+   "bpm": 118,
+   "sig": 4,
+   "groove": "ballade",
+   "versions": [
+    {
+     "l": "Original",
+     "k": "A",
+     "yt": "eJ4i-QbXG54"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet et refrain",
+     "c": "G | Em | C D | G"
+    }
+   ],
+   "note": "Capo 2 et formes de G pour la tonalité d'origine. Grille à quatre temps par accord."
+  }
  }
 }

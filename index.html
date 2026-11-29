@@ -12,10 +12,10 @@
    PICTURE: la vidéo et les gros chiffres (bpm, capo) portent l'écran ; les accords en très grand.
    COLOUR and TYPE: fond bleu nuit, blocs citron, rose, menthe, bleu ; Inter Tight serré, capitales pour les titres.
    LAYOUT: une colonne de blocs sur mobile, deux colonnes sur grand écran ; ergots entre les blocs. */
-:root{--nv:#17202d;--ink:#131a24;--lime:#d6f45b;--pink:#f6d2e7;--mint:#c7efde;--blue:#76abe0;--mute:rgba(19,26,36,.62)}
+:root{--nv:#1b1b1a;--ink:#1a1918;--lime:#ff8a1e;--pink:#f5899c;--mint:#c6d1d4;--blue:#f2efe9;--mute:rgba(26,25,24,.64)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--nv);color:var(--ink);font:500 16px/1.4 "Inter Tight",system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em}
-h1,h2,h3{margin:0;font-weight:700;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,h3{margin:0;font-weight:500;line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .wrap{max-width:1100px;margin:0 auto;padding:10px max(3vw,10px) 60px}
 .b{position:relative;border-radius:30px;padding:20px 22px;margin-top:8px}
 .b+.b::before{content:"";position:absolute;top:-12px;left:var(--tab,46%);width:40px;height:20px;border-radius:9px;background:inherit}
@@ -34,9 +34,9 @@ button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:3
 .card .row{display:flex;align-items:center;gap:12px}
 .card h2{font-size:clamp(30px,5vw,40px);text-transform:uppercase}
 .card ol{margin:auto 0 0;padding-left:20px;color:var(--mute)}
-.card .n{font:800 56px/1 "Inter Tight";letter-spacing:-.05em;margin-left:auto}
+.card .n{font:400 60px/1 "Inter Tight";letter-spacing:-.05em;margin-left:auto}
 .song{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;border-radius:30px;padding:14px 18px;margin-top:8px;position:relative}
-.song .t{font:700 clamp(20px,3.2vw,26px)/1.05 "Inter Tight";text-transform:uppercase;letter-spacing:-.03em}
+.song .t{font:500 clamp(20px,3.2vw,26px)/1.05 "Inter Tight";text-transform:uppercase;letter-spacing:-.03em}
 .song .a{color:var(--mute);font-size:15px}
 .song .go{margin-left:auto;font:700 30px "Inter Tight"}
 .song:focus-visible{outline:3px solid #fff}
@@ -54,39 +54,46 @@ button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:3
 .title h2{font-size:clamp(32px,6vw,54px);text-transform:uppercase}
 .title p{margin:8px 0 0;color:var(--mute)}
 .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px}
-.facts div{font:800 34px/1 "Inter Tight";letter-spacing:-.04em}.facts small{display:block;font:500 13px "Inter Tight";color:var(--mute);margin-bottom:4px;letter-spacing:0}
+.facts div{font:400 38px/1 "Inter Tight";letter-spacing:-.04em}.facts small{display:block;font:500 13px "Inter Tight";color:var(--mute);margin-bottom:4px;letter-spacing:0}
 .note{font-size:15px;color:var(--mute);margin:12px 0 0}
 .sec{padding:10px 0;border-top:1.5px solid rgba(19,26,36,.12)}.sec:first-child{border-top:0}
 .sec b{display:block;font:600 13px "Inter Tight";color:var(--mute);margin-bottom:2px;text-transform:uppercase;letter-spacing:.02em}
-.chords{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font:800 30px/1.15 "Inter Tight";letter-spacing:-.04em}
+.chords{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font:600 30px/1.15 "Inter Tight";letter-spacing:-.04em}
 .chords .x{font:500 18px "Inter Tight";color:var(--mute)}
 .stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;text-align:center;margin-top:8px}
 .stepper button{padding:0;font-size:24px}
 .stepper span{font:700 20px "Inter Tight"}
-.bpm{font:800 clamp(80px,16vw,120px)/.9 "Inter Tight";letter-spacing:-.06em;text-align:center;font-variant-numeric:tabular-nums}
+.bpm{font:400 clamp(84px,16vw,128px)/.9 "Inter Tight";letter-spacing:-.06em;text-align:center;font-variant-numeric:tabular-nums}
 .bpm small{font:600 16px "Inter Tight";letter-spacing:0}
 .beats{display:flex;justify-content:center;gap:12px;margin:14px 0}
 .beats i{width:16px;height:16px;border-radius:50%;background:rgba(19,26,36,.18)}.beats i.a{width:22px;height:22px}
 .beats i.lit{background:var(--ink)}
 select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:0 18px;margin-top:8px}
 .bar{display:flex;justify-content:center;gap:10px;border-radius:30px;padding:10px}
-.empty{color:#c9d2df;padding:20px}
+.empty{color:#cfcac2;padding:20px}
 .conn .chips{margin-top:12px}.conn{margin-top:8px}
-.fil{margin:12px 0 6px}.fil button{border-color:#76abe0;color:#e6ecf3;min-height:44px}.fil button.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.fil{margin:12px 0 6px}.fil button{border-color:rgba(255,255,255,.35);color:#eeeae3;min-height:44px}.fil button.on{background:#ff8a1e;color:var(--ink);border-color:#ff8a1e}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 8px}
 .intro{max-width:62ch;margin-top:10px!important;font-size:15px;color:var(--ink)!important;opacity:.75}
-.gtr{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:18px 18px 18px 22px;min-height:150px;background:radial-gradient(120% 140% at 85% 50%,#2a3a52 0%,#0c1119 70%);color:#fff;--bg2:#0c1119}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+.day{position:relative;display:flex;align-items:center;gap:14px;min-height:150px;padding:18px 18px 18px 22px}
+.day .gtxt{position:relative;z-index:1;flex:1;min-width:0;pointer-events:none}
+.day h2{font-size:clamp(28px,4.4vw,46px);text-transform:uppercase;margin:4px 0 6px}
+.day p{margin:0;color:var(--mute);font-size:15px}.day .go2{margin-top:8px;color:var(--ink);font-weight:700}
+.day button{position:relative;z-index:2;width:52px;padding:0;font-size:22px;align-self:flex-start}
+.gtr{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:18px 18px 18px 22px;min-height:150px;background:radial-gradient(120% 150% at 80% 115%,#ff6a3a 0%,#8a3a2a 28%,#141413 66%);color:#fff;--bg2:#141413}
 .gtr .gtxt{position:relative;z-index:1;flex:1;min-width:0;pointer-events:none}
 .gtr h2{font-size:clamp(32px,6vw,58px);text-transform:uppercase;margin:4px 0 6px;color:#fff}
 .gtr p{margin:0;color:rgba(255,255,255,.78);font-size:15px;max-width:46ch}
-.glbl{font-size:13px;color:var(--lime);font-weight:600}
+.glbl{font-size:13px;color:#ffb072;font-weight:600}
 .gsvg{position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(-12deg);width:min(70%,560px);height:auto;color:#fff;opacity:.16;pointer-events:none}
 .gwiki{position:absolute;inset:0;z-index:1;border-radius:30px}
 .gwiki:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .gtr button{position:relative;z-index:2;width:52px;padding:0;font-size:22px;align-self:flex-start;color:#fff;border-color:rgba(255,255,255,.5)}
 .gtr:hover .gsvg{opacity:.24}
-.newcard{border:2px dashed #76abe0;color:#c9d2df;justify-content:center;align-items:center;text-align:center}
-.newcard h2{color:#fff}.plus{font:800 64px/1 "Inter Tight";color:var(--lime)}
+.newcard{border:1.5px dashed rgba(255,255,255,.3);color:#cfcac2;justify-content:center;align-items:center;text-align:center}
+.newcard h2{color:#fff}.plus{font:300 64px/1 "Inter Tight";color:#ff8a1e}
 .song{display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 10px 8px 18px;margin-top:8px}
 .smain{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;flex:1;cursor:pointer;padding:6px 0;min-width:0}
 .smain:focus-visible{outline:3px solid #fff}
@@ -99,12 +106,12 @@ select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:99px
 textarea.in{min-height:110px}
 .rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1.5px solid rgba(19,26,36,.12)}
 @media(max-width:600px){.song{flex-wrap:wrap;padding-right:14px}.sctl{margin-left:56px}}
-.lime{background:var(--lime)}.pink{background:var(--pink)}.mint{background:var(--mint)}.blue{background:var(--blue)}
+.lime{background:linear-gradient(172deg,#ff9b22 0%,#ff7a24 70%,#ff6a3a 100%)}.pink{background:linear-gradient(172deg,#f5899c 0%,#f8a196 100%)}.mint{background:radial-gradient(140% 75% at 50% 118%,rgba(255,112,72,.85) 0%,rgba(247,137,150,.45) 32%,rgba(198,209,212,0) 62%),#c6d1d4}.blue{background:#f2efe9}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="b lime top"><div><h1 id="home">Setlists</h1><p>Vos morceaux, prêts à jouer.</p><p class="intro" id="intro">Cette application centralise vos playlists pour apprendre à jouer vos morceaux. Les vidéos viennent de YouTube, et vous pouvez ajouter vos playlists directement depuis vos plateformes de streaming.</p></div><button class="back" id="backBtn" hidden>← Retour</button></header>
+<header class="b blue top"><div><h1 id="home">Setlists</h1><p>Vos morceaux, prêts à jouer.</p><p class="intro" id="intro">Cette application centralise vos playlists pour apprendre à jouer vos morceaux. Les vidéos viennent de YouTube, et vous pouvez ajouter vos playlists directement depuis vos plateformes de streaming.</p></div><button class="back" id="backBtn" hidden>← Retour</button></header>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
@@ -223,6 +230,15 @@ const GWIKI={"Jimi Hendrix": "Jimi_Hendrix", "Hank Marvin": "Hank_Marvin", "Keit
 let gIdx=Math.floor(Math.random()*GTR.length);
 function gtrBento(){const [n,l,t]=GTR[gIdx%GTR.length];return `<section class="b gtr" id="gtr"><a class="gwiki" href="https://fr.wikipedia.org/wiki/${encodeURIComponent(GWIKI[n]||n)}" target="_blank" rel="noopener" aria-label="Fiche Wikipédia de ${esc(n)}"></a><svg viewBox="0 0 300 100" aria-hidden="true" class="gsvg">${GSVG[t]}</svg><div class="gtxt"><span class="glbl">Guitariste du jour · fiche Wikipédia ↗</span><h2>${esc(n)}</h2><p>${esc(l)}</p></div><button data-gnext="1" aria-label="Un autre guitariste">↻</button></section>`}
 
+
+let sIdx=Math.floor(Math.random()*1000);
+function dayBento(){const used=new Set(allLists().flatMap(l=>l.songs));const pool=Object.entries(D.suggestions||{}).filter(([id])=>!used.has(id));if(!pool.length)return"";
+  const [id,s]=pool[sIdx%pool.length];return `<section class="b lime day" id="day"><a class="gwiki" href="#s-${esc(id)}~home" aria-label="Voir la fiche de ${esc(s.t)}"></a><div class="gtxt"><span class="glbl" style="color:var(--ink);opacity:.7">Morceau du jour · suggestion</span><h2>${esc(s.t)}</h2><p>${esc(s.a)} · ${esc(s.key)} · ${s.capo?"capo "+s.capo:"sans capo"}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</p><p class="go2">Voir la fiche ›</p></div><button data-snext="1" aria-label="Une autre suggestion">↻</button></section>`}
+function addToSheet(sid){const s=SG(sid);const mine=L.lists;
+  sheet(`<h3 style="font-size:24px;text-transform:uppercase">Ajouter « ${esc(s.t)} »</h3><p class="lbl">Choisis une de tes listes.</p>
+  ${mine.map(l=>`<div class="rrow"><span><b>${esc(l.name)}</b><br><span class="lbl">${l.songs.length} morceaux</span></span>${l.songs.includes(sid)?'<span class="lbl">Déjà dedans</span>':`<button data-addto="${esc(l.id)}" data-sid="${esc(sid)}">Ajouter</button>`}</div>`).join("")||'<p>Tu n\'as pas encore de liste perso.</p>'}
+  <button class="pri" data-newwith="${esc(sid)}" style="width:100%;margin-top:12px">+ Nouvelle liste avec ce morceau</button>`)}
+
 // ---------- vues ----------
 const COL=["blue","mint","pink","lime"];
 const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -235,7 +251,7 @@ let L={lists:[],songs:{}};try{const o=JSON.parse(localStorage.getItem("setlists_
 const saveL=()=>{try{localStorage.setItem("setlists_perso",JSON.stringify(L))}catch(e){}};
 const allLists=()=>[...D.lists.map(l=>({...l,ro:1})),...L.lists];
 const findList=id=>allLists().find(x=>x.id===id);
-const SG=id=>L.songs[id]||D.songs[id];
+const SG=id=>L.songs[id]||D.songs[id]||(D.suggestions||{})[id];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null};
 let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
@@ -243,7 +259,7 @@ const PL={spotify:"Spotify",deezer:"Deezer",apple:"Apple Music",ytm:"YouTube Mus
 let yearF="";
 function home(){$("backBtn").hidden=true;$("intro").hidden=false;const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF));const nAll=Object.keys({...D.songs,...L.songs}).length;
-  V.innerHTML=`${gtrBento()}<div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
+  V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
   <div class="grid2"><button class="card lime" data-all="1"><div class="row"><div class="dot">${ICO.note}</div><span class="lbl" style="margin:0">Répertoire</span><span class="n">${nAll}</span></div><h2>Tous les morceaux</h2><p class="lbl" style="margin-top:auto">Chercher, filtrer par style, artiste, année.</p></button>
   ${shown.map((l,i)=>`<button class="card ${COL[i%4]}" data-l="${esc(l.id)}"><div class="row"><div class="dot">${l.year?esc(String(l.year).slice(2)):"♪"}<small>${esc(l.ro?"Groupe":"Perso")}</small></div><span class="lbl" style="margin:0">${l.ro?"Liste du groupe":"Ma liste"}${l.year?"<br>"+esc(l.year):""}</span><span class="n">${l.songs.length}</span></div><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol></button>`).join("")}
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
@@ -309,7 +325,7 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
   $("backBtn").hidden=false;$("backBtn").dataset.to=from||"";
   V.innerHTML=`<section class="b lime title" style="--tab:70%"><h2>${esc(s.t)}</h2><p>${esc(s.a)}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</p>
     <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
-    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}</section>
+    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}<div class="acts"><button class="pri" data-addsheet="${esc(id)}">+ Ajouter à une liste</button>${(D.suggestions||{})[id]?'<span class="lbl" style="align-self:center">Suggestion du jour</span>':""}</div></section>
   <div class="desk"><div>
     <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)} · ${esc(v.k)}</button>`).join("")}</div><div class="video"><div id="yt"></div></div>
     <section class="b blue ctrl" style="--tab:30%">
@@ -367,6 +383,10 @@ function metUI(){$("bpmV").textContent=met.bpm;const c=cfg();$("beats").innerHTM
 // ---------- événements ----------
 document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();return}const b=e.target.closest("button,[data-l]");if(!b)return;const d=b.dataset;
   if(d.l)location.hash="l-"+d.l;else if(d.s)location.hash="s-"+d.s+"~"+(d.from||"");
+  else if(d.snext){sIdx++;const g=$("day");if(g)g.outerHTML=dayBento()}
+  else if(d.addsheet)addToSheet(d.addsheet);
+  else if(d.addto){const l=L.lists.find(x=>x.id===d.addto);if(l&&!l.songs.includes(d.sid)){l.songs.push(d.sid);saveL()}closeSheet();location.hash="l-"+d.addto}
+  else if(d.newwith){const n={id:"p-"+uid(),name:"Nouvelle liste",songs:[d.newwith]};L.lists.push(n);saveL();closeSheet();location.hash="l-"+n.id;setTimeout(()=>renSheet(n.id),50)}
   else if(d.gnext){gIdx++;const g=$("gtr");if(g)g.outerHTML=gtrBento()}
   else if(b.id==="pitchHelp")pitchSheet();
   else if(d.yf!==undefined){yearF=d.yf;home()}
