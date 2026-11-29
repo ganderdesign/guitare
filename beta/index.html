@@ -846,7 +846,7 @@ $("home").addEventListener("click",()=>location.hash="");
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 let LASTV="",T0=Date.now(),TACT=0,TVIS=Date.now();
 function pageName(){const x=location.hash.slice(1);if(!x)return "Accueil";if(x==="all")return "Tous les morceaux";if(x==="sugg")return "Suggestions";if(x==="stats")return "Statistiques";if(x.startsWith("l-"))return "Setlist";if(x.startsWith("s-"))return "Fiche morceau";if(x.startsWith("coach-"))return "Séance de pratique";if(x.startsWith("prat-"))return "Échauffement flash";if(x.startsWith("u-"))return "Playlists d'un membre";if(x.startsWith("join-"))return "Invitation";return "Autre"}
-function trackView(){const p=pageName();if(p!==LASTV){LASTV=p;logEv("vue",p)}}
+function trackView(){if(!sb||!ME)return;const p=pageName();if(p!==LASTV){LASTV=p;logEv("vue",p)}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){TACT+=Date.now()-TVIS;const s=Math.round(TACT/1000);if(s>=10)logEv("duree",String(s));TACT=0}else TVIS=Date.now()});
 function route(){setTimeout(paBar,0);setTimeout(onlUI,0);setTimeout(trackView,400);if(!location.hash.startsWith("#prat-")&&!location.hash.startsWith("#coach-")&&typeof PT!=="undefined"){clearInterval(PT);PS=null;if(typeof GP!=="undefined"&&GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}}if(!location.hash.startsWith("#s-"))auReset();if($("intro"))$("intro").hidden=!!location.hash.slice(1);const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
   if(h==="all")allView();else if(h==="sugg")suggView();else if(h.startsWith("prat-"))pratView(+h.slice(5));else if(h.startsWith("coach-"))coachView(+h.slice(6));else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("me-")){home();const c=h.slice(3);try{sessionStorage.setItem("setlists_link",c)}catch(e){}if(sb)linkDevice(c)}else if(h==="stats")statsView();else if(h.startsWith("u-")){const [u,n]=h.slice(2).split("~");userView(u,decodeURIComponent(n||"?"))}else if(h.startsWith("join-")){home();joinFlow(h.slice(5))}else if(h.startsWith("g-")){const l=allLists().find(x=>x.rid===h.slice(2));if(l)location.replace("#l-"+l.id);else home()}else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
@@ -1237,7 +1237,7 @@ async function linkDevice(code,msgEl){try{if(!ME){const {data,error}=await sb.au
   catch(e){try{sessionStorage.removeItem("setlists_link")}catch(x){}if(msgEl)msgEl.textContent="Ce code ne correspond à personne. Vérifie-le dans ton profil, sur ton autre appareil.";else{nameSheet();$("nmCode").hidden=false;$("nmHas").hidden=true;$("nmMsg").textContent="Ce lien ne correspond à personne. Entre ton code, ou ton prénom si tu es nouveau."}return false}}
 async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_URL,SB_KEY);try{const {data}=await sb.auth.getSession();ME=data.session?.user||null}catch(e){}
   if(ME)await whoami();let lk=null;try{lk=sessionStorage.getItem("setlists_link")}catch(e){}if(lk){await linkDevice(lk);return}
-  if(ME&&MYNAME){await pull();logEv("open",devName());meUI();route();pushAll();enrichMine()}else nameSheet()}
+  if(ME&&MYNAME){await pull();logEv("open",devName());trackView();meUI();route();pushAll();enrichMine()}else nameSheet()}
 fetch((BETA?"../":"")+"data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 }
 </script>
