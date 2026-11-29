@@ -321,6 +321,18 @@ header.top.blue{background:transparent!important}header.top>.brand::before{displ
 .prat.pink .kicker,.tunt.sage .kicker{color:var(--fl)}
 @media(max-width:640px){.topbg{height:430px;background-image:linear-gradient(180deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,.62) 40%,rgba(14,14,14,.75) 70%),url(https://ganderdesign.github.io/guitare/img/bandeau-m.jpg);background-position:30% 35%}.wrap{padding-left:16px;padding-right:16px}}
 @media(max-width:640px){.prat .ls,.pright .ringbox small{display:none}}
+@media(max-width:640px){
+.grid2{grid-template-columns:1fr 1fr!important;gap:8px!important}
+.grid2>.card:not(.newcard){display:flex!important;flex-direction:column;aspect-ratio:1/1;padding:12px 12px 10px!important;margin-top:0!important;gap:4px;min-width:0}
+.grid2>.card:not(.newcard) .kicker{font-size:10px;text-align:left;align-self:flex-start;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid2>.card:not(.newcard) h2{font-size:18px!important;line-height:1.08!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.grid2>.card .cfoot{display:flex!important;align-items:flex-end;justify-content:space-between;margin-top:auto;gap:6px}
+.grid2>.card .cfoot .mosaic{margin-right:auto!important;grid-template-columns:repeat(2,18px)!important;grid-template-rows:repeat(2,18px)!important;height:auto;aspect-ratio:auto}
+.grid2>.card .cfoot .mosaic .mcov{width:18px!important;height:18px!important}
+.grid2>.card .bignum{display:flex!important;flex-direction:column;align-items:flex-end;gap:0!important;font-size:9px!important;letter-spacing:.06em}
+.grid2>.card .bignum b{font-size:36px!important;line-height:.85!important}
+.actrow{grid-template-columns:1fr 1fr!important}.actrow button{font-size:13px!important;padding:0 10px!important;min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -1338,7 +1350,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795975114";
+const APPVER="1795975226";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
