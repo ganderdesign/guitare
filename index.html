@@ -620,6 +620,8 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="ngGo")createGroup($("ngIn").value.trim(),b.dataset.lid);
   else if(b.id==="joinGo")joinGroup(b.dataset.code);
   else if(d.leave)leaveGroup(d.leave);
+  else if(b.id==="grRen")renameGroup(b.dataset.gid,$("grIn").value.trim());
+  else if(d.gdel)deleteGroup(d.gdel,b);
   else if(b.id==="meBtn")meSheet();
   else if(d.morev)versSheet();
   else if(d.pickv!==undefined)pickVersion(+d.pickv);
@@ -712,7 +714,11 @@ function grpSheet(gid){const g=G.find(x=>x.id===gid);if(!g)return;const mine=g.o
   <p class="lbl">${g.members.length} membre${g.members.length>1?"s":""}</p><div class="chips" style="margin-bottom:14px">${g.members.map(m=>`<span class="mchip">${esc(m.name||"?")}${m.user_id===g.owner?" · créateur":""}</span>`).join("")}</div>
   <h3 style="font-size:18px">Inviter des copains</h3><p class="lbl">Envoie ce lien dans votre groupe WhatsApp : en cliquant, chacun entre son prénom et rejoint « ${esc(g.name)} ».</p>
   <div class="chips"><a class="chipa" href="https://wa.me/?text=${encodeURIComponent(invTxt(g))}" target="_blank" rel="noopener">WhatsApp</a><a class="chipa" href="mailto:?subject=${encodeURIComponent("Rejoins "+g.name+" sur Setlists")}&body=${encodeURIComponent(invTxt(g))}">Mail</a><button data-cpinv="${esc(g.invite)}">Copier le lien</button></div>
-  ${mine?"":`<button data-leave="${esc(g.id)}" style="width:100%;margin-top:16px">Quitter le groupe</button>`}`)}
+  ${mine?`<h3 style="font-size:18px;margin-top:18px">Renommer</h3><input class="in" id="grIn" maxlength="60" value="${esc(g.name)}" aria-label="Nom du groupe"><button id="grRen" data-gid="${esc(g.id)}" style="width:100%;margin-top:8px">Enregistrer le nom</button>
+  <button data-gdel="${esc(g.id)}" style="width:100%;margin-top:16px">Supprimer le groupe</button><p class="lbl">Les listes ne sont pas supprimées : elles redeviennent visibles par leur auteur seul.</p>`:`<button data-leave="${esc(g.id)}" style="width:100%;margin-top:16px">Quitter le groupe</button>`}`)}
+async function renameGroup(gid,name){if(!name)return;try{const {error}=await sb.from("groups").update({name}).eq("id",gid);if(error)throw error;await pull();grpSheet(gid);route()}catch(e){}}
+async function deleteGroup(gid,b){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : supprimer le groupe ?";return}
+  try{const {error}=await sb.from("groups").delete().eq("id",gid);if(error)throw error;for(const l of L.lists)if(l.gids&&l.gids.includes(gid))l.gids=l.gids.filter(x=>x!==gid);saveL();R.lists=R.lists.filter(l=>!(l.gids||[]).every(x=>x===gid));await pull();closeSheet();route()}catch(e){b.textContent="Suppression impossible, réessaie"}}
 async function leaveGroup(gid){const b=document.querySelector(`[data-leave="${gid}"]`);if(b&&b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : quitter le groupe ?";return}
   try{await sb.from("group_members").delete().eq("group_id",gid).eq("user_id",ME.id)}catch(e){}R.lists=[];await pull();closeSheet();route()}
 async function joinFlow(code){try{sessionStorage.setItem("setlists_join",code)}catch(e){}if(!sb||!ME||!MYNAME){nameSheet();return}
