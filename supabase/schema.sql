@@ -46,3 +46,13 @@ create policy "supprimer mes listes" on public.lists for delete to authenticated
 create policy "fiches visibles par tous" on public.songs for select using (true);
 create policy "ajouter une fiche" on public.songs for insert to authenticated with check (true);
 create policy "completer une fiche" on public.songs for update to authenticated using (true) with check (true);
+
+-- (2) auteur des listes, origine, statistiques d'usage
+alter table public.lists add column if not exists src text;
+alter table public.lists add column if not exists owner_name text;
+create table if not exists public.events (id bigserial primary key, uid uuid default auth.uid() references auth.users on delete set null, name text, kind text not null, ref text, at timestamptz default now());
+alter table public.events enable row level security;
+grant insert on public.events to authenticated;
+grant usage, select on sequence public.events_id_seq to authenticated;
+create policy "noter un evenement" on public.events for insert to authenticated with check (uid = auth.uid());
+-- vues stats_qui et stats_morceaux : lisibles dans le tableau de bord uniquement

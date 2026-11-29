@@ -64,7 +64,11 @@
      "yt": "7TwULx_wDiI"
     }
    ],
-   "amp": "apache"
+   "amp": "apache",
+   "tuto": {
+    "yt": "0E3RAUIx1Ms",
+    "l": "Heanor School of Music · partie lead"
+   }
   },
   "your-song": {
    "t": "Your Song",
@@ -103,7 +107,11 @@
      "yt": "FT3D1Cu6g10"
     }
    ],
-   "amp": "acoustique"
+   "amp": "acoustique",
+   "tuto": {
+    "yt": "wUBddn2btHw",
+    "l": "Jon MacLennan · cours guitare"
+   }
   },
   "take-me-out": {
    "t": "Take Me Out",
@@ -146,7 +154,11 @@
     }
    ],
    "amp": "crunch",
-   "ampNote": "Monte le gain vers 7 pour le riff et le refrain."
+   "ampNote": "Monte le gain vers 7 pour le riff et le refrain.",
+   "tuto": {
+    "yt": "6cVZyufBWAM",
+    "l": "GuitarZero2Hero · lead et rythmique"
+   }
   },
   "calvados": {
    "t": "Calvados",
@@ -223,7 +235,11 @@
     }
    ],
    "amp": "acoustique",
-   "ampNote": "Sur électrique : son clair, médiums un peu en avant, comme le slide des Stones."
+   "ampNote": "Sur électrique : son clair, médiums un peu en avant, comme le slide des Stones.",
+   "tuto": {
+    "yt": "z0t3F523lDw",
+    "l": "Cours acoustique facile"
+   }
   },
   "little-help": {
    "t": "With a Little Help From My Friends",
@@ -270,7 +286,11 @@
     }
    ],
    "amp": "crunch",
-   "ampNote": "Gain plus bas (3) sur les couplets."
+   "ampNote": "Gain plus bas (3) sur les couplets.",
+   "tuto": {
+    "yt": "hRsOFp6x64Q",
+    "l": "JustinGuitar · cours guitare"
+   }
   }
  },
  "suggestions": {

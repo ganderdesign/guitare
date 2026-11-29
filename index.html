@@ -28,7 +28,7 @@ button{font:600 17px "Inter Tight",sans-serif;min-height:52px;padding:0 18px;bor
 button.on,button.pri{background:var(--ink);color:#fff}
 button:disabled{opacity:.35}
 button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.playcol{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.back{min-height:30px;padding:0 12px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:0}.back:hover{background:var(--ink);color:#fff}.back:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.playcol{display:flex;flex-direction:column;align-items:flex-end;gap:20px}.back{min-height:30px;padding:0 12px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:0}.back:hover{background:var(--ink);color:#fff}.back:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 6px}
 .card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;cursor:pointer;border-radius:3px;padding:20px 22px;min-height:23px;margin-top:6px}
 .card .row{display:flex;align-items:center;gap:12px}
@@ -145,15 +145,18 @@ textarea.in{min-height:110px}
 #vers button.avail{box-shadow:0 0 0 3px var(--orange,#f08a3c);position:relative}#vers button.avail::after{content:"disponible";position:absolute;top:-9px;right:6px;font-size:10px;background:#f08a3c;color:#fff;padding:1px 6px;border-radius:2px}
 .addrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:18px;border:2px dashed rgba(242,239,233,.4);color:#f2efe9;margin-top:6px;border-radius:3px;cursor:pointer;font-weight:700;font-size:18px}.addrow .num{font-size:26px;width:44px;text-align:center}.addrow:hover{background:rgba(255,138,30,.18);border-color:var(--lime)}
 .logo{transition:background .15s,color .15s,border-color .15s;cursor:pointer}.logo:hover,.logo:focus-visible{background:var(--lime);border-color:var(--lime);color:#fff}
+.hello{margin:22px 0 -6px;font:600 15px "Inter Tight";color:#f2efe9;opacity:.8;letter-spacing:.02em;text-transform:uppercase}.subtitle{margin:18px 0 0;font:600 13px "Inter Tight";letter-spacing:.08em;text-transform:uppercase;color:#c9d2df}
+.uglink{display:inline-block;margin-top:12px;font:600 15px "Inter Tight";color:var(--ink);text-underline-offset:4px}.tutobox{position:relative;aspect-ratio:16/9;margin-top:10px}.tutobox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:3px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="playcol"><span class="play">Let's play</span><button class="back" id="backBtn" hidden>← Retour</button></span></div></div></header>
+<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="playcol"><span class="play">Let's play?</span><button class="back" id="backBtn" hidden>← Retour</button></span></div></div></header>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
 <script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 let D={lists:[],songs:{}};
@@ -400,26 +403,30 @@ const ICO={group:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
  pulse:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>'};
 // ---------- listes perso (sur cet appareil) ----------
 let L={lists:[],songs:{}};try{const o=JSON.parse(localStorage.getItem("setlists_perso")||"{}");L.lists=o.lists||[];L.songs=o.songs||{};L.over=o.over||{}}catch(e){}
-const saveL=()=>{try{localStorage.setItem("setlists_perso",JSON.stringify(L))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem("setlists_perso",JSON.stringify(L))}catch(e){}};let pushT=null;
+const saveL=()=>{saveLocal();clearTimeout(pushT);pushT=setTimeout(pushAll,700)};
 function subOff(){$("backBtn").hidden=true;document.body.classList.remove("sub")}
 function subOn(){const b=$("backBtn");b.hidden=false;document.body.classList.add("sub");setTimeout(()=>{const t=b.dataset.to;const l=t&&t!=="home"&&t!=="all"?findList(t):null;b.textContent="← "+(t==="all"?"Tous les morceaux":l?l.name:"Accueil")},0)}
-const allLists=()=>[...D.lists.map(l=>({...l,ro:1,songs:(L.over||{})[l.id]||l.songs})),...L.lists];
+const allLists=()=>{const taken=new Set([...R.lists,...L.lists].map(l=>l.src).filter(Boolean));return [...D.lists.filter(l=>!taken.has(l.id)).map(l=>({...l,ro:1,grp:1,songs:(L.over||{})[l.id]||l.songs})),...R.lists,...L.lists]};
 const editable=id=>{const o=L.lists.find(x=>x.id===id);if(o)return o;const g=D.lists.find(x=>x.id===id);if(!g)return null;L.over=L.over||{};if(!L.over[id])L.over[id]=[...g.songs];return {id,songs:L.over[id]}};
 const findList=id=>allLists().find(x=>x.id===id);
 const libKey=(a,t)=>(String(a)+"|"+String(t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9|]/g,"");
 let LIB=null;const libFor=s=>{if(!LIB){LIB={};for(const x of (D.library||[]))LIB[libKey(x.a,x.t)]=x}return LIB[libKey(s.a,s.t)]};
-const SG=id=>{const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];if(!b||!b.local)return b;const x=libFor(b);if(!x)return b;
-  return {...b,key:b.key||x.key,capo:b.key?b.capo:x.capo,bpm:b.bpm||x.bpm||null,styles:(b.styles||[]).length?b.styles:x.styles,versions:(b.versions||[]).length?b.versions:x.versions,grid:(b.grid||[]).length?b.grid:x.grid,note:b.note||x.note,amp:b.amp||x.amp}};
+let DK=null;const dKey=k=>{if(!DK){DK={};for(const [i,s] of Object.entries(D.songs))DK[libKey(s.a,s.t)]=i}return DK[k]};
+const SG=id=>{if(typeof id==="string"&&id.startsWith("r:")){const k=id.slice(2);const did=dKey(k);if(did)return SG(did);const r=R.songs[k];if(!r)return null;return SGm({...r,local:1})}const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];return SGm(b)};
+const SGm=b=>{if(!b||!b.local)return b;const x=libFor(b);if(!x)return b;
+  return {...b,key:b.key||x.key,capo:b.key?b.capo:x.capo,bpm:b.bpm||x.bpm||null,styles:(b.styles||[]).length?b.styles:x.styles,versions:(b.versions||[]).length?b.versions:x.versions,grid:(b.grid||[]).length?b.grid:x.grid,note:b.note||x.note,amp:b.amp||x.amp,tuto:b.tuto||x.tuto}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null};
 let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
 const PL={spotify:"Spotify",deezer:"Deezer",apple:"Apple Music",ytm:"YouTube Music",youtube:"YouTube"};
 let yearF="";
+const visLbl=l=>l.grp?"Partagée · groupe":l.by?"Partagée par "+esc(l.by):l.pub?"Publique · par moi":"Privée";
 function home(){subOff();const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF)).sort((x,y)=>(y.year||0)-(x.year||0));const nAll=Object.keys({...D.songs,...L.songs}).length;
-  V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div><h2 class="sectitle">Vos setlists</h2><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
-  <div class="grid2">
-  ${shown.map((l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker vis">${l.ro?ICO.group:ICO.lock}${l.ro?"Partagée · groupe":"Perso"}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol>${l.songs.length>4?`<span class="more">+${l.songs.length-4} autre${l.songs.length-4>1?"s":""}</span>`:""}<span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`).join("")}
+  V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div>${MYNAME?`<p class="hello">Bonjour ${esc(MYNAME)}</p>`:""}<h2 class="sectitle">Vos setlists</h2><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
+  ${(()=>{const sh=shown.filter(l=>l.ro),mine=shown.filter(l=>!l.ro);const card=(l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker vis">${l.ro||l.pub?ICO.group:ICO.lock}${visLbl(l)}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol>${l.songs.length>4?`<span class="more">+${l.songs.length-4} autre${l.songs.length-4>1?"s":""}</span>`:""}<span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`;
+    return `<h3 class="subtitle">Partagées avec le groupe</h3><div class="grid2">${sh.length?sh.map(card).join(""):`<p class="lbl" style="color:#c9d2df">Aucune liste partagée pour l'instant.</p>`}</div><h3 class="subtitle">Mes listes</h3><div class="grid2">${mine.map((l,i)=>card(l,i+sh.length)).join("")}`})()}
 <button class="card sage" data-all="1"><span class="kicker">Répertoire · recherche et filtres</span><h2>Tous les morceaux</h2><span class="bignum"><b>${String(nAll).padStart(2,"0")}</b>morceaux</span></button>
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
   <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button><button class="card newcard" id="suggBtn"><span class="plus">✦</span><h2>Suggestions selon vos goûts</h2><span class="lbl" style="color:#c9d2df">Styles, époque : 10 idées à la fois</span></button></div><section class="b sand conn"><span class="kicker">Vous avez une plateforme ?</span><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section>`}
@@ -439,10 +446,11 @@ function drawAll(){const S={...D.songs,...L.songs};const norm=x=>String(x||"").t
   E.sort((x,y)=>k(x)<k(y)?-1:1);
   $("allRows").innerHTML=E.length?E.map(([id,s],i)=>`<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(id)}" data-from="all"><span class="num">${esc((s.t||"?")[0])}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${(s.y||[]).length?" · "+esc(s.y.join(", ")):""}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</span></span><span class="go">›</span></button></div>`).join(""):`<section class="b mint"><p style="margin:0">Aucun morceau ne correspond.</p></section>`}
 function list(id){const l=findList(id);if(!l)return home();subOn();$("backBtn").dataset.to="";
-  V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${l.ro?"Liste du groupe":"Ma liste · sur cet appareil"}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
-    <div class="acts"><button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button>${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>`:`<button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
-  (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
-  `<button class="song addrow" data-add="${esc(l.id)}"><span class="num">+</span><span class="t">Ajouter un nouveau morceau</span></button><section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
+  V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${visLbl(l)}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
+    <div class="acts">${l.by?"":`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button>`}${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>${l.grp?`<button data-adopt="${esc(l.id)}">${ICO.group} Partager en ligne avec le groupe</button>`:""}`:`<button data-pub="${esc(l.id)}" class="vistog">${l.pub?ICO.group+" Publique · rendre privée":ICO.lock+" Privée · rendre publique"}</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div>
+    ${l.ro||!l.pub?"":`<p class="lbl" style="margin:10px 0 0">Visible par tout le groupe. Toi seul peux la modifier.</p>`}${l.grp?`<p class="lbl" style="margin:10px 0 0">Tes changements sur cette liste restent sur ton appareil tant qu'elle n'est pas partagée en ligne.</p>`:""}</section>`+
+  (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${l.by?"":`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
+  (l.by?"":`<button class="song addrow" data-add="${esc(l.id)}"><span class="num">+</span><span class="t">Ajouter un nouveau morceau</span></button>`)+`<section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
     ${plat==="spotify"?`<button class="pri" data-spexp="${esc(l.id)}">${SPT?"Envoyer vers Spotify":"Se connecter et envoyer"}</button>`:plat?`<button class="pri" data-export="${esc(l.id)}">Envoyer vers ${PL[plat]}</button>`:""}</section>`;
   V.dataset.list=l.id}
 function renSheet(id){const l=findList(id);sheet(`<h3 style="font-size:26px;text-transform:uppercase">Nom de la liste</h3><input class="in" id="lnT" value="${esc(l.name)}" aria-label="Nom de la liste"><button class="pri" id="lnGo" data-lid="${esc(id)}" style="width:100%;margin-top:8px">Enregistrer</button>${l.songs.length?"":`<div class="b pink" style="margin-top:16px"><h3 style="font-size:18px">Connectez-vous à votre plateforme</h3><p class="lbl">Pour récupérer vos morceaux préférés au lieu de tout saisir.</p><button id="impAny" style="width:100%;margin-top:8px">Récupérer mes morceaux</button></div>`}`)}
@@ -479,7 +487,7 @@ function exportList(l){const items=l.songs.map(SG).filter(Boolean);const txt=ite
   <textarea class="in" rows="6" readonly aria-label="Liste au format texte">${esc(txt)}</textarea>`)}
 
 let capo=0,shift=0,cur=null,player=null,loopA=null,loopB=null,loopT=null;
-function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;shift=0;loopA=loopB=null;stopMet();
+function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" – "+s.t);cur=s;capo=s.capo||0;shift=0;loopA=loopB=null;stopMet();
   subOn();$("backBtn").dataset.to=from||"";
   V.innerHTML=`<section class="b lime title" style="--tab:70%"><h2>${esc(s.t)}</h2><p>${esc(s.a)}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</p>
     <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
@@ -502,12 +510,15 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
       <div class="stepper"><button id="cm" aria-label="Capo moins">−</button><span id="capoV"></span><button id="cp" aria-label="Capo plus">+</button></div>
       <div class="stepper"><button id="tm" aria-label="Baisser la tonalité">−</button><span id="keyV"></span><button id="tp" aria-label="Monter la tonalité">+</button></div>
       <button id="gReset" hidden style="width:100%;margin-top:8px">↺ Revenir à la tonalité et au capo d'origine</button>
-      <div id="grid" style="margin-top:12px"></div></section>
+      <div id="grid" style="margin-top:12px"></div>
+      <a class="uglink" href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${encodeURIComponent(s.a+" "+String(s.t).replace(/\s+-\s+.*$/,""))}" target="_blank" rel="noopener">Voir les versions sur Ultimate Guitar ↗</a></section>
     <section class="b pink" style="--tab:25%"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Métronome</h3><p>Bip ou batterie</p></div></div>
       <div class="bpm"><span id="bpmV"></span><small> bpm</small></div><div class="beats" id="beats"></div>
       <div class="r3"><button id="m5" aria-label="Moins 5 bpm">−5</button><button class="pri ic" id="mp">${ICO.play} Démarrer</button><button id="p5" aria-label="Plus 5 bpm">+5</button></div>
       <select id="mode" aria-label="Son du métronome"><option value="click">Bip</option><option value="rock">Batterie · rock</option><option value="ballade">Batterie · ballade</option><option value="shuffle">Batterie · shuffle</option><option value="funk">Batterie · funk</option></select>
     </section>
+    <section class="b sage tuto"><div class="head"><span class="dot">${ICO.play}</span><div><h3>Tuto vidéo</h3><p>${s.tuto?esc(s.tuto.l||"Cours gratuit sur YouTube"):"Gratuit, sur YouTube"}</p></div></div>
+      ${s.tuto&&s.tuto.yt?`<div class="tutobox"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.tuto.yt)}?rel=0" title="Tuto ${esc(s.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:`<p class="lbl" style="margin:0">Pas encore de tuto pour ce morceau.</p>`}</section>
   </div></div>`;
   met.bpm=s.bpm||80;met.sig=s.sig||4;met.mode=s.sig==6?"click":(s.groove||"click");$("mode").value=met.mode;$("mode").disabled=s.sig==6;
   drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);V.dataset.song=id;auInit(id);scrollTo(0,0)}
@@ -581,11 +592,14 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.spl)spLoadPlaylist(d.spl,d.spn);
   else if(b.id==="spGo")spDoImport();
   else if(d.spexp)spExport(findList(d.spexp),b);
+  else if(b.id==="nmGo"){const n=$("nmIn").value.trim();if(!n){$("nmIn").focus();return}signIn(n)}
   else if(b.id==="newList"){const n={id:"p-"+uid(),name:"Nouvelle liste",songs:[]};L.lists.push(n);saveL();location.hash="l-"+n.id;setTimeout(()=>renSheet(n.id),50)}
   else if(d.copy){const g=findList(d.copy);const n={id:"p-"+uid(),name:g.name+" (ma copie)",songs:[...g.songs]};L.lists.push(n);saveL();location.hash="l-"+n.id}
   else if(d.add)addSheet(d.add);
   else if(d.ren)renSheet(d.ren);
-  else if(d.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : supprimer ?";return}L.lists=L.lists.filter(x=>x.id!==d.del);saveL();location.hash=""}
+  else if(d.pub){const l=L.lists.find(x=>x.id===d.pub);if(l){if(!ME){nameSheet();return}l.pub=!l.pub;saveL();list(l.id)}}
+  else if(d.adopt){if(!ME){nameSheet();return}const g=findList(d.adopt);const n={id:"p-"+uid(),name:g.name,year:g.year,songs:[...g.songs],pub:true,src:g.id};L.lists.push(n);saveL();location.hash="l-"+n.id}
+  else if(d.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : supprimer ?";return}const gone=L.lists.find(x=>x.id===d.del);L.lists=L.lists.filter(x=>x.id!==d.del);saveLocal();if(gone)delRemote(gone.rid);location.hash=""}
   else if(d.up!==undefined||d.dn!==undefined||d.rm!==undefined){const l=editable(V.dataset.list);if(!l)return;const k=+(d.up??d.dn??d.rm);
     if(d.rm!==undefined)l.songs.splice(k,1);else{const j=d.up!==undefined?k-1:k+1;[l.songs[k],l.songs[j]]=[l.songs[j],l.songs[k]]}saveL();list(l.id)}
   else if(d.plat){plat=d.plat;try{localStorage.setItem("setlists_plat",plat)}catch(x){}list(V.dataset.list)}
@@ -595,8 +609,8 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
     L.songs[id]={t,a,styles:[],key:"",capo:0,bpm:null,sig:4,groove:"click",versions:y?[{l:"Original",k:"",yt:y}]:[],grid:[],local:1};const l=editable(d.lid);if(l)l.songs.push(id);saveL();closeSheet();list(d.lid)}
   else if(b.id==="sheetX")closeSheet();
   else if(b.id==="lnGo"){const l=editable(d.lid);const v=$("lnT").value.trim();if(l&&v){l.name=v;saveL()}closeSheet();list(d.lid)}
-  else if(b.id==="vGo"&&cur){const y=ytId($("vIn").value);if(!y){$("vIn").focus();return}cur.versions=[{l:"Original",k:cur.key||"",yt:y}];if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].versions=cur.versions;saveL()}song(V.dataset.song,$("backBtn").dataset.to)}
-  else if(b.id==="gGo"&&cur){cur.grid=$("gT").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^:]+):\s*(.*)$/);return m?{s:m[1].trim(),c:m[2]}:{s:"Grille",c:x}});if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].grid=cur.grid;saveL()}drawGrid()}
+  else if(b.id==="vGo"&&cur){const y=ytId($("vIn").value);if(!y){$("vIn").focus();return}cur.versions=[{l:"Original",k:cur.key||"",yt:y}];if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].versions=cur.versions;saveL()}pushSong(cur);song(V.dataset.song,$("backBtn").dataset.to)}
+  else if(b.id==="gGo"&&cur){cur.grid=$("gT").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^:]+):\s*(.*)$/);return m?{s:m[1].trim(),c:m[2]}:{s:"Grille",c:x}});if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].grid=cur.grid;saveL()}pushSong(cur);drawGrid()}
   else if(b.id==="backBtn")location.hash=d.to==="all"?"all":d.to&&d.to!=="home"?"l-"+d.to:"";
   else if(d.v!==undefined&&cur){document.querySelectorAll("#vers [data-v]").forEach(x=>{const o=x.dataset.v===d.v;x.classList.toggle("on",o);x.style.background=o?"#fff":"transparent";x.style.color=o?"var(--ink)":"#fff"});const vv=cur.versions[+d.v];mkPlayer(vv.yt);loopA=loopB=null;if(vv.capo!=null)capo=vv.capo;drawGrid()}
   else if(b.id==="pp")P(p=>p.getPlayerState()===1?p.pauseVideo():p.playVideo());
@@ -619,7 +633,39 @@ function route(){if(!location.hash.startsWith("#s-"))auReset();if($("intro"))$("
   if(h==="all")allView();else if(h==="sugg")suggView();else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
 addEventListener("hashchange",route);
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("#audioBox"))e.preventDefault()});document.addEventListener("drop",e=>{const b=e.target.closest&&e.target.closest("#audioBox");if(b&&e.dataTransfer.files[0]){e.preventDefault();auLoad(e.dataTransfer.files[0],V.dataset.song)}});
-fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
+// ---------- compte par prénom et listes partagées (Supabase) ----------
+const SB_URL="https://gtpcduoouahkwwnsxkdi.supabase.co",SB_KEY="sb_publishable_hTiVRAak21YwDpWEIaBIlg_Czgh0KIT";
+let sb=null,ME=null,MYNAME="";const R={lists:[],songs:{}};
+try{MYNAME=localStorage.getItem("setlists_nom")||""}catch(e){}
+const songRef=id=>{const s=SG(id);return s?{k:libKey(s.a,s.t),a:s.a,t:s.t}:null};
+const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
+async function pushList(l){if(!sb||!ME)return;const row={name:l.name,year:l.year||null,is_public:!!l.pub,songs:l.songs.map(songRef).filter(Boolean),src:l.src||null,owner_name:MYNAME,updated_at:new Date().toISOString()};
+  if(l.rid){await sb.from("lists").update(row).eq("id",l.rid)}else{const {data}=await sb.from("lists").insert(row).select("id").single();if(data){l.rid=data.id;saveLocal()}}
+  const rows=l.songs.map(SG).filter(Boolean).map(songRow);if(rows.length)await sb.from("songs").upsert(rows,{onConflict:"key",ignoreDuplicates:true})}
+async function pushAll(){if(!sb||!ME)return;for(const l of L.lists){try{await pushList(l)}catch(e){}}}
+async function pushSong(s){if(!sb||!ME||!s)return;try{await sb.from("songs").upsert(songRow(s),{onConflict:"key"})}catch(e){}}
+async function delRemote(rid){if(sb&&ME&&rid){try{await sb.from("lists").delete().eq("id",rid)}catch(e){}}}
+function logEv(kind,ref){if(sb&&ME)sb.from("events").insert({kind,ref:ref||null,name:MYNAME}).then(()=>{},()=>{})}
+const localIdFor=r=>{const d=dKey(r.k);if(d)return d;for(const [i,s] of Object.entries(L.songs))if(libKey(s.a,s.t)===r.k)return i;return "r:"+r.k};
+async function pull(){if(!sb||!ME)return;const {data,error}=await sb.from("lists").select("*").order("updated_at",{ascending:false});if(error||!data)return;
+  const keys=[...new Set(data.flatMap(l=>(l.songs||[]).map(s=>s.k)))];
+  for(const l of data)for(const s of l.songs||[])if(!R.songs[s.k])R.songs[s.k]={t:s.t,a:s.a};
+  if(keys.length){const {data:ss}=await sb.from("songs").select("key,a,t,data").in("key",keys);for(const s of ss||[])R.songs[s.key]={t:s.t,a:s.a,...(s.data||{})}}
+  for(const l of data.filter(x=>x.owner===ME.id))if(!L.lists.some(x=>x.rid===l.id))L.lists.push({id:"p-"+uid(),rid:l.id,name:l.name,year:l.year,pub:l.is_public,src:l.src,songs:(l.songs||[]).map(localIdFor)});
+  R.lists=data.filter(x=>x.owner!==ME.id).map(l=>({id:"r-"+l.id,rid:l.id,name:l.name,year:l.year,ro:1,src:l.src,by:l.owner_name||"quelqu'un",songs:(l.songs||[]).map(s=>"r:"+s.k)}));
+  saveLocal()}
+function nameSheet(){sheet(`<h3 style="font-size:26px;text-transform:uppercase">Bienvenue</h3><p>Entre ton prénom : il apparaîtra sur les listes que tu partages avec le groupe.</p>
+  <input class="in" id="nmIn" maxlength="40" placeholder="Ton prénom" aria-label="Ton prénom" value="${esc(MYNAME)}"><button class="pri" id="nmGo" style="width:100%;margin-top:10px">C'est parti</button><p class="lbl" id="nmMsg"></p>`)}
+async function signIn(name){if(!sb){$("nmMsg").textContent="Connexion impossible pour l'instant. Réessaie dans un moment.";return}
+  $("nmGo").disabled=true;$("nmMsg").textContent="Connexion…";
+  try{if(!ME){const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;ME=data.user}
+    const {error:e2}=await sb.from("profiles").upsert({id:ME.id,name});if(e2)throw e2;
+    MYNAME=name;try{localStorage.setItem("setlists_nom",name)}catch(e){}
+    await pushAll();await pull();logEv("open");closeSheet();route()}
+  catch(e){$("nmGo").disabled=false;$("nmMsg").textContent="La connexion a échoué. Vérifie ta connexion internet et réessaie."}}
+async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_URL,SB_KEY);try{const {data}=await sb.auth.getSession();ME=data.session?.user||null}catch(e){}
+  if(ME&&MYNAME){await pull();logEv("open");route();pushAll()}else nameSheet()}
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 }
 </script>
 </body>
