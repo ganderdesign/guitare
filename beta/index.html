@@ -187,6 +187,7 @@ textarea.in{min-height:110px}
 .sesslist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.sesslist li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid rgba(26,25,24,.25);border-radius:3px}.sesslist li b{font-size:20px}.sesslist li em{display:block;font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.6}.sesslist li span{font-weight:700}.sesslist li.on{border-color:var(--ink);background:rgba(255,255,255,.45)}.sesslist li.done{opacity:.45}
 .volrow{display:flex;align-items:center;gap:10px;margin-top:10px}.volrow button{min-height:36px;padding:0 10px}.volrow input{flex:1;accent-color:#f5899c}.volrow small{font-size:12px;opacity:.65;max-width:150px;line-height:1.2}
 .match{width:100%;margin-top:10px;background:transparent;border:1.5px dashed var(--ink)}.match.on{border-style:solid;background:rgba(245,137,156,.25)}
+.nxq{margin:10px 0 6px;font-size:18px;min-height:28px}.nxq b{font-size:22px}.nxc{display:inline-block;min-width:26px;text-align:center;background:var(--ink);color:#fff;border-radius:3px;padding:0 6px}
 </style>
 </head>
 <body>
@@ -612,7 +613,7 @@ function kick(t,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.s
 function cfg(){const g=GR[met.mode];if(g)return{n:g.n,per:g.b,beats:g.n/g.b,g};if(met.sig==6)return{n:6,per:1,beats:6,six:1};return{n:met.sig,per:1,beats:met.sig}}
 function play(t,i){const c=cfg();if(c.g){const g=c.g,v=g.soft?.6:1;if(g.k.includes(i))kick(t,.9*v);if(g.s.includes(i)){nz(t,.6*v,.14,"highpass",1200);tone(t,190,.4*v,.07,"triangle")}if(g.h.includes(i))nz(t,(i%c.per?.18:.3)*v,.04,"highpass",7000);return}
   const acc=i===0||(c.six&&i===3);tone(t,acc?1650:1050,acc?.6:.4,.03)}
-function tick(){const c=cfg();while(nxt<ac.currentTime+.12){play(nxt,st);if(st%c.per===0){q.push({b:st/c.per,t:nxt});if(SCP)scBeat(nxt)}nxt+=60/met.bpm/(c.six?2:c.per);st=(st+1)%c.n}}
+function tick(){const c=cfg();while(nxt<ac.currentTime+.12){play(nxt,st);if(st%c.per===0){q.push({b:st/c.per,t:nxt});if(SCP)scBeat(nxt);if(NX)nxBeat(nxt)}nxt+=60/met.bpm/(c.six?2:c.per);st=(st+1)%c.n}}
 function anim(){if(!on)return;while(q.length&&q[0].t<=ac.currentTime){const b=q.shift().b;[...$("beats").children].forEach((x,i)=>x.classList.toggle("lit",i===b))}requestAnimationFrame(anim)}
 function startMet(){A();on=true;st=0;q=[];nxt=ac.currentTime+.06;tmr=setInterval(tick,25);tick();requestAnimationFrame(anim);$("mp").innerHTML=ICO.pause+" Arrêter"}
 function stopMet(){on=false;clearInterval(tmr);if($("mp")){$("mp").innerHTML=ICO.play+" Démarrer";[...$("beats").children].forEach(x=>x.classList.remove("lit"))}}
@@ -683,6 +684,9 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.wzonly){WZ=null;wzOpen(+d.wzonly,1)}
   else if(WZ&&WZ.open&&(d.wz||d.door!==undefined||d.wzgo))wzClick(b);
   else if(d.easy)easySheet();
+  else if(b.id==="nxGo"){NX?nxStop():nxStart()}
+  else if(b.id==="nxSkip"){if(!NX)nxStart();else{nxNext();nxDraw()}}
+  else if(d.nxn||d.nxm||d.nxp){const x=nxCfg();if(d.nxn){x.notes=x.notes.includes(d.nxn)?x.notes.filter(k=>k!==d.nxn):[...x.notes,d.nxn];if(!x.notes.length)x.notes=[d.nxn]}if(d.nxm)x.mode=d.nxm;if(d.nxp)x.per=+d.nxp;savePR();const r=!!NX;if(NX){NX.tms.forEach(clearTimeout);NX=null}const bx=$("nxbox");if(bx)bx.outerHTML=nxBlock();if(r)nxStart()}
   else if(d.cmatch){const c=CO(),ms=matchScale(tgtInfo(c.tgt).key);if(ms){c.sc={ty:ms[0],key:ms[1]};savePR();coachView(c.dur)}}
   else if(d.skipw){const c=CO();c.week=4;c.cred=0;savePR();closeSheet();coachView(c.dur)}
   else if(d.swap){const i=d.swap.indexOf(":");swapTgt(d.swap.slice(0,i),d.swap.slice(i+1))}
@@ -889,7 +893,7 @@ let PT=null;
 function pratTick(){const P=PS;if(!P||!P.run)return;P.left--;const t=$("ptime");if(t)t.textContent=Math.floor(Math.max(0,P.left)/60)+":"+String(Math.max(0,P.left)%60).padStart(2,"0");if(P.left<=0){bell();P.coach?coachStep(1):pratStep(1)}}
 function bell(){try{A();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}catch(e){}}
 function pratStep(d){const P=PS;if(!P)return;const n=P.i+d;if(n>=P.plan.length){pratDone();return}if(n<0)return;P.i=n;P.left=P.plan[n].min*60;P.vi=0;stopMet();drawPrat();if(P.run&&P.plan[n].bpm)startMet()}
-function pratRun(){const P=PS;P.run=!P.run;clearInterval(PT);if(P.run){PT=setInterval(pratTick,1000);if(P.plan[P.i].bpm&&!on)startMet();if(P.coach&&P.plan[P.i].sc&&!SCP)scStart(0)}else{stopMet();if(SCP)scStop()}if(P.coach)P.intro=0;const b=$("pRun");if(b)b.textContent=P.run?"Pause":(P.coach?"Reprendre":"Démarrer")}
+function pratRun(){const P=PS;P.run=!P.run;clearInterval(PT);if(P.run){PT=setInterval(pratTick,1000);if(P.plan[P.i].bpm&&!on)startMet();if(P.coach&&P.plan[P.i].sc&&!SCP)scStart(0);if(P.coach&&P.plan[P.i].nx&&!NX)nxStart()}else{stopMet();if(SCP)scStop();if(NX)nxStop()}if(P.coach)P.intro=0;const b=$("pRun");if(b)b.textContent=P.run?"Pause":(P.coach?"Reprendre":"Démarrer")}
 function pratDone(){clearInterval(PT);stopMet();PR.log=[...(PR.log||[]),Date.now()].slice(-200);savePR();logEv("prat",String(PS.m));const n=weekCount();PS=null;
   V.innerHTML=`<section class="b lime title"><span class="kicker">Séance terminée</span><h2>Bien joué !</h2><p>${n} séance${n>1?"s":""} cette semaine.</p><div class="acts"><button class="pri" id="pAgain">Une autre séance</button><button id="home2">Retour à l'accueil</button></div></section>`}
 // ---------- Coaching : objectif, gammes, progression (bêta) ----------
@@ -925,6 +929,36 @@ function scStop(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}document.queryS
 function scStart(chain){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}if(chain)SCV.view="all";const seq=(chain||SCV.view==="all")?[1,2,3,4,5].flatMap(scSeq):scSeq(SCV.view);SCP={seq,i:0,chain:!!chain,tms:[]};scRender();if(!on)startMet()}
 function scBeat(t){const P=SCP;if(!P)return;if(!$("neck")){scStop();return}const n=P.seq[P.i%P.seq.length];P.i++;const dt=60/(met.bpm||80);scNote(n.m,t,dt);
   const ms=Math.max(0,(t-ac.currentTime)*1000);P.tms=P.tms.filter(Boolean).slice(-8);P.tms.push(setTimeout(()=>{if(SCP!==P)return;document.querySelectorAll(".nt.on").forEach(x=>x.classList.remove("on"));if(SCV.view==="all")document.querySelectorAll(".pwin").forEach(x=>x.classList.toggle("cur",x.id==="pw"+n.p));const el=document.getElementById(`nt-${n.s}-${n.f}`);if(el)el.classList.add("on")},ms))}
+// ----- exercice : les notes du manche -----
+const NAT=[["C","Do"],["D","Ré"],["E","Mi"],["F","Fa"],["G","Sol"],["A","La"],["B","Si"]],STR=["Mi grave","La","Ré","Sol","Si","Mi aigu"];
+const NXW=[["C"],["C","G"],["C","G","D"],["C","D","E","F","G","A","B"]];
+let NX=null;
+function nxCfg(){const c=CO();c.nx=c.nx||{};const w=Math.min(4,c.week);if(c.nx.w!==w){c.nx.notes=NXW[w-1];c.nx.mode=w>=3?"quiz":"show";c.nx.w=w}if(!c.nx.per)c.nx.per=4;return c.nx}
+function nxSeq(notes){const out=[];for(let s=0;s<6;s++)for(const k of notes){const pc=NN.indexOf(k);for(let f=0;f<=12;f++)if((OPS[s]+f)%12===pc)out.push({s,f,m:OPS[s]+f,k})}return out}
+function nxSVG(cur,show,notes){const W=44,H=26,x0=40,y0=16,n=12;const w=x0+n*W+12,h=y0+5*H+30;const fx=f=>f===0?x0-16:x0+(f-.5)*W;
+  let g=`<svg viewBox="0 0 ${w} ${h}" class="fret full" role="img" aria-label="Notes du manche">`;
+  [3,5,7,9].forEach(f=>g+=`<circle cx="${x0+(f-.5)*W}" cy="${y0+2.5*H}" r="5" fill="rgba(26,25,24,.15)"/>`);g+=`<circle cx="${x0+11.5*W}" cy="${y0+1.5*H}" r="5" fill="rgba(26,25,24,.15)"/><circle cx="${x0+11.5*W}" cy="${y0+3.5*H}" r="5" fill="rgba(26,25,24,.15)"/>`;
+  for(let i=0;i<=n;i++)g+=`<line x1="${x0+i*W}" y1="${y0}" x2="${x0+i*W}" y2="${y0+5*H}" stroke="#1a1918" stroke-width="${i===0?5:1.3}"/>`;
+  ["Mi","Si","Sol","Ré","La","Mi"].forEach((l,i)=>{const on=cur&&5-i===cur.s;g+=`<line x1="${x0}" y1="${y0+i*H}" x2="${x0+n*W}" y2="${y0+i*H}" stroke="${on?"#f5899c":"#1a1918"}" stroke-width="${on?4:1+i*.35}"/><text x="${x0-26}" y="${y0+i*H+4}" font-size="11" text-anchor="end" fill="#1a1918" font-weight="${on?700:400}">${l}</text>`});
+  for(let f=1;f<=n;f++)g+=`<text x="${x0+(f-.5)*W}" y="${y0+5*H+20}" font-size="11" text-anchor="middle" fill="#1a1918" opacity="${[3,5,7,9,12].includes(f)?.9:.45}">${f}</text>`;
+  if(show)nxSeq(notes).forEach(p=>{if(cur&&p.s===cur.s&&p.f===cur.f)return;g+=`<circle cx="${fx(p.f)}" cy="${y0+(5-p.s)*H}" r="9" fill="none" stroke="#1a1918" stroke-width="1.5" opacity=".35"/>`});
+  if(cur&&cur.vis){const cx=fx(cur.f),cy=y0+(5-cur.s)*H;g+=`<g class="nt on"><circle cx="${cx}" cy="${cy}" r="12"/><text x="${cx}" y="${cy+4}" font-size="10" text-anchor="middle" font-weight="700">${NFR[cur.k]}</text></g>`}
+  return g+`</svg>`}
+function nxBlock(){const x=nxCfg();return `<section class="b sage" id="nxbox"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Les notes du manche</h3><p>Une note à trouver tous les ${x.per} temps, corde après corde</p></div></div>
+  <p class="wzq" style="margin-top:10px">Les notes à travailler</p><div class="chips scv">${NAT.map(([k,l])=>`<button data-nxn="${k}" class="${x.notes.includes(k)?"on":""}">${l}</button>`).join("")}</div>
+  <div class="chips scv"><button data-nxm="show" class="${x.mode==="show"?"on":""}">Je regarde, puis je joue</button><button data-nxm="quiz" class="${x.mode==="quiz"?"on":""}">Je cherche, la réponse arrive</button>${[2,4,8].map(p=>`<button data-nxp="${p}" class="${x.per===p?"on":""}">${p} temps</button>`).join("")}</div>
+  <div class="nxq" id="nxq">${x.mode==="quiz"?"Appuie sur Commencer : l'appli annonce une note et une corde, tu la trouves avant la réponse.":"Appuie sur Commencer : la note s'allume sur le manche, joue-la sur le premier temps."}</div>
+  <div class="neckwrap" id="nxneck">${nxSVG(null,x.mode==="show",x.notes)}</div>
+  <div class="r2" style="margin-top:8px"><button class="pri" id="nxGo">▶ Commencer</button><button id="nxSkip">Note suivante ›</button></div>
+  <div class="volrow"><button id="scMute" aria-label="Couper le son des notes">${scVol()?"🔊":"🔇"}</button><input type="range" id="scVol" min="0" max="100" value="${Math.round(scVol()*100)}" aria-label="Volume des notes"><small>Volume des notes, le métronome garde le sien</small></div></section>`}
+function nxDraw(){const x=nxCfg(),cur=NX&&NX.cur;const q=$("nxq"),nk=$("nxneck");if(!nk)return;nk.innerHTML=nxSVG(cur,x.mode==="show",x.notes);
+  if(q&&cur)q.innerHTML=`<b>${NFR[cur.k]}</b> sur la corde de <b>${STR[cur.s]}</b>${cur.vis?` · case ${cur.f||"à vide"}`:` · <span class="nxc">${NX.left}</span>`}`;const b=$("nxGo");if(b)b.textContent=NX?"■ Arrêter":"▶ Commencer"}
+function nxStart(){const x=nxCfg();if(!x.notes.length)return;NX={seq:nxSeq(x.notes),i:-1,b:0,cur:null,left:0,tms:[]};if(!on)startMet();nxDraw()}
+function nxStop(){if(NX){NX.tms.forEach(clearTimeout);NX=null}nxDraw()}
+function nxNext(){const x=nxCfg();NX.i=(NX.i+1)%NX.seq.length;NX.cur={...NX.seq[NX.i],vis:x.mode==="show"};NX.b=0;NX.left=x.per}
+function nxBeat(t){const P=NX;if(!P)return;if(!$("nxneck")){NX=null;return}const x=nxCfg();if(!P.cur||P.b>=x.per)nxNext();const cur=P.cur,b=P.b++;
+  const reveal=x.mode==="show"?b===0:b===x.per-1;if(reveal){cur.vis=true;scNote(cur.m,t,60/(met.bpm||80))}
+  P.left=x.per-b;const ms=Math.max(0,(t-ac.currentTime)*1000);P.tms=P.tms.slice(-6);P.tms.push(setTimeout(()=>{if(NX===P)nxDraw()},ms))}
 // ---------- Pratique : temps, gamme, ce qu'on travaille ----------
 const SCALES=[["pentaMin","Pentatonique mineure","la base du rock et du blues","A","YH6KGcpHUOg"],["blues","Gamme blues","la pentatonique + la blue note","A","iqkaFBs_n28"],["pentaMaj","Pentatonique majeure","le son country-rock","G",""],["major","Gamme majeure","do ré mi fa sol la si do","C",""],["minor","Mineure naturelle","le son mélancolique","A",""]];
 const GOALS=[
@@ -939,6 +973,7 @@ const GOALS=[
  {id:"blues",n:"Improviser sur un blues en La",sub:"",a:"Solo",lv:"deb",cats:["sol"],yt:"iqkaFBs_n28",parts:["des notes longues sur la position 1","des petites phrases de 3 ou 4 notes","la blue note glissée dans tes phrases","improviser sur toute la grille"],grid:[{s:"Blues en La (12 mesures)",c:"A7 | A7 | A7 | A7 | D7 | D7 | A7 | A7 | E7 | D7 | A7 | E7"}]},
  {id:"accords",n:"Changer d'accord sans s'arrêter",sub:"",a:"Technique de base",lv:"deb",cats:["tec"],q:"changement d'accords guitare débutant exercice",parts:["Sol et Do, 4 temps chacun","Sol, Do, Ré","Sol, Do, Ré, Mim","la grille en 2 temps par accord"],grid:[{s:"Exercice",c:"G | C | D | Em (4 temps chacun)"}]},
  {id:"rythme",n:"La rythmique de base",sub:"bas, bas-haut, haut-bas-haut",a:"Technique de base",lv:"deb",cats:["tec"],q:"rythmique guitare débutant bas bas haut haut bas haut",parts:["le rythme sur un seul accord","le rythme sur Sol et Do","le rythme sur une grille de 4 accords","le rythme sur un morceau"],grid:[{s:"Grille",c:"G | D | Em | C"}]},
+ {id:"notes",n:"Apprendre les notes du manche",sub:"",a:"Technique de base",lv:"deb",cats:["tec"],nx:1,parts:["le Do sur toutes les cordes","Do et Sol","Do, Sol et Ré","toutes les notes naturelles"]},
  {id:"barres",n:"Les accords barrés",sub:"",a:"Technique de base",lv:"inter",cats:["tec"],yt:"i09S-nNoJDY",parts:["poser le Fa barré et faire sonner chaque corde","enchaîner Fa et Sib","enchaîner Fa, Do et Sol en rythme","une grille complète avec barrés"],grid:[{s:"Exercice",c:"F | Bb | F | C (4 temps chacun)"}]}];
 const DOORS=[["set","Les morceaux de vos setlists","Ce que vous jouez le jeudi"],["cla","Les classiques faciles","Riffs et morceaux connus de tous"],["tec","La technique de base","Accords, rythmique, barrés"],["sol","Des solos","Mélodies, solos, improvisation"]];
 const WK=[{sp:.6,t:"Lentement",h:p=>`Travaille ${p[0]} en boucle, vidéo ralentie à 60 %. On pose les bases, pas de vitesse.`},{sp:.75,t:"Un peu plus vite",h:p=>`Vidéo à 75 %. Revois ${p[0]}, puis attaque ${p[1]}.`},{sp:.9,t:"On enchaîne",h:p=>`Vidéo à 90 %. Enchaîne ${p[0]}, ${p[1]} et ${p[2]}.`},{sp:1,t:"Au tempo",h:p=>`Vitesse normale : ${p[3]}.`}];
@@ -993,13 +1028,13 @@ function coachView(m){const c=CO(),t=c&&tgtInfo(c.tgt);if(!t){home();wzOpen(1);r
   const sp=SPLIT[m]||SPLIT[15],ty=c.sc.ty,ky=c.sc.key,pos=(ty.startsWith("penta")||ty==="blues")?Math.min(w,ty==="blues"?2:5):1;const dz=pickWarm();const plan=[];
   if(sp[0])plan.push({k:"doigts",min:sp[0],t:"Échauffement · "+dz.t,how:dz.how,bpm:c.t.doigts});
   plan.push({k:"gamme",min:sp[1],t:`${scInfo(ty)[1]} de ${NFR[ky]}${pos>1||ty.startsWith("penta")||ty==="blues"?" · position "+pos:""}`,how:`Monte et descends la gamme, une note par clic, sans regarder ailleurs que le schéma. Les ronds roses sont les ${NFR[ky]}, la note de base. Quand c'est régulier, monte le métronome de 5.`,bpm:c.t.gamme,sc:[ty,ky,pos]});
-  plan.push({k:"obj",min:sp[2],t:tName(t),how:WK[w-1].h(t.parts),sp:WK[w-1].sp});
+  plan.push(t.nx?{k:"obj",min:sp[2],t:tName(t),how:`Cette semaine : ${t.parts[w-1]}. Dis le nom de la note à voix haute en la jouant : c'est ce qui la fait rentrer.`,bpm:c.t.notes||60,nx:1}:{k:"obj",min:sp[2],t:tName(t),how:WK[w-1].h(t.parts),sp:WK[w-1].sp});
   PS={m,plan,i:0,left:plan[0].min*60,run:false,skip:0,coach:1,intro:1};drawCoach()}
 let GP=null,GA=null,GB=null,GLT=null;
 function songCard(t){return `<section class="b mint"><span class="kicker">${t.set?"Ton morceau":"Ton objectif"}</span><h3 style="margin:2px 0 4px">${esc(tName(t))}</h3><p class="lbl" style="margin:0 0 8px">${esc(t.a||"")}${t.key?" · tonalité "+esc(t.key):""}${t.capo?" · capo "+t.capo:""}</p>
-  ${t.grid&&t.grid.length?`<div class="cgrid">${t.grid.map(x=>`<p><b>${esc(x.s)}</b>${esc(x.c)}</p>`).join("")}</div>`:`<p class="lbl">Pas encore de grille : elle arrive avec la mise à jour de nuit.</p>`}
+  ${t.grid&&t.grid.length?`<div class="cgrid">${t.grid.map(x=>`<p><b>${esc(x.s)}</b>${esc(x.c)}</p>`).join("")}</div>`:(t.set?`<p class="lbl">Pas encore de grille : elle arrive avec la mise à jour de nuit.</p>`:"")}
   <div class="tchips" style="margin-top:10px">${t.songId?`<a class="tb t10" href="#s-${esc(t.songId)}~home" style="display:inline-flex;align-items:center">Fiche complète</a>`:""}<button class="tb t15" data-easy="1">Trop facile ?</button><button class="tb t20" data-wzonly="3">Autre morceau</button><button class="tb t5" data-wzonly="2">Autre gamme</button></div>${matchBtn(t,CO().sc.ty,CO().sc.key,"data-cmatch=\"1\"")}</section>`}
-function drawCoach(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}const P=PS,st=P.plan[P.i],c=CO(),t=tgtInfo(c.tgt),w=Math.min(4,c.week);const mm=Math.floor(P.left/60),ss=String(P.left%60).padStart(2,"0");if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);GA=GB=null;
+function drawCoach(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}if(NX){NX.tms.forEach(clearTimeout);NX=null}const P=PS,st=P.plan[P.i],c=CO(),t=tgtInfo(c.tgt),w=Math.min(4,c.week);const mm=Math.floor(P.left/60),ss=String(P.left%60).padStart(2,"0");if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);GA=GB=null;
   const lab=x=>x.k==="doigts"?"Échauffement":x.k==="gamme"?"Gamme":t.set?"Morceau":"Objectif";const sess=Math.min(c.freq,weekSess()+1);
   V.innerHTML=`<section class="b lime title"><span class="kicker">Semaine ${w} sur 4 · ${WK[w-1].t} · ${P.m} min</span><h2>Séance ${sess} sur ${c.freq}</h2>
    <ol class="sesslist">${P.plan.map((x,i)=>`<li class="${i===P.i?"on":i<P.i?"done":""}"><b>${i+1}</b><span><em>${lab(x)}</em>${esc(x.k==="obj"?tName(t):x.t)}</span><small>${x.min} min</small></li>`).join("")}</ol>
@@ -1007,12 +1042,12 @@ function drawCoach(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}const P=PS,s
   <div class="pcols"><div><section class="b blue"><span class="kicker">Étape ${P.i+1} sur ${P.plan.length} · ${lab(st)}</span><h3 style="margin:4px 0 0">${esc(st.t)}</h3><div class="timer" id="ptime">${mm}:${ss}</div><p>${esc(st.how)}</p>
    <div class="r3"><button id="pPrev" ${P.i?"":"disabled"}>‹ Étape</button><button class="pri" id="pRun">${P.run?"Pause":P.intro?"▶ Démarrer la séance":"Reprendre"}</button><button id="pNext">${P.i<P.plan.length-1?"Étape ›":"Bilan ›"}</button></div></section>
    ${st.sc?scBlock(...st.sc):""}
-   ${st.k==="obj"?`<section class="b sage"><div class="head"><span class="dot">${ICO.play}</span><div><h3>Le tuto</h3><p>Vitesse conseillée cette semaine : ${Math.round(st.sp*100)} %</p></div></div>${t.yt?`<div class="tutobox"><div id="gvid"></div></div>
+   ${st.nx?nxBlock():""}${st.k==="obj"&&!st.nx?`<section class="b sage"><div class="head"><span class="dot">${ICO.play}</span><div><h3>Le tuto</h3><p>Vitesse conseillée cette semaine : ${Math.round(st.sp*100)} %</p></div></div>${t.yt?`<div class="tutobox"><div id="gvid"></div></div>
      <div class="r3b" style="margin-top:8px">${[.6,.75,.9,1].map(s=>`<button data-gsp="${s}" class="${s===st.sp?"on":""}">${Math.round(s*100)} %</button>`).join("")}</div><div class="r3" style="margin-top:6px"><button id="gA">Début A</button><button id="gB">Fin B</button><button id="gX">Effacer</button></div><p class="lbl" id="gLoop">Boucle : marque le début puis la fin du passage à travailler, il se répète tout seul.</p>`:`<div class="tutobox" id="pvid"><p class="lbl" style="padding:12px">Recherche d'un tuto…</p></div>`}</section>`:""}</div>
    <div>${songCard(t)}${st.bpm?`<section class="b pink"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Métronome</h3><p>Ton tempo actuel, ajusté après chaque bilan</p></div></div><div class="bpm"><span id="bpmV"></span><small> bpm</small></div><div class="beats" id="beats"></div><div class="r3"><button id="m5" aria-label="Moins 5 bpm">−5</button><button class="pri ic" id="mp">${ICO.play} Démarrer</button><button id="p5" aria-label="Plus 5 bpm">+5</button></div></section>`:""}</div></div>`;
   if(st.bpm){met.bpm=st.bpm;met.sig=4;met.mode="click";metUI()}if(st.sc)scRender();
-  if(st.k==="obj"&&!t.yt&&t.q)loadVid(t.q,0);
-  if(st.k==="obj"&&t.yt){const mk=()=>{GP=new YT.Player("gvid",{videoId:t.yt,width:"100%",height:"100%",playerVars:{rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{try{e.target.setPlaybackRate(st.sp)}catch(x){}}}})};if(window.YT&&YT.Player)mk();else{const tm=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(tm);if($("gvid"))mk()}},300)}
+  if(st.k==="obj"&&!st.nx&&!t.yt&&t.q)loadVid(t.q,0);
+  if(st.k==="obj"&&!st.nx&&t.yt){const mk=()=>{GP=new YT.Player("gvid",{videoId:t.yt,width:"100%",height:"100%",playerVars:{rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{try{e.target.setPlaybackRate(st.sp)}catch(x){}}}})};if(window.YT&&YT.Player)mk();else{const tm=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(tm);if($("gvid"))mk()}},300)}
     GLT=setInterval(()=>{if(GP&&GA!=null&&GB!=null&&GP.getCurrentTime&&GP.getCurrentTime()>=GB)GP.seekTo(GA,true)},200)}}
 function easySheet(){const c=CO(),t=tgtInfo(c.tgt);let pool=[];
   if(c.tgt.k==="g"){const g=GOALS.find(x=>x.id===c.tgt.id);pool=GOALS.filter(x=>x.id!==g.id&&x.cats.some(k=>g.cats.includes(k))).sort((a,b)=>(a.lv==="inter"?0:1)-(b.lv==="inter"?0:1)).slice(0,3).map(x=>({tg:{k:"g",id:x.id},n:tName(x),a:x.a}))}
@@ -1020,10 +1055,10 @@ function easySheet(){const c=CO(),t=tgtInfo(c.tgt);let pool=[];
   sheet(`<h3 style="font-size:24px;text-transform:uppercase">Trop facile ?</h3><p>Deux options : passer directement au tempo réel sur ${esc(t.n)}, ou attaquer autre chose.</p>
   <button class="pri" data-skipw="1" style="width:100%;margin:8px 0 14px">Passer à la semaine 4 · au tempo</button><p class="wzq">Ou un autre défi</p><div class="glist">${pool.map(p=>`<button data-swap="${p.tg.k}:${esc(p.tg.id)}"><b>${esc(p.n)}</b><small>${esc(p.a||"")}</small></button>`).join("")}</div><button class="lnk" data-wzonly="3" style="margin-top:10px">Choisir dans toutes les catégories</button>`)}
 function swapTgt(k,id){const c=CO();c.tgt={k,id};c.week=1;c.cred=0;savePR();closeSheet();coachView(c.dur)}
-function coachStep(d){const P=PS;const n=P.i+d;if(n>=P.plan.length){bilanView();return}if(n<0)return;P.i=n;P.intro=0;P.left=P.plan[n].min*60;stopMet();drawCoach();if(P.run&&P.plan[n].bpm)startMet();if(P.run&&P.plan[n].sc)scStart(0)}
-function bilanView(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}clearInterval(PT);stopMet();if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);
+function coachStep(d){const P=PS;const n=P.i+d;if(n>=P.plan.length){bilanView();return}if(n<0)return;P.i=n;P.intro=0;P.left=P.plan[n].min*60;stopMet();drawCoach();if(P.run&&P.plan[n].bpm)startMet();if(P.run&&P.plan[n].sc)scStart(0);if(P.run&&P.plan[n].nx)nxStart()}
+function bilanView(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}if(NX){NX.tms.forEach(clearTimeout);NX=null}clearInterval(PT);stopMet();if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);
   V.innerHTML=`<section class="b lime title"><span class="kicker">Bilan</span><h2>Comment ça s'est passé ?</h2><p>Ta réponse règle la prochaine séance : le tempo, et le moment où tu passes à l'étape suivante.</p><div class="acts"><button data-rate="2">😎 Facile</button><button data-rate="1">👍 Juste bien</button><button data-rate="0">😅 Trop dur</button></div></section>`}
-function rate(r){const c=CO();if(!c)return;const dT=[-4,3,6][r];const oldG=c.t.gamme;c.t.doigts=Math.max(40,c.t.doigts+dT);c.t.gamme=Math.max(40,c.t.gamme+dT);c.hist=[...(c.hist||[]),c.t.gamme].slice(-30);
+function rate(r){const c=CO();if(!c)return;const dT=[-4,3,6][r];const oldG=c.t.gamme;c.t.doigts=Math.max(40,c.t.doigts+dT);c.t.gamme=Math.max(40,c.t.gamme+dT);if(tgtInfo(c.tgt)?.nx)c.t.notes=Math.max(40,(c.t.notes||60)+dT);c.hist=[...(c.hist||[]),c.t.gamme].slice(-30);
   c.cred+=[0,1,1.5][r];let msg="";if(c.cred>=c.freq){c.cred=0;c.week++;msg=c.week>4?"Objectif atteint, bravo !":`On passe à la semaine ${c.week} : ${WK[c.week-1].t.toLowerCase()}.`}
   c.log=[...(c.log||[]),{d:Date.now(),r}].slice(-200);PR.log=[...(PR.log||[]),Date.now()].slice(-200);savePR();logEv("seance",c.tgt.id+":"+r);const done=c.week>4;const left=Math.ceil(c.freq-c.cred);
   V.innerHTML=`<section class="b lime title"><span class="kicker">Séance enregistrée</span><h2>${done?"Objectif atteint !":"Bien joué !"}</h2><p>${msg||(r===0?"On garde la même étape et on ralentit un peu. Ça viendra.":`Semaine ${c.week} sur 4 · encore ${left} bonne${left>1?"s":""} séance${left>1?"s":""} avant l'étape suivante.`)}</p><p>Tempo de la gamme : ${oldG} → <b>${c.t.gamme} bpm</b>.</p><p class="lbl">Ta prochaine séance t'attend sur l'accueil, dans « Votre pratique ».</p><div class="acts">${done?`<button class="pri" data-wzonly="3">Et maintenant, qu'est-ce que tu as envie d'apprendre ?</button>`:`<button class="pri" id="home2">Retour à l'accueil</button>`}</div></section>`;PS=null}
