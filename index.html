@@ -89,6 +89,10 @@ header.top.blue{background:radial-gradient(120% 140% at 70% 135%,rgba(255,122,36
 .bignum b{display:block;font:400 clamp(72px,9vw,104px)/.82 "Inter Tight";letter-spacing:-.06em}
 .newcard{justify-content:center}
 .num{font:300 34px/1 "Inter Tight";letter-spacing:-.04em;min-width:44px}
+.cdrow{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-bottom:4px;border-bottom:1.5px solid rgba(26,25,24,.12);scroll-snap-type:x proximity}
+.cd{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 4px;border-radius:3px;background:rgba(255,255,255,.55);scroll-snap-align:center;color:var(--ink)}
+.cd b{font:600 16px "Inter Tight"}.cd .lbl{margin:0;font-size:11px}.cd.hi{background:#ff8a1e}
+.chb{all:unset;cursor:pointer;font:inherit;border-radius:3px;padding:0 3px}.chb:hover,.chb:focus-visible{background:rgba(255,138,30,.35);outline:none}
 .knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;margin:4px 0 6px}
 .knobs small{display:block;font:500 12px "Inter Tight";text-transform:uppercase;color:var(--mute)}.knobs b{display:block;font:400 40px/1 "Inter Tight";letter-spacing:-.04em}
 .knobs i{display:block;height:4px;background:rgba(26,25,24,.15);margin-top:6px;position:relative}.knobs i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:#ff7a24}
@@ -156,7 +160,7 @@ const V=$("view");
 const N=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];const IX={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
 const NS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];const sh=(r,n,s)=>(s?NS:N)[((IX[r]+n)%12+12)%12];
 function tr(tok,n){const m=tok.match(/^([A-G][#b]?)([^/\s]*)(?:\/([A-G][#b]?))?$/);if(!m||IX[m[1]]===undefined)return null;const s=/#/.test(tok);return sh(m[1],n,s)+m[2]+(m[3]?"/"+sh(m[3],n,s):"")}
-function chordsHTML(line,n){return line.split(/\s+/).filter(Boolean).map(t=>{const c=tr(t,n);return c?`<span>${esc(c)}</span>`:`<span class="x">${esc(t)}</span>`}).join("")}
+function chordsHTML(line,n){return line.split(/\s+/).filter(Boolean).map(t=>{const c=tr(t,n);return c?`<button class="chb" data-ch="${esc(c)}">${esc(c)}</button>`:`<span class="x">${esc(t)}</span>`}).join("")}
 
 
 // ---------- Spotify (connexion PKCE, sans serveur) ----------
@@ -361,6 +365,27 @@ function ampBento(s){const a=AMP[ampOf(s)];return `<section class="b blue amp"><
   <div class="tb"><p style="margin:0"><b>Pas d'ampli ?</b> Tonebridge (gratuit) simule amplis et effets, avec des réglages prêts pour beaucoup de morceaux. Il faut une petite interface pour brancher la guitare au téléphone.</p>
   <div class="acts"><a class="gbtn dk" href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener">App Store</a><a class="gbtn dk" href="https://play.google.com/store/apps/details?id=com.ultimateguitar.tonebridge" target="_blank" rel="noopener">Google Play</a></div></div></section>`}
 
+
+// ---------- diagrammes d'accords ----------
+const OPEN={"C":"x32010","D":"xx0232","E":"022100","G":"320003","A":"x02220","Am":"x02210","Em":"022000","Dm":"xx0231","F":"133211","B":"x24442","Bm":"x24432",
+"C7":"x32310","D7":"xx0212","E7":"020100","G7":"320001","A7":"x02020","B7":"x21202","Cmaj7":"x32000","Dmaj7":"xx0222","Fmaj7":"xx3210","Gmaj7":"320002","Amaj7":"x02120",
+"Em7":"022030","Am7":"x02010","Dm7":"xx0211","Dsus4":"xx0233","Dsus2":"xx0230","Asus4":"x02230","Asus2":"x02200","A7sus4":"x02030","Esus4":"022200","Cadd9":"x32033",
+"G6":"320000","D6add9":"x54200","C#m":"x46654","F#m":"244222","F#":"244322","Bb":"x13331","Gm":"355333","Cm":"x35543","Fm":"133111","Bbm":"x13321","Bm7":"x20202","F#m7":"242222","Gsus4":"330013","Csus2":"x30013"};
+const SHP={E:{"":[0,2,2,1,0,0],m:[0,2,2,0,0,0],"7":[0,2,0,1,0,0],m7:[0,2,0,0,0,0],maj7:[0,null,1,1,0,null],sus4:[0,2,2,2,0,0],"5":[0,2,2,null,null,null]},
+ A:{"":[null,0,2,2,2,0],m:[null,0,2,2,1,0],"7":[null,0,2,0,2,0],m7:[null,0,2,0,1,0],maj7:[null,0,2,1,2,0],sus4:[null,0,2,2,3,0],sus2:[null,0,2,2,0,0],"7sus4":[null,0,2,0,3,0],m7b5:[null,0,1,0,1,null],"5":[null,0,2,2,null,null]}};
+function shapeOf(ch){const m=ch.match(/^([A-G][#b]?)([^/]*)/);if(!m)return null;const root=m[1],q=m[2];const nameS=sh(root,0,/#/.test(root))+q;
+  for(const k of [root+q,nameS,sh(root,0,false)+q,sh(root,0,true)+q])if(OPEN[k])return{f:OPEN[k].split("").map(c=>c==="x"?null:+c)};
+  const qq=q===""?"":q;const opts=[];for(const [str,base] of [["E",4],["A",9]]){const tpl=SHP[str][qq];if(!tpl)continue;const fr=((IX[root]-base)%12+12)%12;const f=fr===0?12:fr;opts.push({f:tpl.map(v=>v==null?null:v+f),bar:f})}
+  if(!opts.length)return null;opts.sort((a,b)=>a.bar-b.bar);return opts[0]}
+function chordSVG(ch){const s=shapeOf(ch);if(!s)return `<div class="cd"><b>${esc(ch)}</b><span class="lbl">?</span></div>`;const fr=s.f.filter(v=>v!=null&&v>0);const min=Math.min(...fr,99),max=Math.max(...fr,0);
+  const base=max<=4?1:min;const W=64,H=78,x0=10,y0=14,sw=(W-20)/5,fh=(H-y0-6)/4;let g="";
+  for(let i=0;i<6;i++)g+=`<line x1="${x0+i*sw}" y1="${y0}" x2="${x0+i*sw}" y2="${y0+4*fh}" stroke="currentColor" stroke-width="1"/>`;
+  for(let j=0;j<=4;j++)g+=`<line x1="${x0}" y1="${y0+j*fh}" x2="${x0+5*sw}" y2="${y0+j*fh}" stroke="currentColor" stroke-width="${j===0&&base===1?3:1}"/>`;
+  if(s.bar&&base>1){const ss=s.f.map((v,i)=>v===s.bar?i:null).filter(v=>v!=null);if(ss.length>2)g+=`<rect x="${x0+ss[0]*sw-4}" y="${y0+.5*fh-4}" width="${(ss[ss.length-1]-ss[0])*sw+8}" height="8" rx="4" fill="currentColor"/>`}
+  s.f.forEach((v,i)=>{const x=x0+i*sw;if(v==null)g+=`<text x="${x}" y="${y0-4}" text-anchor="middle" font-size="9" fill="currentColor">×</text>`;else if(v===0)g+=`<circle cx="${x}" cy="${y0-6}" r="3" fill="none" stroke="currentColor"/>`;else{const row=v-base+.5;g+=`<circle cx="${x}" cy="${y0+row*fh}" r="4.2" fill="currentColor"/>`}});
+  if(base>1)g+=`<text x="${W-2}" y="${y0+.5*fh+3}" text-anchor="end" font-size="8" fill="currentColor">${base}</text>`;
+  return `<div class="cd" data-cdn="${esc(ch)}"><b>${esc(ch)}</b><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-label="Diagramme ${esc(ch)}">${g}</svg>${/\//.test(ch)?`<span class="lbl">basse ${esc(ch.split("/")[1])}</span>`:""}</div>`}
+
 // ---------- vues ----------
 const COL=["pink","sage","lime","mint","sand","blue"];
 const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -476,7 +501,8 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
 function drawGrid(){const s=cur;const n=(s.capo||0)-capo+shift;if(!(s.grid||[]).length){$("grid").innerHTML=`<p class="lbl">Pas encore de grille. Une ligne par partie, par exemple « Couplet: G D Em C ».</p><textarea class="in" id="gT" rows="5" placeholder="Intro: G D\nCouplet: G D Em C\nRefrain: C G D"></textarea><button class="pri" id="gGo" style="width:100%;margin-top:8px">Enregistrer la grille</button>`;$("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";$("keyV").textContent="Tonalité : à préciser";return}
   $("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";
   const kr=(s.key||"").match(/^([A-G][#b]?)(m?)/);$("keyV").textContent=kr?`Tonalité ${tr(kr[1],shift)}${kr[2]}${shift?"":" (origine)"}`:(shift?`Tonalité ${shift>0?"+":""}${shift}`:"Tonalité d'origine");
-  $("grid").innerHTML=s.grid.map(g=>`<div class="sec"><b>${esc(g.s)}</b><div class="chords">${chordsHTML(g.c,n)}</div></div>`).join("")+
+  const uniq=[...new Set(s.grid.flatMap(g=>g.c.split(/\s+/).map(t=>tr(t,n)).filter(Boolean)))];
+  $("grid").innerHTML=`<div class="cdrow" id="cdrow">${uniq.map(chordSVG).join("")}</div>`+s.grid.map(g=>`<div class="sec"><b>${esc(g.s)}</b><div class="chords">${chordsHTML(g.c,n)}</div></div>`).join("")+
    `<p class="lbl">${capo!==(s.capo||0)||shift?`Capo d'origine : ${s.capo||0}. `:""}${shift?"La vidéo reste dans la tonalité d'origine.":""}</p>`}
 
 // ---------- YouTube ----------
@@ -519,6 +545,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="suggNew"){const ids=suggSongIds();const n={id:"p-"+uid(),name:"Mes suggestions",songs:ids};L.lists.push(n);saveL();SGS.keep.clear();SGS.shown=[];location.hash="l-"+n.id;setTimeout(()=>renSheet(n.id),50)}
   else if(b.id==="suggAdd"){sheet(`<h3 style="font-size:24px;text-transform:uppercase">Ajouter la sélection</h3>${L.lists.map(l=>`<div class="rrow"><span><b>${esc(l.name)}</b><br><span class="lbl">${l.songs.length} morceaux</span></span><button data-saddto="${esc(l.id)}">Ajouter</button></div>`).join("")}`)}
   else if(d.saddto){const l=L.lists.find(x=>x.id===d.saddto);if(l){for(const id of suggSongIds())if(!l.songs.includes(id))l.songs.push(id);saveL()}SGS.keep.clear();SGS.shown=[];closeSheet();location.hash="l-"+d.saddto}
+  else if(d.ch){const el=[...document.querySelectorAll(".cd")].find(x=>x.dataset.cdn===d.ch);document.querySelectorAll(".cd.hi").forEach(x=>x.classList.remove("hi"));if(el){el.classList.add("hi");el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}}
   else if(d.au)auAct(d.au);
   else if(d.arate){AU.rate=+d.arate;if(AU.ps)AU.ps.tempo=AU.rate;auUI()}
   else if(d.snext){sIdx++;const g=$("day");if(g)g.outerHTML=dayBento()}
