@@ -155,6 +155,7 @@ textarea.in{min-height:110px}
 .gtr,.day{min-height:0!important;padding:14px 16px 14px 20px!important;max-height:150px}.gtr h2,.day h2{font-size:clamp(22px,3.2vw,34px)!important;margin:2px 0 4px!important}.gtr p,.day p{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gtr .gacts{margin-top:8px}.gtr .gbtn{min-height:34px;font-size:13px;padding:0 10px}.day .go2{margin-top:4px}.gtr>button,.day>button{width:40px;min-height:40px;font-size:18px}
 .grprow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}.grprow .back{margin-bottom:2px}
 .grpbar{display:flex;align-items:baseline;gap:16px;margin:20px 0 8px}.grplbl{font:600 13px "Inter Tight";letter-spacing:.08em;text-transform:uppercase;color:#9aa3ad}.grpnew{all:unset;cursor:pointer;font:700 14px "Inter Tight";color:var(--lime)}.grpnew:hover{text-decoration:underline;text-underline-offset:4px}.grpchips button{border-color:rgba(242,239,233,.45);color:#f2efe9;min-height:40px;font-size:15px}.grpchips button:hover{background:#f2efe9;color:var(--ink)}
+.morev{background:transparent!important;color:#fff!important;border:1.5px dashed rgba(255,255,255,.6)!important}.vlist{display:grid;gap:6px}.vlist button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;min-height:56px}.vlist small{font-weight:400;opacity:.7}
 </style>
 </head>
 <body>
@@ -422,7 +423,9 @@ const findList=id=>allLists().find(x=>x.id===id);
 const libKey=(a,t)=>(String(a)+"|"+String(t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9|]/g,"");
 let LIB=null;const libFor=s=>{if(!LIB){LIB={};for(const x of (D.library||[]))LIB[libKey(x.a,x.t)]=x}return LIB[libKey(s.a,s.t)]};
 let DK=null;const dKey=k=>{if(!DK){DK={};for(const [i,s] of Object.entries(D.songs))DK[libKey(s.a,s.t)]=i}return DK[k]};
-const SG=id=>{if(typeof id==="string"&&id.startsWith("r:")){const k=id.slice(2);const did=dKey(k);if(did)return SG(did);const r=R.songs[k];if(!r)return null;return SGm({...r,local:1})}const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];return SGm(b)};
+const SG=id=>XV(SG0(id));
+const XV=s=>{if(!s||!s.a)return s;const x=(L.xv||{})[libKey(s.a,s.t)];if(!x||!x.length)return s;const have=new Set((s.versions||[]).map(v=>v.yt));return {...s,versions:[...(s.versions||[]),...x.filter(v=>!have.has(v.yt))]}};
+const SG0=id=>{if(typeof id==="string"&&id.startsWith("r:")){const k=id.slice(2);const did=dKey(k);if(did)return SG0(did);const r=R.songs[k];if(!r)return null;return SGm({...r,local:1})}const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];return SGm(b)};
 const SGm=b=>{if(!b||!b.local)return b;const l0=libFor(b),r0=R.songs[libKey(b.a,b.t)];const x=l0||r0?{...(r0||{}),...(l0||{})}:null;if(!x)return b;
   return {...b,key:b.key||x.key,capo:b.key?b.capo:x.capo,bpm:b.bpm||x.bpm||null,styles:(b.styles||[]).length?b.styles:x.styles,versions:(b.versions||[]).length?b.versions:x.versions,grid:(b.grid||[]).length?b.grid:x.grid,note:b.note||x.note,amp:b.amp||x.amp,tuto:b.tuto||x.tuto}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -504,7 +507,7 @@ function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" –
     <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
     ${s.note?`<p class="note">${esc(s.note)}</p>`:""}<div class="acts"><button class="pri" data-addsheet="${esc(id)}">+ Ajouter à une liste</button>${(D.suggestions||{})[id]?'<span class="lbl" style="align-self:center">Suggestion du jour</span>':""}</div></section>
   <div class="desk"><div>
-    <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)} · ${esc(v.k)}${v.capo!=null?" · "+(v.capo?"capo "+v.capo:"sans capo"):""}</button>`).join("")}</div><div id="versHint"></div><div class="video"><div id="yt"></div></div>
+    <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)}${v.k?" · "+esc(v.k):""}${v.capo!=null?" · "+(v.capo?"capo "+v.capo:"sans capo"):""}</button>`).join("")}<button data-morev="1" class="morev">+ Autres versions</button></div><div id="versHint"></div><div class="video"><div id="yt"></div></div>
     <section class="b blue ctrl" style="--tab:30%">
       <div class="r3"><button id="rw" aria-label="Reculer de 5 secondes">−5 s</button><button class="pri ic" id="pp">${ICO.play} Lecture</button><button id="ff" aria-label="Avancer de 5 secondes">+5 s</button></div>
       <p class="lbl">Vitesse · la tonalité reste juste</p>
@@ -535,6 +538,7 @@ function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" –
   drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);V.dataset.song=id;auInit(id);scrollTo(0,0)}
 function versHint(){const s=cur;if(!s)return;const vs=s.versions||[];document.querySelectorAll("#vers [data-v]").forEach(x=>{const v=vs[+x.dataset.v];x.classList.toggle("avail",!!v&&v.capo!=null&&v.capo===capo&&!x.classList.contains("on"))});
   const h=$("versHint");if(!h)return;const i=vs.findIndex(v=>v.capo!=null&&v.capo===capo);const onI=[...document.querySelectorAll("#vers [data-v]")].findIndex(x=>x.classList.contains("on"));
+  const xv=((L.xv||{})[libKey(s.a,s.t)]||[]),onv=vs[onI];if(onv&&xv.some(e=>e.yt===onv.yt)&&onv.capo!==capo){h.innerHTML=`<button data-memocapo="1" style="width:100%;margin-top:8px">Cette version se joue ${capo?"capo "+capo:"sans capo"} : mémoriser</button>`;return}
   h.innerHTML=i>=0&&i===onI?"":i>=0?`<button data-v="${i}" class="pri" style="width:100%;margin-top:8px">Vidéo disponible ${capo?"avec capo "+capo:"sans capo"} : l'afficher</button>`:(capo!==(s.capo||0)?`<p class="lbl" style="margin:8px 0 0">Pas encore de vidéo ${capo?"avec capo "+capo:"sans capo"}.</p>`:"")}
 function drawGrid(){setTimeout(versHint,0);const s=cur;{const r=$("gReset");if(r)r.hidden=!(shift||capo!==(s.capo||0))}const n=(s.capo||0)-capo+shift;if(!(s.grid||[]).length){$("grid").innerHTML=`<p class="lbl">Pas encore de grille. Une ligne par partie, par exemple « Couplet: G D Em C ».</p><textarea class="in" id="gT" rows="5" placeholder="Intro: G D\nCouplet: G D Em C\nRefrain: C G D"></textarea><button class="pri" id="gGo" style="width:100%;margin-top:8px">Enregistrer la grille</button>`;$("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";$("keyV").textContent="Tonalité : à préciser";return}
   $("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";
@@ -617,6 +621,9 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="joinGo")joinGroup(b.dataset.code);
   else if(d.leave)leaveGroup(d.leave);
   else if(b.id==="meBtn")meSheet();
+  else if(d.morev)versSheet();
+  else if(d.pickv!==undefined)pickVersion(+d.pickv);
+  else if(d.memocapo)memoCapo();
   else if(b.id==="meGo")renameMe($("meIn").value.trim());
   else if(d.cpinv){navigator.clipboard&&navigator.clipboard.writeText(APPURL+"#join-"+d.cpinv).then(()=>{b.textContent="Lien copié"},()=>{})}
   else if(d.adopt){if(!ME){nameSheet();return}const g=findList(d.adopt);const n={id:"p-"+uid(),name:g.name,year:g.year,songs:[...g.songs],gids:[],src:g.id};L.lists.push(n);saveL();location.hash="l-"+n.id;setTimeout(()=>shareSheet(n.id),80)}
@@ -729,6 +736,17 @@ async function enrichId(id,redraw){if(!sb||!ME||ENR.has(id))return;const s=SG(id
     if(ch){saveLocal();pushSong(SG(id));if(redraw&&V.dataset.song===id&&location.hash.startsWith("#s-"))route()}}catch(e){}}
 async function enrichMany(ids){for(const id of ids.slice(0,40)){await enrichId(id,false)}}
 function enrichMine(){const ids=[...new Set(L.lists.flatMap(l=>l.songs))].filter(id=>{const s=SG(id);return s&&!(s.versions||[]).length});enrichMany(ids)}
+let VCAND=[];
+async function versSheet(){const s=cur;if(!s)return;if(!sb||!ME){nameSheet();return}
+  sheet(`<h3 style="font-size:24px;text-transform:uppercase">Autres versions</h3><p class="lbl">Recherche de versions acoustiques, live et reprises de « ${esc(s.t)} »…</p>`);
+  let data=null;try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});data=r.data}catch(e){}
+  if(!data||!data.youtube){sheet(`<h3 style="font-size:24px;text-transform:uppercase">Autres versions</h3><p>La recherche de versions s'activera dès que la clé YouTube sera enregistrée dans Supabase.</p>`);return}
+  VCAND=(data.versions||[]).filter(v=>!(s.versions||[]).some(x=>x.yt===v.id));
+  sheet(`<h3 style="font-size:24px;text-transform:uppercase">Autres versions</h3><p class="lbl">Choisis une version : elle s'ajoute aux boutons au-dessus de la vidéo, pour toi et le groupe.</p>
+  ${VCAND.length?`<div class="vlist">${VCAND.map((v,i)=>`<button data-pickv="${i}"><b>${esc(v.title)}</b><small>${esc(v.channel)}</small></button>`).join("")}</div>`:`<p>Aucune autre version trouvée.</p>`}`)}
+function pickVersion(i){const v=VCAND[i];const s=cur;if(!v||!s)return;const k=libKey(s.a,s.t);L.xv=L.xv||{};const lab=/acoustic|acoustique|unplugged/i.test(v.title)?"Acoustique":/live|concert/i.test(v.title)?"Live":/cover|reprise/i.test(v.title)?"Reprise":"Version";
+  L.xv[k]=[...(L.xv[k]||[]),{l:lab+" · "+v.channel.slice(0,22),k:"",yt:v.id}];saveLocal();pushSong(XV(s));closeSheet();const id=V.dataset.song,to=$("backBtn").dataset.to;song(id,to);setTimeout(()=>{const n=(SG(id).versions||[]).length-1;const b=document.querySelector(`#vers [data-v="${n}"]`);if(b)b.click()},50)}
+function memoCapo(){const s=cur;const on=[...document.querySelectorAll("#vers [data-v]")].find(x=>x.classList.contains("on"));if(!s||!on)return;const v=s.versions[+on.dataset.v];const x=((L.xv||{})[libKey(s.a,s.t)]||[]).find(e=>e.yt===v.yt);if(!x)return;x.capo=capo;v.capo=capo;saveLocal();pushSong(XV(s));on.textContent=v.l+(v.k?" · "+v.k:"")+" · "+(capo?"capo "+capo:"sans capo");versHint()}
 async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_URL,SB_KEY);try{const {data}=await sb.auth.getSession();ME=data.session?.user||null}catch(e){}
   if(ME&&MYNAME){await pull();logEv("open");meUI();route();pushAll();enrichMine()}else nameSheet()}
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
