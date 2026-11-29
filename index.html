@@ -347,6 +347,12 @@ header.top.blue{background:transparent!important}header.top>.brand::before{displ
 .cnext{margin:8px 0 0;font-size:14px;opacity:.85}
 .cbar{margin-top:10px}.cbar #pPrev,.cbar #pNext{flex:0 0 56px}
 @media(max-width:640px){.cbar{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,18,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12);display:flex;gap:8px}.cbar .pri{flex:1}body:has(.cbar){padding-bottom:84px}.mline .beats{display:none}}
+.sesslist[hidden]{display:none!important}
+.cprog{color:#f2efe9}.cprog .kicker{color:rgba(242,239,233,.7)}.cpmore{color:#f2efe9!important}
+.cprog .sesslist li{background:rgba(242,239,233,.08)!important;color:#f2efe9!important;border-color:rgba(242,239,233,.15)!important}.cprog .sesslist li.on{background:rgba(245,137,156,.22)!important}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:640px){.cbar button{color:#f2efe9!important;background:transparent!important;border:1.5px solid rgba(242,239,233,.5)!important;font-size:22px!important;min-height:48px}.cbar .pri{background:#f5899c!important;border-color:#f5899c!important;color:#141413!important;font-size:16px!important}.cbar button:disabled{opacity:.3}
+.hdrbtns{flex-wrap:nowrap!important;gap:6px!important}.hdrbtns .back{white-space:nowrap;font-size:13px!important;padding:0 10px!important;min-height:36px!important}.hdrbtns .tunbtn{width:36px}}
 </style>
 </head>
 <body>
@@ -1369,7 +1375,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795986477";
+const APPVER="1795986546";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
