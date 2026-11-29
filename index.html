@@ -364,6 +364,7 @@ button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #scbox .scv button{flex:none;min-height:32px!important;font-size:13px!important;padding:0 10px!important}
 #scbox .r2{margin-top:8px;gap:6px}#scbox .r2 button{min-height:38px!important;font-size:13px!important}
 }
+.scktop{display:flex;align-items:center;margin:0 0 8px}.sckey{display:flex;align-items:center;gap:8px;font:600 14px "Inter Tight"}.sckey select{font:600 15px "Inter Tight";padding:6px 28px 6px 10px;border:1.5px solid currentColor;border-radius:3px;background:transparent;color:inherit;min-height:36px}
 </style>
 </head>
 <body>
@@ -1144,7 +1145,7 @@ function neckSVG(ty,key,view){const full=view==="all";const [lo,hi]=full?[0,NECK
 // lecteur de gamme : un seul à la fois, vitesse = métronome, note jouée allumée
 let SCV={ty:"pentaMin",key:"A",view:1},SCP=null;
 function scBlock(ty,key,pos){SCV={ty,key,view:SCV.ty===ty&&SCV.key===key&&SCV.view?SCV.view:pos};const pz=isPenta(ty)||true;return `<section class="b sage" id="scbox"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Sur le manche</h3><p>${esc(SC[ty].n)} de ${NFR[key]} · une note par clic du métronome</p></div></div>
-  <div class="chips scv">${[1,2,3,4,5].map(p=>`<button data-scv="${p}">Position ${p}</button>`).join("")}<button data-scv="all">Tout le manche</button></div><div class="neckwrap" id="neck"></div>
+  <div class="scktop"><label class="sckey">Note de départ <select id="scKey">${NN.map(n=>`<option value="${n}" ${n===key?"selected":""}>${NFR[n]}</option>`).join("")}</select></label></div><div class="chips scv">${[1,2,3,4,5].map(p=>`<button data-scv="${p}">Position ${p}</button>`).join("")}<button data-scv="all">Tout le manche</button></div><div class="neckwrap" id="neck"></div>
   <p class="lbl" style="margin:6px 0 8px">Cerclé de rose : ${NFR[key]}, la note de base. La note jouée s'allume en rose, sur chaque clic du métronome : joue avec elle.</p>
   <div class="r2"><button class="pri" id="scPlay">▶ Écouter la position</button><button id="scChain">▶ Enchaîner les 5 positions</button></div>
   <div class="volrow"><button id="scMute" aria-label="Couper le son de la gamme">${scVol()?"🔊":"🔇"}</button><input type="range" id="scVol" min="0" max="100" value="${Math.round(scVol()*100)}" aria-label="Volume de la gamme"><small>Volume de la gamme, le métronome garde le sien</small></div></section>`}
@@ -1386,7 +1387,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795986708";
+const APPVER="1795986784";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
@@ -1423,6 +1424,7 @@ async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_
 fetch((BETA?"../":"")+"data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 }
 document.getElementById("tunBtn").onclick=()=>{location.hash="tuner"};
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="scKey"){const run=!!SCP;if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}SCV.key=e.target.value;const hp=document.querySelector("#scbox .head p");if(hp)hp.textContent=SC[SCV.ty].n+" de "+NFR[SCV.key]+" · une note par clic du métronome";scRender();if(run)scStart(0)}});
 </script>
 </body>
 </html>
