@@ -703,8 +703,33 @@
      "yt": "dmcNbsLCpBQ"
     }
    ],
-   "grid": [],
-   "note": "Harmonie riche (Brian Wilson) : grille à relever avec un tuto."
+   "grid": [
+    {
+     "s": "Intro (en A)",
+     "c": "A F#m Bm7 D | A F#m Bm7"
+    },
+    {
+     "s": "Couplet",
+     "c": "F Bb Gm7 C7 (×2)"
+    },
+    {
+     "s": "Refrain",
+     "c": "Dm7 Cm7 Dm7 Am7 Gm7 C7"
+    },
+    {
+     "s": "Pont",
+     "c": "Dmaj7 Gmaj7 F#m7 Bm7 (×2) | F#m7 Bm7 F#m7 C7 F"
+    },
+    {
+     "s": "Pont lent",
+     "c": "Dm7 Cm7 Dm7 Am7 Gm7 Am7 Gm7 C7"
+    },
+    {
+     "s": "Outro",
+     "c": "F"
+    }
+   ],
+   "note": "Intro en A, couplets en F. Variante : capo 3, formes de D."
   },
   {
    "a": "Nirvana",
@@ -925,7 +950,8 @@
     }
    ],
    "grid": [],
-   "note": "Grille à relever."
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
   },
   {
    "a": "U2",
@@ -1044,7 +1070,7 @@
   {
    "a": "Cocoon",
    "t": "Chupee",
-   "key": "",
+   "key": "G",
    "capo": 0,
    "styles": [
     "Folk"
@@ -1056,8 +1082,17 @@
      "yt": "wMdoemDCDGs"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro et couplet",
+     "c": "G Em Bm D7 (×2)"
+    },
+    {
+     "s": "Refrain",
+     "c": "C Am G Bm (×2)"
+    }
+   ],
+   "note": "Pont et outro non relevés. Le dernier accord du refrain est parfois noté D. Grille à vérifier en répétition."
   },
   {
    "a": "Ben Harper",
@@ -1133,8 +1168,25 @@
      "yt": "AZKcl4-tcuo"
     }
    ],
-   "grid": [],
-   "note": "Harmonie riche : grille à relever."
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "F F/E F7 D7 Gm Gm7 C C7 (×2)"
+    },
+    {
+     "s": "Pré-refrain (début)",
+     "c": "Ab/Eb Fm Ab7 …"
+    },
+    {
+     "s": "Refrain",
+     "c": "Bb Eb Gm F#+ F Fm Cm7 Ebm7 (×2)"
+    },
+    {
+     "s": "Pont",
+     "c": "F F#dim Gm G#dim Am Bb Bbm"
+    }
+   ],
+   "note": "Grille partielle : la montée du pré-refrain et les fins de refrain et d'outro ne concordent pas selon les sources. Grille à vérifier en répétition."
   },
   {
    "a": "The Little Rabbits",
@@ -1152,7 +1204,8 @@
     }
    ],
    "grid": [],
-   "note": "Grille à relever."
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
   },
   {
    "a": "Nirvana",
@@ -1559,12 +1612,13 @@
     }
    ],
    "grid": [],
-   "note": "Grille à relever."
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
   },
   {
    "a": "Roger Glover",
    "t": "Love Is All",
-   "key": "",
+   "key": "C",
    "capo": 0,
    "styles": [
     "Rock"
@@ -1576,8 +1630,29 @@
      "yt": "0K2-3-hZOf8"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "B E A D"
+    },
+    {
+     "s": "Couplet",
+     "c": "C G C F (×3) | G"
+    },
+    {
+     "s": "Refrain",
+     "c": "Am D G C (×2)"
+    },
+    {
+     "s": "Pont",
+     "c": "B E A D (×3-4)"
+    },
+    {
+     "s": "Outro",
+     "c": "Am D G C"
+    }
+   ],
+   "note": "Intro simplifiée (l'original ajoute des basses descendantes). Grille à vérifier en répétition."
   },
   {
    "a": "Weezer",
