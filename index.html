@@ -980,7 +980,7 @@ function memoCapo(){const s=cur;const on=[...document.querySelectorAll("#vers [d
 // ---------- Votre pratique (bêta) ----------
 const BETA=/\/beta\//.test(location.pathname);
 let PR={};try{PR=JSON.parse(localStorage.getItem("setlists_prat")||"{}")}catch(e){}
-const savePR=(nosync)=>{if(!nosync)PR._at=Date.now();try{localStorage.setItem("setlists_prat",JSON.stringify(PR))}catch(e){}if(!nosync){clearTimeout(window.__prt);window.__prt=setTimeout(pushPR,1500)}};
+const savePR=(nosync)=>{if(!nosync){const sg=JSON.stringify([PR.co||null,PR.prof||null,(PR.log||[]).length]);if(sg===PR._sig)nosync=true;else{PR._sig=sg;PR._at=Date.now()}}try{localStorage.setItem("setlists_prat",JSON.stringify(PR))}catch(e){}if(!nosync){clearTimeout(window.__prt);window.__prt=setTimeout(pushPR,1500)}};
 const LVL=()=>(PR.prof||{}).lvl||"inter";
 const LVN={deb:"Débutant",inter:"Intermédiaire",conf:"Confirmé"};
 const WARM=[
@@ -1289,7 +1289,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795965160";
+const APPVER="1795965305";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
