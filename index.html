@@ -400,7 +400,10 @@ let L={lists:[],songs:{}};try{const o=JSON.parse(localStorage.getItem("setlists_
 const saveL=()=>{try{localStorage.setItem("setlists_perso",JSON.stringify(L))}catch(e){}};
 const allLists=()=>[...D.lists.map(l=>({...l,ro:1})),...L.lists];
 const findList=id=>allLists().find(x=>x.id===id);
-const SG=id=>L.songs[id]||D.songs[id]||(D.suggestions||{})[id];
+const libKey=(a,t)=>(String(a)+"|"+String(t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9|]/g,"");
+let LIB=null;const libFor=s=>{if(!LIB){LIB={};for(const x of (D.library||[]))LIB[libKey(x.a,x.t)]=x}return LIB[libKey(s.a,s.t)]};
+const SG=id=>{const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];if(!b||!b.local)return b;const x=libFor(b);if(!x)return b;
+  return {...b,key:b.key||x.key,capo:b.key?b.capo:x.capo,bpm:b.bpm||x.bpm||null,styles:(b.styles||[]).length?b.styles:x.styles,versions:(b.versions||[]).length?b.versions:x.versions,grid:(b.grid||[]).length?b.grid:x.grid,note:b.note||x.note,amp:b.amp||x.amp}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null};
 let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
@@ -430,7 +433,7 @@ function drawAll(){const S={...D.songs,...L.songs};const norm=x=>String(x||"").t
   $("allRows").innerHTML=E.length?E.map(([id,s],i)=>`<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(id)}" data-from="all"><span class="num">${esc((s.t||"?")[0])}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${(s.y||[]).length?" · "+esc(s.y.join(", ")):""}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</span></span><span class="go">›</span></button></div>`).join(""):`<section class="b mint"><p style="margin:0">Aucun morceau ne correspond.</p></section>`}
 function list(id){const l=findList(id);if(!l)return home();$("backBtn").hidden=false;$("backBtn").dataset.to="";
   V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${l.ro?"Liste du groupe":"Ma liste · sur cet appareil"}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
-    <div class="acts">${l.ro?`<button data-copy="${esc(l.id)}">Copier dans mes listes</button>`:`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
+    <div class="acts">${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>`:`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
   (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${l.ro?"":`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
   `<section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
     ${plat==="spotify"?`<button class="pri" data-spexp="${esc(l.id)}">${SPT?"Envoyer vers Spotify":"Se connecter et envoyer"}</button>`:plat?`<button class="pri" data-export="${esc(l.id)}">Envoyer vers ${PL[plat]}</button>`:""}</section>`;
@@ -581,8 +584,8 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
     L.songs[id]={t,a,styles:[],key:"",capo:0,bpm:null,sig:4,groove:"click",versions:y?[{l:"Original",k:"",yt:y}]:[],grid:[],local:1};const l=L.lists.find(x=>x.id===d.lid);if(l)l.songs.push(id);saveL();closeSheet();list(d.lid)}
   else if(b.id==="sheetX")closeSheet();
   else if(b.id==="lnGo"){const l=L.lists.find(x=>x.id===d.lid);const v=$("lnT").value.trim();if(l&&v){l.name=v;saveL()}closeSheet();list(d.lid)}
-  else if(b.id==="vGo"&&cur){const y=ytId($("vIn").value);if(!y){$("vIn").focus();return}cur.versions=[{l:"Original",k:cur.key||"",yt:y}];if(cur.local)saveL();song(V.dataset.song,$("backBtn").dataset.to)}
-  else if(b.id==="gGo"&&cur){cur.grid=$("gT").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^:]+):\s*(.*)$/);return m?{s:m[1].trim(),c:m[2]}:{s:"Grille",c:x}});if(cur.local)saveL();drawGrid()}
+  else if(b.id==="vGo"&&cur){const y=ytId($("vIn").value);if(!y){$("vIn").focus();return}cur.versions=[{l:"Original",k:cur.key||"",yt:y}];if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].versions=cur.versions;saveL()}song(V.dataset.song,$("backBtn").dataset.to)}
+  else if(b.id==="gGo"&&cur){cur.grid=$("gT").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^:]+):\s*(.*)$/);return m?{s:m[1].trim(),c:m[2]}:{s:"Grille",c:x}});if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].grid=cur.grid;saveL()}drawGrid()}
   else if(b.id==="backBtn")location.hash=d.to==="all"?"all":d.to&&d.to!=="home"?"l-"+d.to:"";
   else if(d.v!==undefined&&cur){document.querySelectorAll("[data-v]").forEach(x=>{const o=x===b;x.classList.toggle("on",o);x.style.background=o?"#fff":"transparent";x.style.color=o?"var(--ink)":"#fff"});mkPlayer(cur.versions[+d.v].yt);loopA=loopB=null}
   else if(b.id==="pp")P(p=>p.getPlayerState()===1?p.pauseVideo():p.playVideo());

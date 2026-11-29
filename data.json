@@ -462,5 +462,608 @@
    "amp": "clair"
   }
  },
- "spotifyClientId": "5877cf767d8c419aa342c10cff854d6f"
+ "spotifyClientId": "5877cf767d8c419aa342c10cff854d6f",
+ "library": [
+  {
+   "a": "Simon & Garfunkel",
+   "t": "Mrs. Robinson",
+   "key": "A",
+   "capo": 2,
+   "styles": [
+    "Folk",
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "A",
+     "yt": "9C1BCAgu2I8"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E (riff ×4)"
+    },
+    {
+     "s": "Refrain",
+     "c": "D G Em | G Em C D | G C G Em | C D | E"
+    },
+    {
+     "s": "Couplet",
+     "c": "E | A | D G C C/B Am | E"
+    }
+   ],
+   "note": "Capo 2. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Smashing Pumpkins",
+   "t": "1979",
+   "key": "Eb",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Eb",
+     "yt": "v-dm9w_laAM"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Intro et couplet",
+     "c": "Emaj7 E A (en boucle)"
+    },
+    {
+     "s": "Refrain",
+     "c": "F#m7 A E | F#m7 A B"
+    },
+    {
+     "s": "Pont",
+     "c": "C#m B A"
+    }
+   ],
+   "note": "Accordage un demi-ton plus bas (Eb). Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Rolling Stones",
+   "t": "Beast of Burden",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "E",
+     "yt": "RlV-ZFyVH3c"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet et refrain",
+     "c": "E B C#m A (en boucle)"
+    }
+   ],
+   "bpm": 101,
+   "note": "Les Stones jouent ces accords en positions compactes ; la grille de base suffit pour jouer en groupe."
+  },
+  {
+   "a": "The Clash",
+   "t": "Should I Stay or Should I Go",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Punk"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "D",
+     "yt": "xMaE6toi4mk"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D G D"
+    },
+    {
+     "s": "Couplet",
+     "c": "D G D | D G D | G F G | D G D"
+    },
+    {
+     "s": "Refrain",
+     "c": "D G D (×2) | G F G | A | D G D"
+    }
+   ]
+  },
+  {
+   "a": "Dire Straits",
+   "t": "Walk of Life",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "E",
+     "yt": "kd9TlGDZGkI"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E A B A B (×4)"
+    },
+    {
+     "s": "Couplet",
+     "c": "E | A | E | B"
+    },
+    {
+     "s": "Refrain",
+     "c": "A B | G#m A | E"
+    }
+   ],
+   "bpm": 172
+  },
+  {
+   "a": "Joan Baez",
+   "t": "Green, Green Grass of Home",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Folk",
+    "Country"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "E",
+     "yt": "Sy7KSVwHmfo"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "E A E | E B7 | E A E | E B7 E"
+    },
+    {
+     "s": "Refrain",
+     "c": "E7 A | E B7 E"
+    }
+   ],
+   "note": "Version de Joan Baez. Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Turtles",
+   "t": "Happy Together",
+   "key": "F#m",
+   "capo": 2,
+   "styles": [
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "F#m",
+     "yt": "BqZ6sRHpWIk"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Em D C B7 (×2)"
+    },
+    {
+     "s": "Refrain",
+     "c": "E D E D (à vérifier)"
+    }
+   ],
+   "note": "Capo 2, formes de Em. Refrain à vérifier."
+  },
+  {
+   "a": "The Beach Boys",
+   "t": "Wouldn't It Be Nice",
+   "key": "F",
+   "capo": 0,
+   "styles": [
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "F",
+     "yt": "dmcNbsLCpBQ"
+    }
+   ],
+   "grid": [],
+   "note": "Harmonie riche (Brian Wilson) : grille à relever avec un tuto."
+  },
+  {
+   "a": "Nirvana",
+   "t": "About a Girl",
+   "key": "Em",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Grunge"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Em",
+     "yt": "AhcttcXcRYY"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Em G (×4)"
+    },
+    {
+     "s": "Refrain",
+     "c": "C# F# | C# F# | Em G"
+    }
+   ],
+   "note": "Version MTV Unplugged. Grille à vérifier en répétition."
+  },
+  {
+   "a": "John Lennon",
+   "t": "Oh Yoko!",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Pop",
+    "Folk"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "D",
+     "yt": "itk-ndTnNWc"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Johnny Cash",
+   "t": "Hurt",
+   "key": "Am",
+   "capo": 0,
+   "styles": [
+    "Folk",
+    "Country"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Am",
+     "yt": "8AHCfZTRGiI"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Am C D | Am C D"
+    },
+    {
+     "s": "Refrain",
+     "c": "G Am F C | G Am F C G"
+    }
+   ]
+  },
+  {
+   "a": "Green Day",
+   "t": "When I Come Around",
+   "key": "G",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Punk"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "G",
+     "yt": "i8dh9gDzmz8"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "G D Em C (en boucle)"
+    },
+    {
+     "s": "Refrain",
+     "c": "Em C G D (à vérifier)"
+    }
+   ],
+   "note": "Couplet sûr ; refrain à vérifier."
+  },
+  {
+   "a": "Lynyrd Skynyrd",
+   "t": "Sweet Home Alabama",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "D",
+     "yt": "-35W_FWCT9Q"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Tout le morceau",
+     "c": "D C G (en boucle)"
+    }
+   ],
+   "bpm": 98,
+   "note": "Le C se joue souvent en Cadd9."
+  },
+  {
+   "a": "Johnny Cash",
+   "t": "Personal Jesus",
+   "key": "Am",
+   "capo": 0,
+   "styles": [
+    "Folk",
+    "Country"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Am",
+     "yt": "K3QDDlWmR9Q"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "The Rolling Stones",
+   "t": "Dead Flowers",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Country"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "D",
+     "yt": "Avrv8t_nEI0"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "D A G D | D A G D"
+    },
+    {
+     "s": "Refrain",
+     "c": "A G D | A G D"
+    }
+   ],
+   "note": "Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Libertines",
+   "t": "Night of the Hunter",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "hbJlQfPZvJQ"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "U2",
+   "t": "Desire",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "E",
+     "yt": "z8rQ575DWD8"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Tout le morceau",
+     "c": "E (riff) | A E | D A E"
+    }
+   ],
+   "note": "Rythme « Bo Diddley ». Grille à vérifier en répétition."
+  },
+  {
+   "a": "Red Hot Chili Peppers",
+   "t": "I Could Have Lied",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "vvfWewLU7N0"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Queen",
+   "t": "Crazy Little Thing Called Love",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "D",
+     "yt": "zO6D_BAuYCI"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "D Dsus4 D | G C G | D"
+    },
+    {
+     "s": "Pont",
+     "c": "Bb C D | Bb C D | E A"
+    }
+   ],
+   "bpm": 154,
+   "note": "Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Beatles",
+   "t": "I Saw Her Standing There",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "E",
+     "yt": "oxwAB3SECtc"
+    }
+   ],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "E A E B7 | E E7 A C | E B7 E"
+    },
+    {
+     "s": "Pont",
+     "c": "E7 A | B7 A"
+    }
+   ],
+   "bpm": 160,
+   "note": "Grille à vérifier en répétition."
+  },
+  {
+   "a": "Cocoon",
+   "t": "Chupee",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Folk"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "wMdoemDCDGs"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Ben Harper",
+   "t": "By My Side",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Folk"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "1HE6esHuxYs"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "Dusty Springfield",
+   "t": "Son of a Preacher Man",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Soul"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "E",
+     "yt": "oAZLgsDRUv4"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  },
+  {
+   "a": "David Bowie",
+   "t": "Life on Mars?",
+   "key": "F",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Pop"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "F",
+     "yt": "AZKcl4-tcuo"
+    }
+   ],
+   "grid": [],
+   "note": "Harmonie riche : grille à relever."
+  },
+  {
+   "a": "The Little Rabbits",
+   "t": "Karen",
+   "key": "",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "",
+     "yt": "AhEuArJoF1Q"
+    }
+   ],
+   "grid": [],
+   "note": "Grille à relever."
+  }
+ ]
 }
