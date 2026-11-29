@@ -153,6 +153,7 @@ textarea.in{min-height:110px}
 .grpline{margin-top:14px}.chklist{display:grid;gap:6px}.chk{display:flex;gap:10px;align-items:center;font-weight:600;padding:10px 12px;border:1.5px solid rgba(26,25,24,.2);border-radius:3px}.chk input{width:22px;height:22px}.chk small{font-weight:400;opacity:.7}
 .mchip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:3px;background:var(--ink);color:#fff;font:600 14px "Inter Tight"}
 .gtr,.day{min-height:0!important;padding:14px 16px 14px 20px!important;max-height:150px}.gtr h2,.day h2{font-size:clamp(22px,3.2vw,34px)!important;margin:2px 0 4px!important}.gtr p,.day p{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gtr .gacts{margin-top:8px}.gtr .gbtn{min-height:34px;font-size:13px;padding:0 10px}.day .go2{margin-top:4px}.gtr>button,.day>button{width:40px;min-height:40px;font-size:18px}
+.grprow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}.grprow .back{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -210,7 +211,7 @@ function parsePaste(txt){const out=[];for(let ln of txt.split(/\n+/)){ln=ln.trim
 function createImported(name,yr,tracks){const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
   const idx={};for(const [id,s] of Object.entries({...D.songs,...L.songs}))idx[norm(s.a)+"|"+norm(s.t)]=id;const ids=[];
   for(const t of tracks){const k=norm(t.a)+"|"+norm(t.t);let id=idx[k];if(!id){id="m-"+uid();L.songs[id]={t:t.t,a:t.a,y:yr?[yr]:[],styles:[],key:"",capo:0,bpm:null,sig:4,groove:"click",versions:[],grid:[],local:1};idx[k]=id}else if(L.songs[id]&&yr&&!(L.songs[id].y||[]).includes(yr))L.songs[id].y=[...(L.songs[id].y||[]),yr];if(!ids.includes(id))ids.push(id)}
-  const n={id:"p-"+uid(),name,year:yr,songs:ids};L.lists.push(n);saveL();closeSheet();location.hash="l-"+n.id}
+  const n={id:"p-"+uid(),name,year:yr,songs:ids};L.lists.push(n);saveL();closeSheet();location.hash="l-"+n.id;setTimeout(()=>enrichMany(ids.filter(id=>{const s=SG(id);return s&&!(s.versions||[]).length})),1500)}
 function jsonp(url){return new Promise((ok,ko)=>{const cb="dz"+Math.random().toString(36).slice(2);const s=document.createElement("script");const t=setTimeout(()=>{ko(new Error("timeout"));s.remove()},12000);
   window[cb]=j=>{clearTimeout(t);delete window[cb];s.remove();ok(j)};s.onerror=()=>{clearTimeout(t);ko(new Error("net"))};s.src=url+(url.includes("?")?"&":"?")+"output=jsonp&callback="+cb;document.body.appendChild(s)})}
 async function dzImport(){const m=$("dzU").value.match(/playlist\/(\d+)/);if(!m){$("dzMsg").textContent="Lien non reconnu : il doit contenir /playlist/ suivi d'un numéro. Les liens courts (link.deezer.com) : ouvre-les d'abord, puis copie l'adresse.";return}
@@ -421,7 +422,7 @@ const libKey=(a,t)=>(String(a)+"|"+String(t).replace(/\s+-\s+.*$/,"").replace(/\
 let LIB=null;const libFor=s=>{if(!LIB){LIB={};for(const x of (D.library||[]))LIB[libKey(x.a,x.t)]=x}return LIB[libKey(s.a,s.t)]};
 let DK=null;const dKey=k=>{if(!DK){DK={};for(const [i,s] of Object.entries(D.songs))DK[libKey(s.a,s.t)]=i}return DK[k]};
 const SG=id=>{if(typeof id==="string"&&id.startsWith("r:")){const k=id.slice(2);const did=dKey(k);if(did)return SG(did);const r=R.songs[k];if(!r)return null;return SGm({...r,local:1})}const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];return SGm(b)};
-const SGm=b=>{if(!b||!b.local)return b;const x=libFor(b);if(!x)return b;
+const SGm=b=>{if(!b||!b.local)return b;const l0=libFor(b),r0=R.songs[libKey(b.a,b.t)];const x=l0||r0?{...(r0||{}),...(l0||{})}:null;if(!x)return b;
   return {...b,key:b.key||x.key,capo:b.key?b.capo:x.capo,bpm:b.bpm||x.bpm||null,styles:(b.styles||[]).length?b.styles:x.styles,versions:(b.versions||[]).length?b.versions:x.versions,grid:(b.grid||[]).length?b.grid:x.grid,note:b.note||x.note,amp:b.amp||x.amp,tuto:b.tuto||x.tuto}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null};
@@ -435,7 +436,7 @@ function home(){subOff();const A=allLists();const years=[...new Set(A.map(l=>l.y
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF)).sort((x,y)=>(y.year||0)-(x.year||0));const nAll=Object.keys({...D.songs,...L.songs}).length;
   V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div>${MYNAME?`<p class="hello">Bonjour ${esc(MYNAME)}</p>`:""}<h2 class="sectitle">Vos setlists</h2><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
   ${(()=>{const mine=shown.filter(l=>!l.by&&!shared(l));let ci=0;const card=(l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker vis">${l.ro||l.pub?ICO.group:ICO.lock}${visLbl(l)}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol>${l.songs.length>4?`<span class="more">+${l.songs.length-4} autre${l.songs.length-4>1?"s":""}</span>`:""}<span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`;
-    return G.map(g=>{const gl=shown.filter(l=>(l.gids||[]).includes(g.id));return `<button class="subtitle grpbtn" data-grp="${esc(g.id)}">${esc(g.name)} <span>· ${g.members.length} membre${g.members.length>1?"s":""} · inviter ›</span></button><div class="grid2">${gl.length?gl.map(l=>card(l,ci++)).join(""):`<p class="lbl" style="color:#c9d2df;margin:8px 0">Aucune liste partagée dans ce groupe.</p>`}</div>`}).join("")+`<div class="grpline">${ME?`<button class="back light" id="newGrp">+ Créer un groupe</button>`:""}</div><h3 class="subtitle">Mes listes</h3><div class="grid2">${mine.map(l=>card(l,ci++)).join("")}`})()}
+    return (ME&&!G.length?`<div class="grprow"><span></span><button class="back light" id="newGrp">+ Créer un groupe</button></div>`:"")+G.map((g,gi)=>{const gl=shown.filter(l=>(l.gids||[]).includes(g.id));return `<div class="grprow"><button class="subtitle grpbtn" data-grp="${esc(g.id)}">${esc(g.name)} <span>· ${g.members.length} membre${g.members.length>1?"s":""} · inviter ›</span></button>${gi===0&&ME?`<button class="back light" id="newGrp">+ Créer un groupe</button>`:""}</div><div class="grid2">${gl.length?gl.map(l=>card(l,ci++)).join(""):`<p class="lbl" style="color:#c9d2df;margin:8px 0">Aucune liste partagée dans ce groupe.</p>`}</div>`}).join("")+`<h3 class="subtitle">Mes listes</h3><div class="grid2">${mine.map(l=>card(l,ci++)).join("")}`})()}
 <button class="card sage" data-all="1"><span class="kicker">Répertoire · recherche et filtres</span><h2>Tous les morceaux</h2><span class="bignum"><b>${String(nAll).padStart(2,"0")}</b>morceaux</span></button>
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
   <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button><button class="card newcard" id="suggBtn"><span class="plus">✦</span><h2>Suggestions selon vos goûts</h2><span class="lbl" style="color:#c9d2df">Styles, époque : 10 idées à la fois</span></button></div><section class="b sand conn"><span class="kicker">Vous avez une plateforme ?</span><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section>`}
@@ -496,7 +497,7 @@ function exportList(l){const items=l.songs.map(SG).filter(Boolean);const txt=ite
   <textarea class="in" rows="6" readonly aria-label="Liste au format texte">${esc(txt)}</textarea>`)}
 
 let capo=0,shift=0,cur=null,player=null,loopA=null,loopB=null,loopT=null;
-function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" – "+s.t);cur=s;capo=s.capo||0;shift=0;loopA=loopB=null;stopMet();
+function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" – "+s.t);setTimeout(()=>enrichId(id,true),0);cur=s;capo=s.capo||0;shift=0;loopA=loopB=null;stopMet();
   subOn();$("backBtn").dataset.to=from||"";
   V.innerHTML=`<section class="b lime title" style="--tab:70%"><h2>${esc(s.t)}</h2><p>${esc(s.a)}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</p>
     <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
@@ -667,7 +668,7 @@ async function delRemote(rid){if(sb&&ME&&rid){try{await sb.from("lists").delete(
 function logEv(kind,ref){if(sb&&ME)sb.from("events").insert({kind,ref:ref||null,name:MYNAME}).then(()=>{},()=>{})}
 const localIdFor=r=>{const d=dKey(r.k);if(d)return d;for(const [i,s] of Object.entries(L.songs))if(libKey(s.a,s.t)===r.k)return i;return "r:"+r.k};
 async function pull(){if(!sb||!ME)return;try{const [{data:gs},{data:ms}]=await Promise.all([sb.from("groups").select("*").order("created_at"),sb.from("group_members").select("*").order("joined_at")]);G=(gs||[]).map(g=>({...g,members:(ms||[]).filter(m=>m.group_id===g.id)}))}catch(e){}const {data,error}=await sb.from("lists").select("*").order("updated_at",{ascending:false});if(error||!data)return;
-  const keys=[...new Set(data.flatMap(l=>(l.songs||[]).map(s=>s.k)))];
+  const keys=[...new Set([...data.flatMap(l=>(l.songs||[]).map(s=>s.k)),...Object.values(L.songs).filter(s=>s&&s.a&&s.t).map(s=>libKey(s.a,s.t))])];
   for(const l of data)for(const s of l.songs||[])if(!R.songs[s.k])R.songs[s.k]={t:s.t,a:s.a};
   if(keys.length){const {data:ss}=await sb.from("songs").select("key,a,t,data").in("key",keys);for(const s of ss||[])R.songs[s.key]={t:s.t,a:s.a,...(s.data||{})}}
   for(const l of data.filter(x=>x.owner===ME.id)){const loc=L.lists.find(x=>x.rid===l.id);if(loc){if(!Array.isArray(loc.gids)){loc.gids=l.group_ids||[];loc.collab=l.collab}delete loc.pub}else L.lists.push({id:"p-"+uid(),rid:l.id,name:l.name,year:l.year,gids:l.group_ids||[],collab:l.collab,src:l.src,songs:(l.songs||[]).map(localIdFor)})}
@@ -680,7 +681,7 @@ async function signIn(name){if(!sb){$("nmMsg").textContent="Connexion impossible
   try{if(!ME){const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;ME=data.user}
     const {error:e2}=await sb.from("profiles").upsert({id:ME.id,name});if(e2)throw e2;
     MYNAME=name;try{localStorage.setItem("setlists_nom",name)}catch(e){}
-    await pushAll();await pull();logEv("open");closeSheet();meUI();route();let jc=null;try{jc=sessionStorage.getItem("setlists_join")}catch(e){}if(jc)joinFlow(jc)}
+    await pushAll();await pull();logEv("open");closeSheet();meUI();route();enrichMine();let jc=null;try{jc=sessionStorage.getItem("setlists_join")}catch(e){}if(jc)joinFlow(jc)}
   catch(e){$("nmGo").disabled=false;$("nmMsg").textContent="La connexion a échoué. Vérifie ta connexion internet et réessaie."}}
 // ---------- groupes ----------
 const invTxt=g=>`Rejoins le groupe « ${g.name} » sur Setlists : nos listes de morceaux avec vidéo, grille et métronome. ${APPURL}#join-${g.invite}`;
@@ -716,8 +717,19 @@ function meSheet(){sheet(`<h3 style="font-size:26px;text-transform:uppercase">${
   <p class="lbl">Tes groupes</p><div class="chips" style="margin-bottom:14px">${G.length?G.map(g=>`<button data-grp="${esc(g.id)}">${esc(g.name)}</button>`).join(""):`<span class="lbl">Aucun pour l'instant.</span>`}<button id="newGrp">+ Créer un groupe</button></div>
   <p class="lbl">Changer de prénom</p><input class="in" id="meIn" maxlength="40" value="${esc(MYNAME)}" aria-label="Prénom"><button class="pri" id="meGo" style="width:100%;margin-top:8px">Enregistrer</button>`)}
 async function renameMe(n){if(!n)return;MYNAME=n;try{localStorage.setItem("setlists_nom",n)}catch(e){}try{await sb.from("profiles").upsert({id:ME.id,name:n})}catch(e){}meUI();closeSheet();pushAll();route()}
+// ---------- fiches complétées automatiquement (vidéo, tuto, tempo) ----------
+const ENR=new Set();
+async function enrichId(id,redraw){if(!sb||!ME||ENR.has(id))return;const s=SG(id);if(!s||!s.a||!s.t)return;
+  const need=[];if(!(s.versions||[]).length)need.push("video");if(!s.tuto)need.push("tuto");if(!s.bpm)need.push("bpm");if(!need.length)return;ENR.add(id);
+  try{const {data,error}=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need}});if(error||!data)return;
+    const tgt=L.songs[id]||(typeof id==="string"&&id.startsWith("r:")?R.songs[id.slice(2)]:null);if(!tgt)return;let ch=0;
+    if(data.video&&!(tgt.versions||[]).length){tgt.versions=[{l:"Original",k:tgt.key||s.key||"",yt:data.video}];ch=1}
+    if(data.tuto&&!tgt.tuto){tgt.tuto=data.tuto;ch=1}if(data.bpm&&!tgt.bpm){tgt.bpm=data.bpm;ch=1}
+    if(ch){saveLocal();pushSong(SG(id));if(redraw&&V.dataset.song===id&&location.hash.startsWith("#s-"))route()}}catch(e){}}
+async function enrichMany(ids){for(const id of ids.slice(0,40)){await enrichId(id,false)}}
+function enrichMine(){const ids=[...new Set(L.lists.flatMap(l=>l.songs))].filter(id=>{const s=SG(id);return s&&!(s.versions||[]).length});enrichMany(ids)}
 async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_URL,SB_KEY);try{const {data}=await sb.auth.getSession();ME=data.session?.user||null}catch(e){}
-  if(ME&&MYNAME){await pull();logEv("open");meUI();route();pushAll()}else nameSheet()}
+  if(ME&&MYNAME){await pull();logEv("open");meUI();route();pushAll();enrichMine()}else nameSheet()}
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 }
 </script>
