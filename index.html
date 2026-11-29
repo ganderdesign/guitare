@@ -89,6 +89,11 @@ header.top.blue{background:radial-gradient(120% 140% at 70% 135%,rgba(255,122,36
 .bignum b{display:block;font:400 clamp(72px,9vw,104px)/.82 "Inter Tight";letter-spacing:-.06em}
 .newcard{justify-content:center}
 .num{font:300 34px/1 "Inter Tight";letter-spacing:-.04em;min-width:44px}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;margin:4px 0 6px}
+.knobs small{display:block;font:500 12px "Inter Tight";text-transform:uppercase;color:var(--mute)}.knobs b{display:block;font:400 40px/1 "Inter Tight";letter-spacing:-.04em}
+.knobs i{display:block;height:4px;background:rgba(26,25,24,.15);margin-top:6px;position:relative}.knobs i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:#ff7a24}
+.tb{border-top:1.5px solid rgba(26,25,24,.12);margin-top:12px;padding-top:12px;font-size:15px}
+.gbtn.dk{color:var(--ink);border-color:var(--ink)}
 .sand{background:radial-gradient(140% 75% at 50% 120%,rgba(245,137,156,.45) 0%,rgba(232,220,203,0) 60%),#e8dccb}
 .filebtn{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px dashed var(--ink);border-radius:3px;font:600 17px "Inter Tight";cursor:pointer;padding:0 16px;text-align:center}
 .filebtn.sm{border-style:solid;min-height:44px;font-size:15px}
@@ -340,6 +345,22 @@ function drawPick(){const inLists=new Set(allLists().flatMap(l=>l.songs).map(SG)
 function pickIds(){const idx={};for(const [id,s] of Object.entries({...D.songs,...(D.suggestions||{}),...L.songs}))idx[nk(s.a,s.t)]=id;
   return [...PK.keep].map(i=>PK.items[i]).map(it=>{let id=idx[nk(it.a,it.t)];if(!id){id="m-"+uid();L.songs[id]={t:it.t,a:it.a,y:[],styles:[],key:"",capo:0,bpm:null,sig:4,groove:"click",versions:[],grid:[],local:1};idx[nk(it.a,it.t)]=id}return id})}
 
+
+// ---------- réglage d'ampli ----------
+const AMP={clair:{n:"Son clair",k:[["Gain",2],["Basses",5],["Médiums",5],["Aigus",6],["Reverb",3]]},
+ apache:{n:"Son clair avec écho",k:[["Gain",1],["Basses",4],["Médiums",5],["Aigus",7],["Reverb",4]],x:"Écho (delay) : une répétition bien audible, mélangée à 30 % environ."},
+ crunch:{n:"Crunch, légèrement saturé",k:[["Gain",5],["Basses",5],["Médiums",6],["Aigus",6],["Reverb",2]]},
+ sature:{n:"Saturé",k:[["Gain",7],["Basses",6],["Médiums",5],["Aigus",6],["Reverb",1]]},
+ funk:{n:"Clair et brillant (funk)",k:[["Gain",1],["Basses",4],["Médiums",6],["Aigus",7],["Reverb",1]],x:"Un compresseur, si tu en as un, rend la rythmique plus régulière."},
+ acoustique:{n:"Acoustique",k:[["Basses",5],["Médiums",5],["Aigus",5],["Reverb",2]],x:"Guitare folk ou électro-acoustique : réglage à plat. Sur une électrique : son clair, aigus à 6."}};
+function ampOf(s){if(s.amp&&AMP[s.amp])return s.amp;const st=(s.styles||[]).join(" ");
+  if(/Metal|Grunge|Punk/.test(st))return"sature";if(/Rock|Blues/.test(st))return"crunch";if(/Funk|Soul/.test(st))return"funk";if(/Folk|Chanson|Ballade|Country|Classique/.test(st))return"acoustique";return"clair"}
+function ampBento(s){const a=AMP[ampOf(s)];return `<section class="b blue amp"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Réglage de l'ampli</h3><p>${esc(a.n)} · point de départ, ajuste à l'oreille</p></div></div>
+  <div class="knobs">${a.k.map(([l,v])=>`<div><small>${l}</small><b>${v}</b><i style="--v:${v*10}%"></i></div>`).join("")}</div>
+  <p class="lbl">Volume : commence bas, puis monte au niveau du groupe. Potards de 0 à 10.${a.x?" "+esc(a.x):""}${s.ampNote?" "+esc(s.ampNote):""}</p>
+  <div class="tb"><p style="margin:0"><b>Pas d'ampli ?</b> Tonebridge (gratuit) simule amplis et effets, avec des réglages prêts pour beaucoup de morceaux. Il faut une petite interface pour brancher la guitare au téléphone.</p>
+  <div class="acts"><a class="gbtn dk" href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener">App Store</a><a class="gbtn dk" href="https://play.google.com/store/apps/details?id=com.ultimateguitar.tonebridge" target="_blank" rel="noopener">Google Play</a></div></div></section>`}
+
 // ---------- vues ----------
 const COL=["pink","sage","lime","mint","sand","blue"];
 const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -448,6 +469,7 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
       <div class="r3"><button id="m5" aria-label="Moins 5 bpm">−5</button><button class="pri ic" id="mp">${ICO.play} Démarrer</button><button id="p5" aria-label="Plus 5 bpm">+5</button></div>
       <select id="mode" aria-label="Son du métronome"><option value="click">Bip</option><option value="rock">Batterie · rock</option><option value="ballade">Batterie · ballade</option><option value="shuffle">Batterie · shuffle</option><option value="funk">Batterie · funk</option></select>
     </section>
+    ${ampBento(s)}
   </div></div>`;
   met.bpm=s.bpm||80;met.sig=s.sig||4;met.mode=s.sig==6?"click":(s.groove||"click");$("mode").value=met.mode;$("mode").disabled=s.sig==6;
   drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);V.dataset.song=id;auInit(id);scrollTo(0,0)}

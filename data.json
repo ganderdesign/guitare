@@ -63,7 +63,8 @@
      "k": "Am",
      "yt": "7TwULx_wDiI"
     }
-   ]
+   ],
+   "amp": "apache"
   },
   "your-song": {
    "t": "Your Song",
@@ -101,7 +102,8 @@
      "k": "Eb",
      "yt": "FT3D1Cu6g10"
     }
-   ]
+   ],
+   "amp": "acoustique"
   },
   "take-me-out": {
    "t": "Take Me Out",
@@ -142,7 +144,9 @@
      "k": "Em",
      "yt": "GhCXAiNz9Jo"
     }
-   ]
+   ],
+   "amp": "crunch",
+   "ampNote": "Monte le gain vers 7 pour le riff et le refrain."
   },
   "calvados": {
    "t": "Calvados",
@@ -179,7 +183,8 @@
      "k": "Fm",
      "yt": "EIh18h1amS0"
     }
-   ]
+   ],
+   "amp": "acoustique"
   },
   "love-in-vain": {
    "t": "Love in Vain",
@@ -216,7 +221,9 @@
      "k": "Bb",
      "yt": "q4x_oSD8ZZU"
     }
-   ]
+   ],
+   "amp": "acoustique",
+   "ampNote": "Sur électrique : son clair, médiums un peu en avant, comme le slide des Stones."
   },
   "little-help": {
    "t": "With a Little Help From My Friends",
@@ -261,7 +268,9 @@
      "k": "E",
      "yt": "0C58ttB2-Qg"
     }
-   ]
+   ],
+   "amp": "crunch",
+   "ampNote": "Gain plus bas (3) sur les couplets."
   }
  },
  "suggestions": {
@@ -302,7 +311,8 @@
      "c": "Cadd9 Em7 G Em7 (×3) | Cadd9 Em7 G A7sus4"
     }
    ],
-   "note": "Capo 2 et formes de Em : les doigts 3 et 4 restent posés sur les cordes aiguës presque tout le morceau."
+   "note": "Capo 2 et formes de Em : les doigts 3 et 4 restent posés sur les cordes aiguës presque tout le morceau.",
+   "amp": "acoustique"
   },
   "knockin": {
    "t": "Knockin' on Heaven's Door",
@@ -333,7 +343,8 @@
      "c": "G D Am | G D C (×2)"
     }
    ],
-   "note": "Deux enchaînements seulement : idéal pour travailler un strumming régulier en groupe."
+   "note": "Deux enchaînements seulement : idéal pour travailler un strumming régulier en groupe.",
+   "amp": "acoustique"
   },
   "horse": {
    "t": "A Horse with No Name",
@@ -359,7 +370,8 @@
      "c": "Em D6add9 (en boucle)"
     }
    ],
-   "note": "Deux accords tout le long : on se concentre sur la rythmique et la régularité."
+   "note": "Deux accords tout le long : on se concentre sur la rythmique et la régularité.",
+   "amp": "acoustique"
   },
   "zombie": {
    "t": "Zombie",
@@ -385,7 +397,9 @@
      "c": "Em Cmaj7 G D/F# (en boucle)"
     }
    ],
-   "note": "Même grille du début à la fin : on joue sur les nuances, arpèges dans les couplets et saturation dans le refrain."
+   "note": "Même grille du début à la fin : on joue sur les nuances, arpèges dans les couplets et saturation dans le refrain.",
+   "amp": "sature",
+   "ampNote": "Couplets en son clair (gain 2), refrain saturé."
   },
   "wishyou": {
    "t": "Wish You Were Here",
@@ -416,7 +430,8 @@
      "c": "C D/F# Am G | D/F# C Am G"
     }
    ],
-   "note": "L'intro est un riff joué entre les accords Em7 et G : commence lentement."
+   "note": "L'intro est un riff joué entre les accords Em7 et G : commence lentement.",
+   "amp": "acoustique"
   },
   "standbyme": {
    "t": "Stand By Me",
@@ -443,7 +458,8 @@
      "c": "G | Em | C D | G"
     }
    ],
-   "note": "Capo 2 et formes de G pour la tonalité d'origine. Grille à quatre temps par accord."
+   "note": "Capo 2 et formes de G pour la tonalité d'origine. Grille à quatre temps par accord.",
+   "amp": "clair"
   }
  },
  "spotifyClientId": "5877cf767d8c419aa342c10cff854d6f"
