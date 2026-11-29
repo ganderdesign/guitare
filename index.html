@@ -143,6 +143,7 @@ textarea.in{min-height:110px}
 @media(max-width:600px){.song{flex-wrap:wrap;padding-right:14px}.sctl{margin-left:56px}}
 .lime{background:linear-gradient(172deg,#ff9b22 0%,#ff7a24 70%,#ff6a3a 100%)}.pink{background:linear-gradient(172deg,#f5899c 0%,#f8a196 100%)}.mint{background:radial-gradient(140% 75% at 50% 118%,rgba(255,112,72,.85) 0%,rgba(247,137,150,.45) 32%,rgba(198,209,212,0) 62%),#c6d1d4}.blue{background:radial-gradient(140% 70% at 50% 120%,rgba(255,170,110,.45) 0%,rgba(242,239,233,0) 60%),#f2efe9}.sage{background:radial-gradient(140% 75% at 50% 118%,rgba(222,236,120,.9) 0%,rgba(176,206,150,.5) 34%,rgba(184,204,182,0) 64%),#b9ccb6}
 #vers button.avail{box-shadow:0 0 0 3px var(--orange,#f08a3c);position:relative}#vers button.avail::after{content:"disponible";position:absolute;top:-9px;right:6px;font-size:10px;background:#f08a3c;color:#fff;padding:1px 6px;border-radius:2px}
+.addrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:18px;border:2px dashed rgba(26,25,24,.35);cursor:pointer;font-weight:700;font-size:18px}.addrow .num{font-size:26px;width:44px;text-align:center}.addrow:hover{background:rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -397,9 +398,10 @@ const ICO={group:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
  grid:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M14 4v16"/></svg>',
  pulse:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>'};
 // ---------- listes perso (sur cet appareil) ----------
-let L={lists:[],songs:{}};try{const o=JSON.parse(localStorage.getItem("setlists_perso")||"{}");L.lists=o.lists||[];L.songs=o.songs||{}}catch(e){}
+let L={lists:[],songs:{}};try{const o=JSON.parse(localStorage.getItem("setlists_perso")||"{}");L.lists=o.lists||[];L.songs=o.songs||{};L.over=o.over||{}}catch(e){}
 const saveL=()=>{try{localStorage.setItem("setlists_perso",JSON.stringify(L))}catch(e){}};
-const allLists=()=>[...D.lists.map(l=>({...l,ro:1})),...L.lists];
+const allLists=()=>[...D.lists.map(l=>({...l,ro:1,songs:(L.over||{})[l.id]||l.songs})),...L.lists];
+const editable=id=>{const o=L.lists.find(x=>x.id===id);if(o)return o;const g=D.lists.find(x=>x.id===id);if(!g)return null;L.over=L.over||{};if(!L.over[id])L.over[id]=[...g.songs];return {id,songs:L.over[id]}};
 const findList=id=>allLists().find(x=>x.id===id);
 const libKey=(a,t)=>(String(a)+"|"+String(t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9|]/g,"");
 let LIB=null;const libFor=s=>{if(!LIB){LIB={};for(const x of (D.library||[]))LIB[libKey(x.a,x.t)]=x}return LIB[libKey(s.a,s.t)]};
@@ -435,9 +437,9 @@ function drawAll(){const S={...D.songs,...L.songs};const norm=x=>String(x||"").t
   $("allRows").innerHTML=E.length?E.map(([id,s],i)=>`<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(id)}" data-from="all"><span class="num">${esc((s.t||"?")[0])}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${(s.y||[]).length?" · "+esc(s.y.join(", ")):""}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</span></span><span class="go">›</span></button></div>`).join(""):`<section class="b mint"><p style="margin:0">Aucun morceau ne correspond.</p></section>`}
 function list(id){const l=findList(id);if(!l)return home();$("backBtn").hidden=false;$("backBtn").dataset.to="";
   V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${l.ro?"Liste du groupe":"Ma liste · sur cet appareil"}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
-    <div class="acts">${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>`:`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
-  (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${l.ro?"":`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
-  `<section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
+    <div class="acts"><button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button>${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>`:`<button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
+  (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
+  `<button class="song addrow" data-add="${esc(l.id)}"><span class="num">+</span><span class="t">Ajouter un nouveau morceau</span></button><section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
     ${plat==="spotify"?`<button class="pri" data-spexp="${esc(l.id)}">${SPT?"Envoyer vers Spotify":"Se connecter et envoyer"}</button>`:plat?`<button class="pri" data-export="${esc(l.id)}">Envoyer vers ${PL[plat]}</button>`:""}</section>`;
   V.dataset.list=l.id}
 function renSheet(id){const l=findList(id);sheet(`<h3 style="font-size:26px;text-transform:uppercase">Nom de la liste</h3><input class="in" id="lnT" value="${esc(l.name)}" aria-label="Nom de la liste"><button class="pri" id="lnGo" data-lid="${esc(id)}" style="width:100%;margin-top:8px">Enregistrer</button>${l.songs.length?"":`<div class="b pink" style="margin-top:16px"><h3 style="font-size:18px">Connectez-vous à votre plateforme</h3><p class="lbl">Pour récupérer vos morceaux préférés au lieu de tout saisir.</p><button id="impAny" style="width:100%;margin-top:8px">Récupérer mes morceaux</button></div>`}`)}
@@ -546,7 +548,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.pk!==undefined){const i=+d.pk;PK.keep.has(i)?PK.keep.delete(i):PK.keep.add(i);drawPick()}
   else if(b.id==="pkNew"){const ids=pickIds();const n={id:"p-"+uid(),name:PK.title,songs:ids};L.lists.push(n);saveL();closeSheet();location.hash="l-"+n.id}
   else if(b.id==="pkAdd"){sheet(`<h3 style="font-size:24px;text-transform:uppercase">Ajouter la sélection</h3>${L.lists.map(l=>`<div class="rrow"><span><b>${esc(l.name)}</b><br><span class="lbl">${l.songs.length} morceaux</span></span><button data-pkto="${esc(l.id)}">Ajouter</button></div>`).join("")}`)}
-  else if(d.pkto){const l=L.lists.find(x=>x.id===d.pkto);if(l){for(const id of pickIds())if(!l.songs.includes(id))l.songs.push(id);saveL()}closeSheet();location.hash="l-"+d.pkto}
+  else if(d.pkto){const l=editable(d.pkto);if(l){for(const id of pickIds())if(!l.songs.includes(id))l.songs.push(id);saveL()}closeSheet();location.hash="l-"+d.pkto}
   else if(b.id==="suggBtn")location.hash="sugg";
   else if(d.sst){SGS.styles.has(d.sst)?SGS.styles.delete(d.sst):SGS.styles.add(d.sst);b.classList.toggle("on")}
   else if(d.sdec){SGS.decs.has(d.sdec)?SGS.decs.delete(d.sdec):SGS.decs.add(d.sdec);b.classList.toggle("on")}
@@ -554,13 +556,13 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.skeep){SGS.keep.has(d.skeep)?SGS.keep.delete(d.skeep):SGS.keep.add(d.skeep);drawSugg()}
   else if(b.id==="suggNew"){const ids=suggSongIds();const n={id:"p-"+uid(),name:"Mes suggestions",songs:ids};L.lists.push(n);saveL();SGS.keep.clear();SGS.shown=[];location.hash="l-"+n.id;setTimeout(()=>renSheet(n.id),50)}
   else if(b.id==="suggAdd"){sheet(`<h3 style="font-size:24px;text-transform:uppercase">Ajouter la sélection</h3>${L.lists.map(l=>`<div class="rrow"><span><b>${esc(l.name)}</b><br><span class="lbl">${l.songs.length} morceaux</span></span><button data-saddto="${esc(l.id)}">Ajouter</button></div>`).join("")}`)}
-  else if(d.saddto){const l=L.lists.find(x=>x.id===d.saddto);if(l){for(const id of suggSongIds())if(!l.songs.includes(id))l.songs.push(id);saveL()}SGS.keep.clear();SGS.shown=[];closeSheet();location.hash="l-"+d.saddto}
+  else if(d.saddto){const l=editable(d.saddto);if(l){for(const id of suggSongIds())if(!l.songs.includes(id))l.songs.push(id);saveL()}SGS.keep.clear();SGS.shown=[];closeSheet();location.hash="l-"+d.saddto}
   else if(d.ch){const el=[...document.querySelectorAll(".cd")].find(x=>x.dataset.cdn===d.ch);document.querySelectorAll(".cd.hi").forEach(x=>x.classList.remove("hi"));if(el){el.classList.add("hi");el.scrollIntoView({block:"nearest",behavior:"smooth"})}}
   else if(d.au)auAct(d.au);
   else if(d.arate){AU.rate=+d.arate;if(AU.ps)AU.ps.tempo=AU.rate;auUI()}
   else if(d.snext){sIdx++;const g=$("day");if(g)g.outerHTML=dayBento()}
   else if(d.addsheet)addToSheet(d.addsheet);
-  else if(d.addto){const l=L.lists.find(x=>x.id===d.addto);if(l&&!l.songs.includes(d.sid)){l.songs.push(d.sid);saveL()}closeSheet();location.hash="l-"+d.addto}
+  else if(d.addto){const l=editable(d.addto);if(l&&!l.songs.includes(d.sid)){l.songs.push(d.sid);saveL()}closeSheet();location.hash="l-"+d.addto}
   else if(d.newwith){const n={id:"p-"+uid(),name:"Nouvelle liste",songs:[d.newwith]};L.lists.push(n);saveL();closeSheet();location.hash="l-"+n.id;setTimeout(()=>renSheet(n.id),50)}
   else if(d.gnext){gIdx++;const g=$("gtr");if(g)g.outerHTML=gtrBento()}
   else if(b.id==="pitchHelp")pitchSheet();
@@ -580,15 +582,15 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.add)addSheet(d.add);
   else if(d.ren)renSheet(d.ren);
   else if(d.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : supprimer ?";return}L.lists=L.lists.filter(x=>x.id!==d.del);saveL();location.hash=""}
-  else if(d.up!==undefined||d.dn!==undefined||d.rm!==undefined){const l=L.lists.find(x=>x.id===V.dataset.list);if(!l)return;const k=+(d.up??d.dn??d.rm);
+  else if(d.up!==undefined||d.dn!==undefined||d.rm!==undefined){const l=editable(V.dataset.list);if(!l)return;const k=+(d.up??d.dn??d.rm);
     if(d.rm!==undefined)l.songs.splice(k,1);else{const j=d.up!==undefined?k-1:k+1;[l.songs[k],l.songs[j]]=[l.songs[j],l.songs[k]]}saveL();list(l.id)}
   else if(d.plat){plat=d.plat;try{localStorage.setItem("setlists_plat",plat)}catch(x){}list(V.dataset.list)}
   else if(d.export)exportList(findList(d.export));
-  else if(d.pick){const l=L.lists.find(x=>x.id===d.lid);if(l&&!l.songs.includes(d.pick)){l.songs.push(d.pick);saveL()}closeSheet();list(d.lid)}
+  else if(d.pick){const l=editable(d.lid);if(l&&!l.songs.includes(d.pick)){l.songs.push(d.pick);saveL()}closeSheet();list(d.lid)}
   else if(b.id==="nGo"){const t=$("nT").value.trim(),a=$("nA").value.trim();if(!t||!a){$("nT").focus();return}const id="m-"+uid();const y=ytId($("nY").value);
-    L.songs[id]={t,a,styles:[],key:"",capo:0,bpm:null,sig:4,groove:"click",versions:y?[{l:"Original",k:"",yt:y}]:[],grid:[],local:1};const l=L.lists.find(x=>x.id===d.lid);if(l)l.songs.push(id);saveL();closeSheet();list(d.lid)}
+    L.songs[id]={t,a,styles:[],key:"",capo:0,bpm:null,sig:4,groove:"click",versions:y?[{l:"Original",k:"",yt:y}]:[],grid:[],local:1};const l=editable(d.lid);if(l)l.songs.push(id);saveL();closeSheet();list(d.lid)}
   else if(b.id==="sheetX")closeSheet();
-  else if(b.id==="lnGo"){const l=L.lists.find(x=>x.id===d.lid);const v=$("lnT").value.trim();if(l&&v){l.name=v;saveL()}closeSheet();list(d.lid)}
+  else if(b.id==="lnGo"){const l=editable(d.lid);const v=$("lnT").value.trim();if(l&&v){l.name=v;saveL()}closeSheet();list(d.lid)}
   else if(b.id==="vGo"&&cur){const y=ytId($("vIn").value);if(!y){$("vIn").focus();return}cur.versions=[{l:"Original",k:cur.key||"",yt:y}];if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].versions=cur.versions;saveL()}song(V.dataset.song,$("backBtn").dataset.to)}
   else if(b.id==="gGo"&&cur){cur.grid=$("gT").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^:]+):\s*(.*)$/);return m?{s:m[1].trim(),c:m[2]}:{s:"Grille",c:x}});if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].grid=cur.grid;saveL()}drawGrid()}
   else if(b.id==="backBtn")location.hash=d.to==="all"?"all":d.to&&d.to!=="home"?"l-"+d.to:"";
