@@ -18,7 +18,8 @@ async function bpm(a: string, t: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
-    const { a, t, need } = await req.json();
+    const { a, t, need, q } = await req.json();
+    if (q) { const key0 = Deno.env.get("YOUTUBE_KEY"); const found = key0 ? await ytList(String(q).slice(0, 120), key0, 3) : []; return new Response(JSON.stringify({ youtube: !!key0, found }), { headers: { ...CORS, "Content-Type": "application/json" } }) }
     if (!a || !t) return new Response(JSON.stringify({ error: "a et t requis" }), { status: 400, headers: CORS });
     const key = Deno.env.get("YOUTUBE_KEY"); const n = need || ["video", "tuto", "bpm"]; const out: Record<string, unknown> = { youtube: !!key };
     if (key && n.includes("video")) { const v = await yt(`${a} ${clean(t)} official`, key); if (v) out.video = v.id }
