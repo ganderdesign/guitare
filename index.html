@@ -86,6 +86,10 @@ select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:3px;
 .newcard{justify-content:center}
 .num{font:300 34px/1 "Inter Tight";letter-spacing:-.04em;min-width:44px}
 .sand{background:#e8dccb}
+.filebtn{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px dashed var(--ink);border-radius:3px;font:600 17px "Inter Tight";cursor:pointer;padding:0 16px;text-align:center}
+.filebtn.sm{border-style:solid;min-height:44px;font-size:15px}
+.filebtn:focus-within{outline:3px solid #fff}
+.seek{width:100%;accent-color:var(--ink);height:28px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6px}
 @media(max-width:760px){.duo{grid-template-columns:1fr}}
 .day{position:relative;display:flex;align-items:center;gap:14px;min-height:150px;padding:18px 18px 18px 22px}
@@ -250,6 +254,45 @@ function addToSheet(sid){const s=SG(sid);const mine=L.lists;
   ${mine.map(l=>`<div class="rrow"><span><b>${esc(l.name)}</b><br><span class="lbl">${l.songs.length} morceaux</span></span>${l.songs.includes(sid)?'<span class="lbl">Déjà dedans</span>':`<button data-addto="${esc(l.id)}" data-sid="${esc(sid)}">Ajouter</button>`}</div>`).join("")||'<p>Tu n\'as pas encore de liste perso.</p>'}
   <button class="pri" data-newwith="${esc(sid)}" style="width:100%;margin-top:12px">+ Nouvelle liste avec ce morceau</button>`)}
 
+
+// ---------- lecteur audio avec tonalité (SoundTouchJS, LGPL-2.1) ----------
+let STmod=null;const ST=async()=>STmod||(STmod=await import("./soundtouch.js"));
+const AU={sid:null,buf:null,ps:null,on:false,rate:1,semi:0,A:null,B:null,name:"",follow:true,t:0};
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open("setlists_audio",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+async function idbGet(k){try{const db=await idb();return await new Promise(ok=>{const q=db.transaction("f").objectStore("f").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const db=await idb();await new Promise(ok=>{const t=db.transaction("f","readwrite");v===null?t.objectStore("f").delete(k):t.objectStore("f").put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}}
+const fmtT=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+function auStop(){if(AU.ps){try{AU.ps.disconnect()}catch(e){}}AU.on=false}
+function auReset(){auStop();AU.ps=null;AU.buf=null;AU.A=AU.B=null;AU.t=0;AU.semi=0;AU.rate=1}
+async function auMake(at){const {PitchShifter}=await ST();if(AU.ps){try{AU.ps.disconnect()}catch(e){}}
+  const ps=new PitchShifter(ac,AU.buf,4096,()=>{auStop();AU.t=0;auUI()});ps.tempo=AU.rate;ps.pitchSemitones=AU.semi;ps.percentagePlayed=Math.min(.999,(at||0)/AU.buf.duration);
+  ps.on("play",d=>{AU.t=d.timePlayed;if(AU.A!=null&&AU.B!=null&&AU.t>=AU.B){ps.percentagePlayed=AU.A/AU.buf.duration;AU.t=AU.A}const r=$("auPos");if(r){r.value=AU.t/AU.buf.duration*1000;$("auTime").textContent=fmtT(AU.t)+" / "+fmtT(AU.buf.duration)}});AU.ps=ps}
+async function auLoad(file,sid){A();$("audioBox").innerHTML='<p class="lbl">Chargement du fichier…</p>';try{const ab=await file.arrayBuffer();AU.buf=await ac.decodeAudioData(ab.slice(0));AU.name=file.name||"audio";AU.sid=sid;
+  await idbSet(sid,{name:AU.name,data:ab});await auMake(0);auUI()}catch(e){auReset();auUI("Ce fichier n'a pas pu être lu. Essaie un MP3 ou un M4A.")}}
+async function auInit(sid){auReset();AU.sid=sid;AU.name="";const rec=await idbGet(sid);if(rec&&rec.data&&cur&&V.dataset.song===sid){try{A();AU.buf=await ac.decodeAudioData(rec.data.slice(0));AU.name=rec.name;await auMake(0)}catch(e){AU.buf=null}}auUI()}
+function auUI(err){const box=$("audioBox");if(!box)return;const head=`<div class="head"><span class="dot">${ICO.note}</span><div><h3>Lecteur audio · tonalité</h3><p>Ton fichier, transposé sans changer la vitesse.</p></div></div>`;
+  if(!AU.buf){box.innerHTML=head+`<label class="filebtn">Choisir un fichier audio (MP3, M4A…)<input type="file" accept="audio/*" id="aFile" hidden></label>
+   <p class="lbl">${err?esc(err):"Un MP3 que tu as déjà, ou un export de Moises. L'appli ne peut pas récupérer l'audio de YouTube ou de Spotify. Le fichier reste sur cet appareil."}</p>`;return}
+  box.innerHTML=head+`<p class="lbl" style="margin:0 0 6px">${esc(AU.name)}</p>
+   <input type="range" id="auPos" min="0" max="1000" value="${AU.t/AU.buf.duration*1000}" aria-label="Position dans le morceau" class="seek"><p class="lbl" id="auTime" style="margin:2px 0 8px">${fmtT(AU.t)} / ${fmtT(AU.buf.duration)}</p>
+   <div class="r3"><button data-au="rw">−5 s</button><button class="pri ic" data-au="pp">${AU.on?ICO.pause+" Pause":ICO.play+" Lecture"}</button><button data-au="ff">+5 s</button></div>
+   <p class="lbl">Tonalité · la vitesse ne change pas</p>
+   <div class="stepper"><button data-au="sm" aria-label="Baisser d'un demi-ton">−</button><span>${AU.semi?(AU.semi>0?"+":"")+AU.semi+" demi-ton"+(Math.abs(AU.semi)>1?"s":""):"Tonalité d'origine"}</span><button data-au="sp" aria-label="Monter d'un demi-ton">+</button></div>
+   <label class="lbl" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="auFollow" ${AU.follow?"checked":""} style="width:20px;height:20px"> La grille d'accords suit la tonalité</label>
+   <p class="lbl">Vitesse · la tonalité ne change pas</p>
+   <div class="r5">${[.5,.6,.75,.9,1].map(r=>`<button data-arate="${r}" class="${AU.rate===r?"on":""}">${Math.round(r*100)}%</button>`).join("")}</div>
+   <p class="lbl">Boucle</p>
+   <div class="r3b"><button data-au="a" class="${AU.A!=null?"on":""}">${AU.A!=null?"A "+fmtT(AU.A):"Début A"}</button><button data-au="b" class="${AU.B!=null?"on":""}">${AU.B!=null?"B "+fmtT(AU.B):"Fin B"}</button><button data-au="x">Effacer</button></div>
+   <div class="acts"><label class="filebtn sm">Changer de fichier<input type="file" accept="audio/*" id="aFile" hidden></label><button data-au="del">Retirer le fichier</button></div>`}
+async function auAct(k){if(!AU.buf)return;A();const dur=AU.buf.duration;
+  if(k==="pp"){if(AU.on){auStop()}else{if(AU.t>=dur-.2)await auMake(0);AU.ps.connect(ac.destination);AU.on=true}}
+  else if(k==="rw"||k==="ff"){const t=Math.max(0,Math.min(dur-.5,AU.t+(k==="ff"?5:-5)));AU.ps.percentagePlayed=t/dur;AU.t=t}
+  else if(k==="sm"||k==="sp"){AU.semi=Math.max(-6,Math.min(6,AU.semi+(k==="sp"?1:-1)));AU.ps.pitchSemitones=AU.semi;if(AU.follow&&cur){shift=AU.semi;drawGrid()}}
+  else if(k==="a"){AU.A=AU.t;AU.B=null}else if(k==="b"){if(AU.A!=null&&AU.t>AU.A){AU.B=AU.t;AU.ps.percentagePlayed=AU.A/dur;AU.t=AU.A}}
+  else if(k==="x"){AU.A=AU.B=null}
+  else if(k==="del"){auReset();await idbSet(AU.sid,null);AU.name=""}
+  auUI()}
+
 // ---------- vues ----------
 const COL=["pink","lime","mint","sand","blue"];
 const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -346,8 +389,9 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
       <p class="lbl">Boucle · répéter un passage</p>
       <div class="r3b"><button id="la">Début A</button><button id="lb">Fin B</button><button id="lx">Effacer</button></div>
       <p class="lbl">Tonalité de la vidéo</p>
-      <button id="pitchHelp" style="width:100%">Changer la tonalité de la vidéo</button>
+      <button id="pitchHelp" style="width:100%">Changer la tonalité de la vidéo (Transpose)</button>
     </section>
+    <section class="b sand" id="audioBox"></section>
   </div><div>
     <section class="b mint" style="--tab:60%"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Grille d'accords</h3><p>Change le capo : la grille suit.</p></div></div>
       <div class="stepper"><button id="cm" aria-label="Capo moins">−</button><span id="capoV"></span><button id="cp" aria-label="Capo plus">+</button></div>
@@ -360,7 +404,7 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
     </section>
   </div></div>`;
   met.bpm=s.bpm||80;met.sig=s.sig||4;met.mode=s.sig==6?"click":(s.groove||"click");$("mode").value=met.mode;$("mode").disabled=s.sig==6;
-  drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);V.dataset.song=id;scrollTo(0,0)}
+  drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);V.dataset.song=id;auInit(id);scrollTo(0,0)}
 function drawGrid(){const s=cur;const n=(s.capo||0)-capo+shift;if(!(s.grid||[]).length){$("grid").innerHTML=`<p class="lbl">Pas encore de grille. Une ligne par partie, par exemple « Couplet: G D Em C ».</p><textarea class="in" id="gT" rows="5" placeholder="Intro: G D\nCouplet: G D Em C\nRefrain: C G D"></textarea><button class="pri" id="gGo" style="width:100%;margin-top:8px">Enregistrer la grille</button>`;$("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";$("keyV").textContent="Tonalité : à préciser";return}
   $("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";
   const kr=(s.key||"").match(/^([A-G][#b]?)(m?)/);$("keyV").textContent=kr?`Tonalité ${tr(kr[1],shift)}${kr[2]}${shift?"":" (origine)"}`:(shift?`Tonalité ${shift>0?"+":""}${shift}`:"Tonalité d'origine");
@@ -394,6 +438,8 @@ function metUI(){$("bpmV").textContent=met.bpm;const c=cfg();$("beats").innerHTM
 // ---------- événements ----------
 document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();return}const b=e.target.closest("button,[data-l]");if(!b)return;const d=b.dataset;
   if(d.l)location.hash="l-"+d.l;else if(d.s)location.hash="s-"+d.s+"~"+(d.from||"");
+  else if(d.au)auAct(d.au);
+  else if(d.arate){AU.rate=+d.arate;if(AU.ps)AU.ps.tempo=AU.rate;auUI()}
   else if(d.snext){sIdx++;const g=$("day");if(g)g.outerHTML=dayBento()}
   else if(d.addsheet)addToSheet(d.addsheet);
   else if(d.addto){const l=L.lists.find(x=>x.id===d.addto);if(l&&!l.songs.includes(d.sid)){l.songs.push(d.sid);saveL()}closeSheet();location.hash="l-"+d.addto}
@@ -440,13 +486,14 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="tm"&&shift>-6){shift--;drawGrid()}else if(b.id==="tp"&&shift<6){shift++;drawGrid()}
   else if(b.id==="mp")on?stopMet():startMet();
   else if(b.id==="m5"){met.bpm=Math.max(30,met.bpm-5);metUI()}else if(b.id==="p5"){met.bpm=Math.min(240,met.bpm+5);metUI()}});
-document.addEventListener("input",e=>{if(e.target.id==="fq"){F.q=e.target.value;drawAll()}});
-document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.f){F[e.target.dataset.f]=e.target.value;drawAll();return}if(e.target.id==="mode"){met.mode=e.target.value;metUI();if(on){stopMet();startMet()}}});
+document.addEventListener("input",e=>{if(e.target.id==="auPos"&&AU.buf&&AU.ps){const t=e.target.value/1000*AU.buf.duration;AU.ps.percentagePlayed=t/AU.buf.duration;AU.t=t;$("auTime").textContent=fmtT(t)+" / "+fmtT(AU.buf.duration);return}if(e.target.id==="fq"){F.q=e.target.value;drawAll()}});
+document.addEventListener("change",e=>{if(e.target.id==="aFile"&&e.target.files[0]){auLoad(e.target.files[0],V.dataset.song);return}if(e.target.id==="auFollow"){AU.follow=e.target.checked;if(cur){shift=AU.follow?AU.semi:0;drawGrid()}return}if(e.target.dataset&&e.target.dataset.f){F[e.target.dataset.f]=e.target.value;drawAll();return}if(e.target.id==="mode"){met.mode=e.target.value;metUI();if(on){stopMet();startMet()}}});
 $("home").addEventListener("click",()=>location.hash="");
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
-function route(){if($("intro"))$("intro").hidden=!!location.hash.slice(1);const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
+function route(){if(!location.hash.startsWith("#s-"))auReset();if($("intro"))$("intro").hidden=!!location.hash.slice(1);const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
   if(h==="all")allView();else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
 addEventListener("hashchange",route);
+document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("#audioBox"))e.preventDefault()});document.addEventListener("drop",e=>{const b=e.target.closest&&e.target.closest("#audioBox");if(b&&e.dataTransfer.files[0]){e.preventDefault();auLoad(e.dataTransfer.files[0],V.dataset.song)}});
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 }
 </script>
