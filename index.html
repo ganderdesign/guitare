@@ -366,6 +366,10 @@ button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 }
 .scktop{display:flex;align-items:center;margin:0 0 8px}.sckey{flex:none;display:flex;margin-right:6px;align-items:center;gap:8px;font:600 14px "Inter Tight"}.sckey select{font:600 15px "Inter Tight";padding:6px 28px 6px 10px;border:1.5px solid currentColor;border-radius:3px;background:transparent;color:inherit;min-height:36px}
 #scbox .scv{flex-wrap:nowrap;gap:4px}#scbox .scv button{min-width:38px;padding:0 8px!important;min-height:34px}
+.cst{justify-content:center!important;gap:14px!important}.cst .timer{text-align:center;min-width:3.2em}
+.tadjb{display:flex!important;flex-direction:column;align-items:center;justify-content:center;line-height:1;min-width:64px;min-height:56px!important;font:700 20px "Inter Tight"!important;gap:2px;padding:6px 10px!important}.tadjb small{font:600 11px "Inter Tight";letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.mline{justify-content:center!important}.mline .bpm{text-align:center!important}.mline #mp{margin-left:6px}.cbeats{justify-content:center;margin:4px 0 0!important;gap:6px}.cbeats>*{transform:scale(.7)}
+@media(max-width:640px){.tadjb{min-width:56px;min-height:48px!important;font-size:17px!important}.cst .timer{font-size:46px!important}.cbeats{display:none!important}}
 </style>
 </head>
 <body>
@@ -1292,8 +1296,8 @@ function drawCoach(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}if(NX){NX.tm
    <div class="cpbar">${P.plan.map((x,i)=>`<span class="${i===P.i?"on":i<P.i?"done":""}" style="flex:${x.min}"><i></i><em>${lab(x)}</em></span>`).join("")}</div>
    <ol class="sesslist" id="cpList" hidden>${P.plan.map((x,i)=>`<li class="${i===P.i?"on":i<P.i?"done":""}"><b>${i+1}</b><span><em>${lab(x)}</em>${esc(x.t)}</span><small>${x.min} min</small></li>`).join("")}</ol></section>
   <section class="b blue cstep"><span class="kicker">Étape ${P.i+1}/${P.plan.length} · ${lab(st)}</span><h3>${esc(st.t)}</h3>
-   <div class="cst"><div class="timer" id="ptime">${mm}:${ss}</div><div class="tadj"><button data-tadj="-1">−1</button><button data-tadj="1">+1</button></div></div>
-   <div class="mline"><button id="m5" aria-label="Moins 5 bpm">−5</button><span class="bpm"><span id="bpmV"></span><small> bpm</small></span><button id="p5" aria-label="Plus 5 bpm">+5</button><div class="beats" id="beats"></div><button class="ic" id="mp">${ICO.play} Démarrer</button></div>
+   <div class="cst"><button class="tadjb" data-tadj="-1">−1<small>min</small></button><div class="timer" id="ptime">${mm}:${ss}</div><button class="tadjb" data-tadj="1">+1<small>min</small></button></div>
+   <div class="mline"><button id="m5" aria-label="Moins 5 bpm">−5</button><span class="bpm"><span id="bpmV"></span><small> bpm</small></span><button id="p5" aria-label="Plus 5 bpm">+5</button><button class="ic" id="mp" aria-label="Métronome">${ICO.play} Démarrer</button></div><div class="beats cbeats" id="beats"></div>
    ${st.how?`<details class="howd"><summary>Conseils</summary><p>${esc(st.how)}</p></details>`:""}
    ${st.k!=="obj"&&t&&tName(t)?`<p class="cnext">Ensuite : <b>${esc(tName(t))}</b>${t.a?" · "+esc(t.a):""}</p>`:""}
    <div class="r3 cbar"><button id="pPrev" ${P.i?"":"disabled"} aria-label="Étape précédente">‹</button><button class="pri" id="pRun">${P.run?"Pause":P.intro?"▶ Démarrer":"▶ Reprendre"}</button><button id="pNext" aria-label="${P.i<P.plan.length-1?"Étape suivante":"Bilan"}">${P.i<P.plan.length-1?"›":"Bilan ›"}</button></div></section>
@@ -1389,7 +1393,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795986943";
+const APPVER="1795986989";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
