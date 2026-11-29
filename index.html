@@ -74,6 +74,12 @@ select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:99px
 .conn .chips{margin-top:12px}.conn{margin-top:8px}
 .fil{margin:12px 0 6px}.fil button{border-color:#76abe0;color:#e6ecf3;min-height:44px}.fil button.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 8px}
+.intro{max-width:62ch;margin-top:10px!important;font-size:15px;color:var(--ink)!important;opacity:.75}
+.gtr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) auto;align-items:center;gap:14px;padding:16px 18px 16px 22px;min-height:0;--bg2:rgba(255,255,255,.55)}
+.gtr h2{font-size:clamp(28px,5vw,46px);text-transform:uppercase;margin:2px 0 4px}.gtr p{margin:0;color:var(--mute);font-size:15px;max-width:46ch}
+.gsvg{width:100%;height:auto;max-height:96px;color:var(--ink)}
+.gtr button{width:52px;padding:0;font-size:22px;align-self:start}
+@media(max-width:600px){.gtr{grid-template-columns:minmax(0,1fr) auto}.gsvg{grid-column:1/-1;grid-row:2;max-height:70px}}
 .newcard{border:2px dashed #76abe0;color:#c9d2df;justify-content:center;align-items:center;text-align:center}
 .newcard h2{color:#fff}.plus{font:800 64px/1 "Inter Tight";color:var(--lime)}
 .song{display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 10px 8px 18px;margin-top:8px}
@@ -93,7 +99,7 @@ textarea.in{min-height:110px}
 </head>
 <body>
 <div class="wrap">
-<header class="b lime top"><div><h1 id="home">Setlists</h1><p>Vos morceaux, prêts à jouer.</p></div><button class="back" id="backBtn" hidden>← Retour</button></header>
+<header class="b lime top"><div><h1 id="home">Setlists</h1><p>Vos morceaux, prêts à jouer.</p><p class="intro" id="intro">Cette application centralise vos playlists pour apprendre à jouer vos morceaux. Les vidéos viennent de YouTube, et vous pouvez ajouter vos playlists directement depuis vos plateformes de streaming.</p></div><button class="back" id="backBtn" hidden>← Retour</button></header>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
@@ -171,6 +177,46 @@ async function spExport(l,btn){if(!SPT){sheet(spLoginBox());return}btn.textConte
   sheet(`<h3 style="font-size:24px;text-transform:uppercase">C'est dans ton Spotify</h3><p>« ${esc(l.name)} » : ${uris.length} morceaux ajoutés${miss.length?`. Introuvables : ${esc(miss.join(", "))}`:""}.</p>`)}
   catch(e){sheet(String(e.message)==="login"?spLoginBox():"<p>Spotify a refusé la création. Réessaie plus tard.</p>")}}
 
+
+// ---------- guitariste du jour ----------
+const GTR=[["Jimi Hendrix","Le pouce sur la corde grave et des accords enrichis : la rythmique de Little Wing.","e"],
+["Hank Marvin","Le son clair et le vibrato qui ont fait d'Apache un classique.","e"],
+["Keith Richards","L'accordage open G à cinq cordes : la clé des riffs des Stones.","e"],
+["Eric Clapton","Le blues britannique : vibrato large et bends expressifs.","e"],
+["B.B. King","Une seule note bien vibrée vaut mieux que dix rapides.","s"],
+["Jimmy Page","Riffs massifs et accordage DADGAD sur Kashmir.","e"],
+["David Gilmour","Des bends lents et des notes tenues jusqu'au bout.","e"],
+["Mark Knopfler","Une électrique jouée aux doigts, sans médiator.","e"],
+["Johnny Marr","Arpèges entrelacés et accords ouverts chez The Smiths.","e"],
+["Django Reinhardt","Le jazz manouche joué avec deux doigts à la main gauche.","f"],
+["Chuck Berry","Les doubles cordes du rock'n'roll de Johnny B. Goode.","s"],
+["Kurt Cobain","Power chords et contraste entre calme et explosion.","e"],
+["Angus Young","Riffs en accords ouverts et énergie pure chez AC/DC.","e"],
+["Nile Rodgers","La rythmique funk en doubles croches, main toujours en mouvement.","e"],
+["Wes Montgomery","Les octaves jouées au pouce : le son jazz le plus chaud.","s"],
+["Paco de Lucía","Le flamenco : picado et rasgueado à la main droite.","c"],
+["Joni Mitchell","Des dizaines d'accordages ouverts inventés pour ses chansons.","f"],
+["Stevie Ray Vaughan","Le shuffle texan, attaque forte et grosses cordes.","e"],
+["The Edge","Le delay qui transforme trois notes en nappe immense.","e"],
+["Brian May","Des solos harmonisés à plusieurs voix, comme un orchestre.","e"],
+["Jack White","Riffs simples, son brut et slide.","e"],
+["Prince","Rythmique funk serrée et solos incandescents.","e"],
+["Sister Rosetta Tharpe","Pionnière de la guitare électrique, entre gospel et rock'n'roll.","e"],
+["Carlos Santana","Un son chantant et des notes tenues sur des rythmes latins.","e"],
+["John Frusciante","Peu de notes, beaucoup de groove chez les Red Hot.","e"],
+["Noel Gallagher","Accords ouverts et cordes à vide : Wonderwall se joue capo 2.","f"],
+["George Harrison","Les petits riffs mélodiques des Beatles et la 12-cordes.","e"],
+["Ry Cooder","La slide en open G, au bottleneck.","s"],
+["Tommy Emmanuel","Fingerstyle : basse et mélodie jouées en même temps.","f"],
+["-M-","Rythmique funk, sons saturés et sens du spectacle.","e"]];
+const GSVG={
+e:`<path d="M18 50C18 22 44 14 64 24c10 5 16 9 30 9l9-6c11-6 17 10 5 15v16c12 5 6 21-5 15l-9-6c-14 0-20 4-30 9C44 86 18 78 18 50z" fill="currentColor"/><rect x="104" y="45" width="150" height="10" rx="2" fill="currentColor"/><rect x="252" y="40" width="34" height="20" rx="5" fill="currentColor"/><rect x="46" y="38" width="7" height="24" rx="2" fill="var(--bg2)"/><rect x="66" y="38" width="7" height="24" rx="2" fill="var(--bg2)"/><rect x="28" y="44" width="10" height="12" rx="2" fill="var(--bg2)"/>`,
+f:`<ellipse cx="58" cy="50" rx="42" ry="38" fill="currentColor"/><ellipse cx="108" cy="50" rx="30" ry="29" fill="currentColor"/><circle cx="102" cy="50" r="12" fill="var(--bg2)"/><rect x="134" y="45" width="122" height="10" rx="2" fill="currentColor"/><rect x="254" y="39" width="32" height="22" rx="5" fill="currentColor"/><rect x="40" y="44" width="6" height="12" rx="1" fill="var(--bg2)"/>`,
+c:`<ellipse cx="58" cy="50" rx="38" ry="34" fill="currentColor"/><ellipse cx="104" cy="50" rx="27" ry="26" fill="currentColor"/><circle cx="100" cy="50" r="11" fill="var(--bg2)"/><rect x="128" y="45" width="118" height="11" rx="2" fill="currentColor"/><rect x="244" y="38" width="42" height="24" rx="4" fill="currentColor"/><rect x="254" y="44" width="24" height="4" rx="2" fill="var(--bg2)"/><rect x="254" y="52" width="24" height="4" rx="2" fill="var(--bg2)"/>`,
+s:`<path d="M16 50C16 18 48 12 72 22c9 4 14 8 26 8 14 0 20 6 20 20s-6 20-20 20c-12 0-17 4-26 8C48 88 16 82 16 50z" fill="currentColor"/><path d="M50 30c6 4 6 10 0 14M50 56c6 4 6 10 0 14" stroke="var(--bg2)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M92 30c-6 4-6 10 0 14M92 56c-6 4-6 10 0 14" stroke="var(--bg2)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="116" y="45" width="138" height="10" rx="2" fill="currentColor"/><rect x="252" y="40" width="34" height="20" rx="5" fill="currentColor"/>`};
+let gIdx=Math.floor(Math.random()*GTR.length);
+function gtrBento(){const [n,l,t]=GTR[gIdx%GTR.length];return `<section class="b ${["blue","mint","pink"][gIdx%3]} gtr" id="gtr"><div class="gtxt"><span class="lbl" style="margin:0">Guitariste du jour</span><h2>${esc(n)}</h2><p>${esc(l)}</p></div><svg viewBox="0 0 300 100" aria-hidden="true" class="gsvg">${GSVG[t]}</svg><button data-gnext="1" aria-label="Un autre guitariste">↻</button></section>`}
+
 // ---------- vues ----------
 const COL=["blue","mint","pink","lime"];
 const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -189,13 +235,13 @@ const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/e
 let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
 const PL={spotify:"Spotify",deezer:"Deezer",apple:"Apple Music",ytm:"YouTube Music",youtube:"YouTube"};
 let yearF="";
-function home(){$("backBtn").hidden=true;const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
+function home(){$("backBtn").hidden=true;$("intro").hidden=false;const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF));const nAll=Object.keys({...D.songs,...L.songs}).length;
   V.innerHTML=`<section class="b pink conn"><div class="head" style="margin:0"><span class="dot">${ICO.note}</span><div><h3>Vous avez une plateforme ?</h3><p>Connectez-vous pour récupérer vos playlists et vos morceaux préférés.</p></div></div><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
   <div class="grid2"><button class="card lime" data-all="1"><div class="row"><div class="dot">${ICO.note}</div><span class="lbl" style="margin:0">Répertoire</span><span class="n">${nAll}</span></div><h2>Tous les morceaux</h2><p class="lbl" style="margin-top:auto">Chercher, filtrer par style, artiste, année.</p></button>
   ${shown.map((l,i)=>`<button class="card ${COL[i%4]}" data-l="${esc(l.id)}"><div class="row"><div class="dot">${l.year?esc(String(l.year).slice(2)):"♪"}<small>${esc(l.ro?"Groupe":"Perso")}</small></div><span class="lbl" style="margin:0">${l.ro?"Liste du groupe":"Ma liste"}${l.year?"<br>"+esc(l.year):""}</span><span class="n">${l.songs.length}</span></div><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol></button>`).join("")}
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
-  <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button></div>`}
+  <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button></div>${gtrBento()}`}
 let F={q:"",style:"",artist:"",year:"",list:"",sort:"t"};
 function allView(){$("backBtn").hidden=false;$("backBtn").dataset.to="home";const S={...D.songs,...L.songs};const E=Object.entries(S);
   const yrs=s=>(s.y||[]);const styles=[...new Set(E.flatMap(([,s])=>s.styles||[]))].sort();const artists=[...new Set(E.map(([,s])=>s.a))].sort((a,b)=>a.localeCompare(b));
@@ -215,7 +261,7 @@ function list(id){const l=findList(id);if(!l)return home();$("backBtn").hidden=f
   V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${l.ro?"Liste du groupe":"Ma liste · sur cet appareil"}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
     <div class="acts">${l.ro?`<button data-copy="${esc(l.id)}">Copier dans mes listes</button>`:`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
   (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","pink","lime","blue"][i%4]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="dot">${i+1}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${l.ro?"":`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
-  `<section class="b pink" style="--tab:65%"><div class="head"><span class="dot">${ICO.note}</span><div><h3>Choisissez votre plateforme</h3><p>Pour écouter cette liste là où tu écoutes ta musique.</p></div></div>
+  gtrBento()+`<section class="b pink" style="--tab:65%"><div class="head"><span class="dot">${ICO.note}</span><div><h3>Choisissez votre plateforme</h3><p>Pour écouter cette liste là où tu écoutes ta musique.</p></div></div>
     <div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
     ${plat==="spotify"?`<button class="pri" data-spexp="${esc(l.id)}" style="width:100%;margin-top:12px;background:#1ed760;border-color:#1ed760;color:#131a24">${SPT?"Créer cette liste dans mon Spotify":"Se connecter à Spotify et créer la liste"}</button>`:plat?`<button class="pri" data-export="${esc(l.id)}" style="width:100%;margin-top:12px">Envoyer cette liste vers ${PL[plat]}</button>`:""}</section>`;
   V.dataset.list=l.id}
@@ -304,6 +350,7 @@ function metUI(){$("bpmV").textContent=met.bpm;const c=cfg();$("beats").innerHTM
 // ---------- événements ----------
 document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();return}const b=e.target.closest("button,[data-l]");if(!b)return;const d=b.dataset;
   if(d.l)location.hash="l-"+d.l;else if(d.s)location.hash="s-"+d.s+"~"+(d.from||"");
+  else if(d.gnext){gIdx++;const g=$("gtr");if(g)g.outerHTML=gtrBento()}
   else if(d.yf!==undefined){yearF=d.yf;home()}
   else if(d.all)location.hash="all";
   else if(d.sort){F.sort=d.sort;allView()}
@@ -348,7 +395,7 @@ document.addEventListener("input",e=>{if(e.target.id==="fq"){F.q=e.target.value;
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.f){F[e.target.dataset.f]=e.target.value;drawAll();return}if(e.target.id==="mode"){met.mode=e.target.value;metUI();if(on){stopMet();startMet()}}});
 $("home").addEventListener("click",()=>location.hash="");
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
-function route(){const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
+function route(){if($("intro"))$("intro").hidden=!!location.hash.slice(1);const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
   if(h==="all")allView();else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
 addEventListener("hashchange",route);
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
