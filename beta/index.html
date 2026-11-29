@@ -171,6 +171,7 @@ textarea.in{min-height:110px}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.steps span{font:600 13px "Inter Tight";padding:6px 10px;border:1.5px solid var(--ink);border-radius:3px;opacity:.55}.steps span.on{opacity:1;background:var(--ink);color:#fff}.steps span.done{opacity:.35;text-decoration:line-through}
 .timer{font:600 clamp(64px,14vw,120px)/1 "Inter Tight";letter-spacing:-.04em;margin:4px 0 10px}
 .pcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 6px}@media(max-width:760px){.pcols{grid-template-columns:1fr}}
+.platfr{width:100%;border:0;border-radius:3px;display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -564,7 +565,11 @@ function drawGrid(){setTimeout(versHint,0);const s=cur;{const r=$("gReset");if(r
 
 // ---------- YouTube ----------
 let ytReady=!!(window.YT&&YT.Player);window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(cur&&!player)mkPlayer((cur.versions||[])[0]?.yt)};
-function mkPlayer(vid){clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p>Pas encore de vidéo. Colle un lien YouTube :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';return}
+async function platPlay(s){const box=$("platPlay");if(!box||!s)return;const q=s.a+" "+String(s.t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"");let html="";
+  if(SPT){try{const j=await spFetch("/search?type=track&limit=1&q="+encodeURIComponent(q));const id=j.tracks?.items?.[0]?.id;if(id)html+=`<iframe class="platfr" src="https://open.spotify.com/embed/track/${id}" height="152" allow="encrypted-media; clipboard-write" loading="lazy" title="Écouter sur Spotify"></iframe>`}catch(e){}}
+  if(!html||plat==="deezer"){try{const j=await jsonp("https://api.deezer.com/search?q="+encodeURIComponent(q));const id=j.data?.[0]?.id;if(id)html+=`<iframe class="platfr" src="https://widget.deezer.com/widget/dark/track/${id}" height="150" allow="encrypted-media; clipboard-write" loading="lazy" title="Écouter sur Deezer"></iframe>`}catch(e){}}
+  const b=$("platPlay");if(!b)return;b.innerHTML=html?html+`<p class="lbl" style="color:#c9d2df;margin:6px 0 0">${SPT?"Connecté à Spotify : écoute complète.":"Extrait de 30 s, ou écoute complète si tu es connecté à Deezer dans ce navigateur."}</p>`:`<p class="lbl" style="color:#c9d2df">Morceau introuvable sur les plateformes.</p>`}
+function mkPlayer(vid){clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p style="margin-top:0"><b style="color:#fff">Vidéo pas encore trouvée.</b> La recherche YouTube a une limite par jour : elle reprend demain matin. En attendant, écoute le morceau sur ta plateforme :</p><div id="platPlay"><p class="lbl" style="color:#c9d2df">Recherche du morceau…</p></div><p style="margin:14px 0 6px">Ou colle un lien YouTube :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';platPlay(cur);return}
   if(!ytReady){$("yt").innerHTML='<p class="empty">La vidéo s\'affichera ici dans la version en ligne.</p>';return}player=new YT.Player("yt",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onStateChange:e=>{$("pp")&&($("pp").innerHTML=e.data===1?ICO.pause+" Pause":ICO.play+" Lecture")}}});
   loopT=setInterval(()=>{if(player&&player.getCurrentTime&&loopA!=null&&loopB!=null&&player.getCurrentTime()>=loopB)player.seekTo(loopA,true)},200)}
 const P=f=>{if(player&&player.getCurrentTime)f(player)};
