@@ -78,10 +78,11 @@ select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:3px;
 .intro{max-width:62ch;margin-top:10px!important;font-size:15px;color:var(--ink)!important;opacity:.75}
 .kicker{display:block;font:500 13px/1.25 "Inter Tight";text-transform:uppercase;letter-spacing:.01em;margin:0}
 .hright{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.brandrow{display:flex;align-items:center;gap:clamp(14px,2.5vw,28px);margin-bottom:16px}
+.brandrow{display:flex;align-items:center;gap:clamp(14px,2.5vw,28px)}
 .play{font:400 clamp(40px,7vw,84px)/.9 "Inter Tight";letter-spacing:-.05em}
 .logo{border:3px solid var(--ink);border-radius:0;min-height:0;padding:8px 12px 6px;font:600 clamp(30px,5vw,54px)/.9 "Inter Tight";text-transform:uppercase;letter-spacing:-.03em;text-align:left;background:transparent}
-.top{align-items:flex-start}.top .kicker{font-size:15px}
+.top{align-items:center}
+header.top.blue{background:radial-gradient(120% 140% at 70% 135%,rgba(255,122,36,.85) 0%,rgba(255,150,80,.45) 30%,rgba(242,239,233,0) 62%),#f2efe9}.top .kicker{font-size:15px}
 .card h2{font-size:clamp(26px,3.6vw,34px);text-transform:uppercase;margin-top:4px}
 .card ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
 .bignum{margin-top:auto;align-self:flex-end;text-align:right;font:500 13px "Inter Tight";text-transform:uppercase}
@@ -134,7 +135,7 @@ textarea.in{min-height:110px}
 </head>
 <body>
 <div class="wrap">
-<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="play">Let's play</span></div><p class="kicker">Vos morceaux, prêts à jouer.</p><p class="intro" id="intro">Cette application centralise vos playlists pour apprendre à jouer vos morceaux. Les vidéos viennent de YouTube, et vous pouvez ajouter vos playlists directement depuis vos plateformes de streaming.</p></div><button class="back" id="backBtn" hidden>← Retour</button></header>
+<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="play">Let's play</span></div></div><button class="back" id="backBtn" hidden>← Retour</button></header>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
@@ -357,7 +358,7 @@ const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/e
 let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
 const PL={spotify:"Spotify",deezer:"Deezer",apple:"Apple Music",ytm:"YouTube Music",youtube:"YouTube"};
 let yearF="";
-function home(){$("backBtn").hidden=true;$("intro").hidden=false;const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
+function home(){$("backBtn").hidden=true;const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF)).sort((x,y)=>(y.year||0)-(x.year||0));const nAll=Object.keys({...D.songs,...L.songs}).length;
   V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div><h2 class="sectitle">Vos setlists</h2><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
   <div class="grid2">
@@ -383,7 +384,7 @@ function list(id){const l=findList(id);if(!l)return home();$("backBtn").hidden=f
   V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${l.ro?"Liste du groupe":"Ma liste · sur cet appareil"}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
     <div class="acts">${l.ro?`<button data-copy="${esc(l.id)}">Copier dans mes listes</button>`:`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div></section>`+
   (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${l.ro?"":`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
-  gtrBento()+`<section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
+  `<section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
     ${plat==="spotify"?`<button class="pri" data-spexp="${esc(l.id)}">${SPT?"Envoyer vers Spotify":"Se connecter et envoyer"}</button>`:plat?`<button class="pri" data-export="${esc(l.id)}">Envoyer vers ${PL[plat]}</button>`:""}</section>`;
   V.dataset.list=l.id}
 function renSheet(id){const l=findList(id);sheet(`<h3 style="font-size:26px;text-transform:uppercase">Nom de la liste</h3><input class="in" id="lnT" value="${esc(l.name)}" aria-label="Nom de la liste"><button class="pri" id="lnGo" data-lid="${esc(id)}" style="width:100%;margin-top:8px">Enregistrer</button>${l.songs.length?"":`<div class="b pink" style="margin-top:16px"><h3 style="font-size:18px">Connectez-vous à votre plateforme</h3><p class="lbl">Pour récupérer vos morceaux préférés au lieu de tout saisir.</p><button id="impAny" style="width:100%;margin-top:8px">Récupérer mes morceaux</button></div>`}`)}
