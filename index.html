@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setlists · groupe du jeudi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un pupitre de répétition, guitare en main : gros boutons, tout reste dans l'appli.
+   IDEA: des blocs « bento » qui s'emboîtent comme des pièces, à la manière d'une appli de course.
+   PICTURE: la vidéo et les gros chiffres (bpm, capo) portent l'écran ; les accords en très grand.
+   COLOUR and TYPE: fond bleu nuit, blocs citron, rose, menthe, bleu ; Inter Tight serré, capitales pour les titres.
+   LAYOUT: une colonne de blocs sur mobile, deux colonnes sur grand écran ; ergots entre les blocs. */
+:root{--nv:#17202d;--ink:#131a24;--lime:#d6f45b;--pink:#f6d2e7;--mint:#c7efde;--blue:#76abe0;--mute:rgba(19,26,36,.62)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nv);color:var(--ink);font:500 16px/1.4 "Inter Tight",system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.wrap{max-width:1100px;margin:0 auto;padding:10px max(3vw,10px) 60px}
+.b{position:relative;border-radius:30px;padding:20px 22px;margin-top:8px}
+.b+.b::before{content:"";position:absolute;top:-12px;left:var(--tab,46%);width:40px;height:20px;border-radius:9px;background:inherit}
+.lime{background:var(--lime)}.pink{background:var(--pink)}.mint{background:var(--mint)}.blue{background:var(--blue)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:0 0 30px 30px;margin-top:-10px;padding-top:26px}
+.top h1{font-size:clamp(30px,6vw,44px);text-transform:uppercase;cursor:pointer}
+.top p{margin:2px 0 0;color:var(--mute)}
+.dot{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 18px "Inter Tight";flex:none;line-height:1;text-align:center}
+.dot small{display:block;font-size:11px;font-weight:600}
+button{font:600 17px "Inter Tight",sans-serif;min-height:52px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;letter-spacing:-.01em}
+button.on,button.pri{background:var(--ink);color:#fff}
+button:disabled{opacity:.35}
+button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.back{min-height:44px;padding:0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 10px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;cursor:pointer;border-radius:30px;padding:20px 22px;min-height:230px;margin-top:8px}
+.card .row{display:flex;align-items:center;gap:12px}
+.card h2{font-size:clamp(30px,5vw,40px);text-transform:uppercase}
+.card ol{margin:auto 0 0;padding-left:20px;color:var(--mute)}
+.card .n{font:800 56px/1 "Inter Tight";letter-spacing:-.05em;margin-left:auto}
+.song{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;border-radius:30px;padding:14px 18px;margin-top:8px;position:relative}
+.song .t{font:700 clamp(20px,3.2vw,26px)/1.05 "Inter Tight";text-transform:uppercase;letter-spacing:-.03em}
+.song .a{color:var(--mute);font-size:15px}
+.song .go{margin-left:auto;font:700 30px "Inter Tight"}
+.song:focus-visible{outline:3px solid #fff}
+.desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 10px;align-items:start}
+@media(max-width:860px){.desk{grid-template-columns:1fr}}
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:30px;overflow:hidden;margin-top:8px}
+.video>div,.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;gap:10px}
+.r3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.r5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.r3b{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.r5 button{padding:0 2px;font-size:16px}
+.ic{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.lbl{font-size:14px;color:var(--mute);margin:4px 0 0}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.head h3{font-size:20px}.head p{margin:0;color:var(--mute);font-size:14px}
+.title h2{font-size:clamp(32px,6vw,54px);text-transform:uppercase}
+.title p{margin:8px 0 0;color:var(--mute)}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px}
+.facts div{font:800 34px/1 "Inter Tight";letter-spacing:-.04em}.facts small{display:block;font:500 13px "Inter Tight";color:var(--mute);margin-bottom:4px;letter-spacing:0}
+.note{font-size:15px;color:var(--mute);margin:12px 0 0}
+.sec{padding:10px 0;border-top:1.5px solid rgba(19,26,36,.12)}.sec:first-child{border-top:0}
+.sec b{display:block;font:600 13px "Inter Tight";color:var(--mute);margin-bottom:2px;text-transform:uppercase;letter-spacing:.02em}
+.chords{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font:800 30px/1.15 "Inter Tight";letter-spacing:-.04em}
+.chords .x{font:500 18px "Inter Tight";color:var(--mute)}
+.stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;text-align:center;margin-top:8px}
+.stepper button{padding:0;font-size:24px}
+.stepper span{font:700 20px "Inter Tight"}
+.bpm{font:800 clamp(80px,16vw,120px)/.9 "Inter Tight";letter-spacing:-.06em;text-align:center;font-variant-numeric:tabular-nums}
+.bpm small{font:600 16px "Inter Tight";letter-spacing:0}
+.beats{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.beats i{width:16px;height:16px;border-radius:50%;background:rgba(19,26,36,.18)}.beats i.a{width:22px;height:22px}
+.beats i.lit{background:var(--ink)}
+select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:0 18px;margin-top:8px}
+.bar{display:flex;justify-content:center;gap:10px;border-radius:30px;padding:10px}
+.empty{color:#c9d2df;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="b lime top"><div><h1 id="home">Setlists</h1><p>Le groupe du jeudi</p></div><button class="back" id="backBtn" hidden>← Retour</button></header>
+<main id="view"><p class="empty">Chargement…</p></main>
+</div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+{
+let D={lists:[],songs:{}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V=$("view");
+
+// ---------- transposition ----------
+const N=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];const IX={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
+const NS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];const sh=(r,n,s)=>(s?NS:N)[((IX[r]+n)%12+12)%12];
+function tr(tok,n){const m=tok.match(/^([A-G][#b]?)([^/\s]*)(?:\/([A-G][#b]?))?$/);if(!m||IX[m[1]]===undefined)return null;const s=/#/.test(tok);return sh(m[1],n,s)+m[2]+(m[3]?"/"+sh(m[3],n,s):"")}
+function chordsHTML(line,n){return line.split(/\s+/).filter(Boolean).map(t=>{const c=tr(t,n);return c?`<span>${esc(c)}</span>`:`<span class="x">${esc(t)}</span>`}).join("")}
+
+// ---------- vues ----------
+const COL=["blue","mint","pink","lime"];
+const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
+ pause:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+ note:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+ grid:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M14 4v16"/></svg>',
+ pulse:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>'};
+function home(){$("backBtn").hidden=true;
+  V.innerHTML=`<div class="grid2">${D.lists.map((l,i)=>`<button class="card ${COL[i%4]}" data-l="${esc(l.id)}"><div class="row"><div class="dot">${esc(String(l.year||"").slice(2))||"♪"}<small>${esc(l.kind||"")}</small></div><span class="lbl" style="margin:0">${esc(l.kind||"Liste")}${l.year?"<br>"+esc(l.year):""}</span><span class="n">${l.songs.length}</span></div><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>D.songs[id]?`<li>${esc(D.songs[id].t)}</li>`:"").join("")}</ol></button>`).join("")}</div>`}
+function list(id){const l=D.lists.find(x=>x.id===id);if(!l)return home();$("backBtn").hidden=false;$("backBtn").dataset.to="";
+  V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${esc(l.kind||"Liste")}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceaux</p></section>`+
+  l.songs.map((sid,i)=>{const s=D.songs[sid];return s?`<button class="song ${["mint","pink","lime","blue"][i%4]}" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="dot">${i+1}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)} · ${esc(s.key||"")} · ${s.capo?"capo "+s.capo:"sans capo"}</span></span><span class="go">›</span></button>`:""}).join("")}
+
+let capo=0,shift=0,cur=null,player=null,loopA=null,loopB=null,loopT=null;
+function song(id,from){const s=D.songs[id];if(!s)return home();cur=s;capo=s.capo||0;shift=0;loopA=loopB=null;stopMet();
+  $("backBtn").hidden=false;$("backBtn").dataset.to=from||"";
+  V.innerHTML=`<section class="b lime title" style="--tab:70%"><h2>${esc(s.t)}</h2><p>${esc(s.a)}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</p>
+    <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
+    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}</section>
+  <div class="desk"><div>
+    <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)} · ${esc(v.k)}</button>`).join("")}</div><div class="video"><div id="yt"></div></div>
+    <section class="b blue ctrl" style="--tab:30%">
+      <div class="r3"><button id="rw" aria-label="Reculer de 5 secondes">−5 s</button><button class="pri ic" id="pp">${ICO.play} Lecture</button><button id="ff" aria-label="Avancer de 5 secondes">+5 s</button></div>
+      <p class="lbl">Vitesse · la tonalité reste juste</p>
+      <div class="r5">${[.5,.6,.75,.9,1].map(r=>`<button data-rate="${r}" class="${r===1?"on":""}">${Math.round(r*100)}%</button>`).join("")}</div>
+      <p class="lbl">Boucle · répéter un passage</p>
+      <div class="r3b"><button id="la">Début A</button><button id="lb">Fin B</button><button id="lx">Effacer</button></div>
+    </section>
+  </div><div>
+    <section class="b mint" style="--tab:60%"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Grille d'accords</h3><p>Change le capo : la grille suit.</p></div></div>
+      <div class="stepper"><button id="cm" aria-label="Capo moins">−</button><span id="capoV"></span><button id="cp" aria-label="Capo plus">+</button></div>
+      <div class="stepper"><button id="tm" aria-label="Baisser la tonalité">−</button><span id="keyV"></span><button id="tp" aria-label="Monter la tonalité">+</button></div>
+      <div id="grid" style="margin-top:12px"></div></section>
+    <section class="b pink" style="--tab:25%"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Métronome</h3><p>Bip ou batterie</p></div></div>
+      <div class="bpm"><span id="bpmV"></span><small> bpm</small></div><div class="beats" id="beats"></div>
+      <div class="r3"><button id="m5" aria-label="Moins 5 bpm">−5</button><button class="pri ic" id="mp">${ICO.play} Démarrer</button><button id="p5" aria-label="Plus 5 bpm">+5</button></div>
+      <select id="mode" aria-label="Son du métronome"><option value="click">Bip</option><option value="rock">Batterie · rock</option><option value="ballade">Batterie · ballade</option><option value="shuffle">Batterie · shuffle</option><option value="funk">Batterie · funk</option></select>
+    </section>
+  </div></div>`;
+  met.bpm=s.bpm||80;met.sig=s.sig||4;met.mode=s.sig==6?"click":(s.groove||"click");$("mode").value=met.mode;$("mode").disabled=s.sig==6;
+  drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);scrollTo(0,0)}
+function drawGrid(){const s=cur;const n=(s.capo||0)-capo+shift;
+  $("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";
+  const kr=(s.key||"").match(/^([A-G][#b]?)(m?)/);$("keyV").textContent=kr?`Tonalité ${tr(kr[1],shift)}${kr[2]}${shift?"":" (origine)"}`:(shift?`Tonalité ${shift>0?"+":""}${shift}`:"Tonalité d'origine");
+  $("grid").innerHTML=s.grid.map(g=>`<div class="sec"><b>${esc(g.s)}</b><div class="chords">${chordsHTML(g.c,n)}</div></div>`).join("")+
+   `<p class="lbl">${capo!==(s.capo||0)||shift?`Capo d'origine : ${s.capo||0}. `:""}${shift?"La vidéo reste dans la tonalité d'origine.":""}</p>`}
+
+// ---------- YouTube ----------
+let ytReady=!!(window.YT&&YT.Player);window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(cur&&!player)mkPlayer((cur.versions||[])[0]?.yt)};
+function mkPlayer(vid){clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<p class="empty" style="color:#aaa;padding:20px">Pas encore de vidéo pour ce morceau.</p>';return}
+  if(!ytReady){$("yt").innerHTML='<p class="empty">La vidéo s\'affichera ici dans la version en ligne.</p>';return}player=new YT.Player("yt",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onStateChange:e=>{$("pp")&&($("pp").innerHTML=e.data===1?ICO.pause+" Pause":ICO.play+" Lecture")}}});
+  loopT=setInterval(()=>{if(player&&player.getCurrentTime&&loopA!=null&&loopB!=null&&player.getCurrentTime()>=loopB)player.seekTo(loopA,true)},200)}
+const P=f=>{if(player&&player.getCurrentTime)f(player)};
+
+// ---------- métronome ----------
+const met={bpm:80,sig:4,mode:"click"};let ac=null,nb=null,on=false,tmr=null,nxt=0,st=0,q=[];
+const GR={rock:{n:16,b:4,k:[0,8,10],s:[4,12],h:[0,2,4,6,8,10,12,14]},ballade:{n:16,b:4,k:[0,10],s:[8],h:[0,2,4,6,8,10,12,14],soft:1},shuffle:{n:12,b:3,k:[0,6],s:[3,9],h:[0,2,3,5,6,8,9,11]},funk:{n:16,b:4,k:[0,7,10],s:[4,12],h:[...Array(16).keys()]}};
+function A(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state==="suspended")ac.resume()}
+function env(g,t,v,d){g.gain.setValueAtTime(1e-4,t);g.gain.exponentialRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(1e-4,t+d)}
+function tone(t,f,v,d,ty){const o=ac.createOscillator(),g=ac.createGain();o.type=ty||"square";o.frequency.value=f;env(g,t,v,d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+function nz(t,v,d,ft,fq){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type=ft;f.frequency.value=fq;env(g,t,v,d);s.connect(f).connect(g).connect(ac.destination);s.start(t);s.stop(t+d+.02)}
+function kick(t,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);env(g,t,v,.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)}
+function cfg(){const g=GR[met.mode];if(g)return{n:g.n,per:g.b,beats:g.n/g.b,g};if(met.sig==6)return{n:6,per:1,beats:6,six:1};return{n:met.sig,per:1,beats:met.sig}}
+function play(t,i){const c=cfg();if(c.g){const g=c.g,v=g.soft?.6:1;if(g.k.includes(i))kick(t,.9*v);if(g.s.includes(i)){nz(t,.6*v,.14,"highpass",1200);tone(t,190,.4*v,.07,"triangle")}if(g.h.includes(i))nz(t,(i%c.per?.18:.3)*v,.04,"highpass",7000);return}
+  const acc=i===0||(c.six&&i===3);tone(t,acc?1650:1050,acc?.6:.4,.03)}
+function tick(){const c=cfg();while(nxt<ac.currentTime+.12){play(nxt,st);if(st%c.per===0)q.push({b:st/c.per,t:nxt});nxt+=60/met.bpm/(c.six?2:c.per);st=(st+1)%c.n}}
+function anim(){if(!on)return;while(q.length&&q[0].t<=ac.currentTime){const b=q.shift().b;[...$("beats").children].forEach((x,i)=>x.classList.toggle("lit",i===b))}requestAnimationFrame(anim)}
+function startMet(){A();on=true;st=0;q=[];nxt=ac.currentTime+.06;tmr=setInterval(tick,25);tick();requestAnimationFrame(anim);$("mp").innerHTML=ICO.pause+" Arrêter"}
+function stopMet(){on=false;clearInterval(tmr);if($("mp")){$("mp").innerHTML=ICO.play+" Démarrer";[...$("beats").children].forEach(x=>x.classList.remove("lit"))}}
+function metUI(){$("bpmV").textContent=met.bpm;const c=cfg();$("beats").innerHTML=[...Array(c.beats)].map((_,i)=>`<i class="${i===0||(c.six&&i===3)?"a":""}"></i>`).join("")}
+
+// ---------- événements ----------
+document.addEventListener("click",e=>{const b=e.target.closest("button,[data-l]");if(!b)return;const d=b.dataset;
+  if(d.l)location.hash="l-"+d.l;else if(d.s)location.hash="s-"+d.s+"~"+(d.from||"");
+  else if(b.id==="backBtn")location.hash=d.to?"l-"+d.to:"";
+  else if(d.v!==undefined&&cur){document.querySelectorAll("[data-v]").forEach(x=>{const o=x===b;x.classList.toggle("on",o);x.style.background=o?"#fff":"transparent";x.style.color=o?"var(--ink)":"#fff"});mkPlayer(cur.versions[+d.v].yt);loopA=loopB=null}
+  else if(b.id==="pp")P(p=>p.getPlayerState()===1?p.pauseVideo():p.playVideo());
+  else if(b.id==="rw")P(p=>p.seekTo(Math.max(0,p.getCurrentTime()-5),true));
+  else if(b.id==="ff")P(p=>p.seekTo(p.getCurrentTime()+5,true));
+  else if(d.rate){P(p=>p.setPlaybackRate(+d.rate));document.querySelectorAll("[data-rate]").forEach(x=>x.classList.toggle("on",x===b))}
+  else if(b.id==="la")P(p=>{loopA=p.getCurrentTime();b.textContent="A "+fmt(loopA);b.classList.add("on")});
+  else if(b.id==="lb")P(p=>{if(loopA==null)return;loopB=p.getCurrentTime();if(loopB<=loopA){loopB=null;return}b.textContent="B "+fmt(loopB);b.classList.add("on");p.seekTo(loopA,true)});
+  else if(b.id==="lx"){loopA=loopB=null;$("la").textContent="Début A";$("lb").textContent="Fin B";$("la").classList.remove("on");$("lb").classList.remove("on")}
+  else if(b.id==="cm"&&capo>0){capo--;drawGrid()}else if(b.id==="cp"&&capo<9){capo++;drawGrid()}
+  else if(b.id==="tm"&&shift>-6){shift--;drawGrid()}else if(b.id==="tp"&&shift<6){shift++;drawGrid()}
+  else if(b.id==="mp")on?stopMet():startMet();
+  else if(b.id==="m5"){met.bpm=Math.max(30,met.bpm-5);metUI()}else if(b.id==="p5"){met.bpm=Math.min(240,met.bpm+5);metUI()}});
+document.addEventListener("change",e=>{if(e.target.id==="mode"){met.mode=e.target.value;metUI();if(on){stopMet();startMet()}}});
+$("home").addEventListener("click",()=>location.hash="");
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+function route(){const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
+  if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
+addEventListener("hashchange",route);
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
+}
+</script>
+</body>
+</html>

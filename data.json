@@ -1,0 +1,267 @@
+{
+ "lists": [
+  {
+   "id": "pop-club-26-27",
+   "name": "Pop Club 26-27",
+   "kind": "Groupe",
+   "year": 2026,
+   "songs": [
+    "apache",
+    "your-song",
+    "take-me-out",
+    "calvados",
+    "love-in-vain",
+    "little-help"
+   ]
+  }
+ ],
+ "songs": {
+  "apache": {
+   "t": "Apache",
+   "a": "The Shadows",
+   "y": [
+    2026
+   ],
+   "styles": [
+    "Rock",
+    "Instrumental"
+   ],
+   "key": "Am",
+   "capo": 0,
+   "bpm": 134,
+   "sig": 4,
+   "groove": "rock",
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Am D | Am D"
+    },
+    {
+     "s": "Thème",
+     "c": "Am D Am | Am D Am | Dm G Dm | Am D Am"
+    },
+    {
+     "s": "Pont",
+     "c": "F Am | F Am"
+    },
+    {
+     "s": "Refrain",
+     "c": "F G C Am | F G C C7 | F G C Am"
+    },
+    {
+     "s": "Pont",
+     "c": "F Am | F Am"
+    },
+    {
+     "s": "Fin",
+     "c": "Am D (×6)"
+    }
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Am",
+     "yt": "7TwULx_wDiI"
+    }
+   ]
+  },
+  "your-song": {
+   "t": "Your Song",
+   "a": "Elton John",
+   "y": [
+    2026
+   ],
+   "styles": [
+    "Pop",
+    "Ballade"
+   ],
+   "key": "Eb",
+   "capo": 1,
+   "bpm": 64,
+   "sig": 4,
+   "groove": "ballade",
+   "note": "Morceau écrit au piano : capo 1 et formes de Ré pour la tonalité d'origine. Refrain à vérifier en répétition.",
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D G A G"
+    },
+    {
+     "s": "Couplet",
+     "c": "D Gmaj7 A F#m | Bm Bm/A Bm/G# G | D A F# Bm | D Em7 G A"
+    },
+    {
+     "s": "Refrain",
+     "c": "G A F#m Bm | G A Bm Bm/A Bm/G# | D Em7 G | D A G"
+    }
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Eb",
+     "yt": "FT3D1Cu6g10"
+    }
+   ]
+  },
+  "take-me-out": {
+   "t": "Take Me Out",
+   "a": "Franz Ferdinand",
+   "y": [
+    2026
+   ],
+   "styles": [
+    "Rock"
+   ],
+   "key": "Em",
+   "capo": 0,
+   "bpm": 105,
+   "sig": 4,
+   "groove": "rock",
+   "note": "Morceau construit sur un riff : la grille donne les appuis. L'intro lente est plus lente que le reste.",
+   "grid": [
+    {
+     "s": "Intro lente",
+     "c": "E Am D | G B7 Em (×2)"
+    },
+    {
+     "s": "Riff principal",
+     "c": "Em (riff)"
+    },
+    {
+     "s": "Refrain",
+     "c": "Am Bm | Em"
+    },
+    {
+     "s": "Pont",
+     "c": "Am C D"
+    }
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Em",
+     "yt": "GhCXAiNz9Jo"
+    }
+   ]
+  },
+  "calvados": {
+   "t": "Calvados",
+   "a": "Peter Doherty",
+   "y": [
+    2026
+   ],
+   "styles": [
+    "Folk"
+   ],
+   "key": "Fm",
+   "capo": 1,
+   "bpm": null,
+   "sig": 4,
+   "groove": "ballade",
+   "note": "Refrain relevé ; couplet incomplet, à relever en répétition.",
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "E B (à confirmer)"
+    },
+    {
+     "s": "Refrain",
+     "c": "C D Em | C D Em | C D G C | B Em"
+    },
+    {
+     "s": "Fin",
+     "c": "E"
+    }
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Fm",
+     "yt": "EIh18h1amS0"
+    }
+   ]
+  },
+  "love-in-vain": {
+   "t": "Love in Vain",
+   "a": "The Rolling Stones",
+   "y": [
+    2026
+   ],
+   "styles": [
+    "Blues"
+   ],
+   "key": "Bb",
+   "capo": 3,
+   "bpm": 91,
+   "sig": 6,
+   "groove": "click",
+   "note": "Mesure en 6/8. Version des Stones (Let It Bleed), d'après Robert Johnson.",
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D Em C | G G7 D"
+    },
+    {
+     "s": "Couplet",
+     "c": "G | G7 | C | D/F#"
+    },
+    {
+     "s": "Refrain",
+     "c": "Em C G G7 | D | D Em C G | D G"
+    }
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "Bb",
+     "yt": "q4x_oSD8ZZU"
+    }
+   ]
+  },
+  "little-help": {
+   "t": "With a Little Help From My Friends",
+   "a": "The Beatles",
+   "y": [
+    2026
+   ],
+   "styles": [
+    "Pop",
+    "Rock"
+   ],
+   "key": "E",
+   "capo": 0,
+   "bpm": 112,
+   "sig": 4,
+   "groove": "rock",
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "C D E"
+    },
+    {
+     "s": "Couplet",
+     "c": "E B F#m | F#m B7 E (×2)"
+    },
+    {
+     "s": "Refrain",
+     "c": "D A E | D A E | A E B"
+    },
+    {
+     "s": "Pont",
+     "c": "C#m F# | E D A (×2)"
+    },
+    {
+     "s": "Fin",
+     "c": "D A | C D E"
+    }
+   ],
+   "versions": [
+    {
+     "l": "Original",
+     "k": "E",
+     "yt": "0C58ttB2-Qg"
+    }
+   ]
+  }
+ }
+}
