@@ -156,6 +156,7 @@ textarea.in{min-height:110px}
 .grprow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}.grprow .back{margin-bottom:2px}
 .grpbar{display:flex;align-items:baseline;gap:16px;margin:20px 0 8px}.grplbl{font:600 13px "Inter Tight";letter-spacing:.08em;text-transform:uppercase;color:#9aa3ad}.grpnew{all:unset;cursor:pointer;font:700 14px "Inter Tight";color:var(--lime)}.grpnew:hover{text-decoration:underline;text-underline-offset:4px}.grpchips button{border-color:rgba(242,239,233,.45);color:#f2efe9;min-height:40px;font-size:15px}.grpchips button:hover{background:#f2efe9;color:var(--ink)}
 .morev{background:transparent!important;color:#fff!important;border:1.5px dashed rgba(255,255,255,.6)!important}.vlist{display:grid;gap:6px}.vlist button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;min-height:56px}.vlist small{font-weight:400;opacity:.7}
+.mlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.mlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1.5px solid rgba(26,25,24,.15);border-radius:3px;font-weight:600}.mlist small{font-weight:400;opacity:.6}.mlist button{min-height:34px;font-size:13px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -620,6 +621,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="ngGo")createGroup($("ngIn").value.trim(),b.dataset.lid);
   else if(b.id==="joinGo")joinGroup(b.dataset.code);
   else if(d.leave)leaveGroup(d.leave);
+  else if(d.kick){const [gid,uid2]=d.kick.split("|");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer ?";return}sb.from("group_members").delete().eq("group_id",gid).eq("user_id",uid2).then(async()=>{await pull();grpSheet(gid);route()})}
   else if(b.id==="grRen")renameGroup(b.dataset.gid,$("grIn").value.trim());
   else if(d.gdel)deleteGroup(d.gdel,b);
   else if(b.id==="meBtn")meSheet();
@@ -711,8 +713,8 @@ async function createGroup(name,lid){if(!name){$("ngIn").focus();return}$("ngGo"
   catch(e){$("ngGo").disabled=false;$("ngMsg").textContent="Le groupe n'a pas pu être créé. Réessaie."}}
 function grpSheet(gid){const g=G.find(x=>x.id===gid);if(!g)return;const mine=g.owner===ME?.id;
   sheet(`<h3 style="font-size:26px;text-transform:uppercase">${esc(g.name)}</h3>
-  <p class="lbl">${g.members.length} membre${g.members.length>1?"s":""}</p><div class="chips" style="margin-bottom:14px">${g.members.map(m=>`<span class="mchip">${esc(m.name||"?")}${m.user_id===g.owner?" · créateur":""}</span>`).join("")}</div>
-  <h3 style="font-size:18px">Inviter des copains</h3><p class="lbl">Envoie ce lien dans votre groupe WhatsApp : en cliquant, chacun entre son prénom et rejoint « ${esc(g.name)} ».</p>
+  <h3 style="font-size:18px">Membres · ${g.members.length}</h3><ul class="mlist">${g.members.map(m=>`<li><span>${esc(m.name||"?")}</span>${m.user_id===g.owner?`<small>créateur</small>`:mine&&m.user_id!==ME?.id?`<button data-kick="${esc(g.id)}|${esc(m.user_id)}">Retirer</button>`:""}</li>`).join("")}</ul>
+  <h3 style="font-size:18px;margin-top:18px">+ Ajouter un membre</h3><p class="lbl">Envoie-lui le lien d'invitation (dans votre WhatsApp, par mail ou en le copiant) : il clique, entre son prénom et rejoint « ${esc(g.name)} ».</p>
   <div class="chips"><a class="chipa" href="https://wa.me/?text=${encodeURIComponent(invTxt(g))}" target="_blank" rel="noopener">WhatsApp</a><a class="chipa" href="mailto:?subject=${encodeURIComponent("Rejoins "+g.name+" sur Setlists")}&body=${encodeURIComponent(invTxt(g))}">Mail</a><button data-cpinv="${esc(g.invite)}">Copier le lien</button></div>
   ${mine?`<h3 style="font-size:18px;margin-top:18px">Renommer</h3><input class="in" id="grIn" maxlength="60" value="${esc(g.name)}" aria-label="Nom du groupe"><button id="grRen" data-gid="${esc(g.id)}" style="width:100%;margin-top:8px">Enregistrer le nom</button>
   <button data-gdel="${esc(g.id)}" style="width:100%;margin-top:16px">Supprimer le groupe</button><p class="lbl">Les listes ne sont pas supprimées : elles redeviennent visibles par leur auteur seul.</p>`:`<button data-leave="${esc(g.id)}" style="width:100%;margin-top:16px">Quitter le groupe</button>`}`)}
