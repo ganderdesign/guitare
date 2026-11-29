@@ -251,6 +251,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .duobot{margin-top:14px}
 .wholists button.on{background:#f2efe9;color:#1a1918;border-color:#f2efe9}
 .emptyc{grid-column:1/-1;border:1.5px dashed rgba(242,239,233,.3);border-radius:3px;padding:22px;color:#f2efe9;display:flex;flex-direction:column;gap:4px}.emptyc b{font-size:18px}.emptyc span{font-size:14px;opacity:.65}.mysec{margin-top:34px;padding-top:22px;border-top:1.5px solid rgba(242,239,233,.18)}
+#meBtn .dotg{margin:0 6px 1px 0}.wholists .dotg.off{background:rgba(242,239,233,.25);border:0}.wholists .dotg.is{background:#4cd37a}
 </style>
 </head>
 <body>
@@ -874,7 +875,7 @@ async function signIn(name){if(!sb){$("nmMsg").textContent="Connexion impossible
   catch(e){$("nmGo").disabled=false;$("nmMsg").textContent="La connexion a échoué. Vérifie ta connexion internet et réessaie."}}
 // ---------- groupes ----------
 const invTxt=g=>`Rejoins le groupe « ${g.name} » sur Setlists : nos listes de morceaux avec vidéo, grille et métronome. ${APPURL}#join-${g.invite}`;
-function meUI(){const b=$("meBtn");if(!b)return;b.hidden=!MYNAME;b.textContent=MYNAME?"● "+MYNAME:""}
+function meUI(){const b=$("meBtn");if(!b)return;b.hidden=!MYNAME;b.innerHTML=MYNAME?`<i class="dotg${ME?"":" off"}"></i>${esc(MYNAME)}`:"";b.title=ME?"Connecté : les membres de tes groupes te voient en ligne":"Pas connecté"}
 function shareSheet(lid){const l=L.lists.find(x=>x.id===lid);if(!l)return;const gs=l.gids||[];
   sheet(`<h3 style="font-size:26px;text-transform:uppercase">Partager « ${esc(l.name)} »</h3>
   ${G.length?`<p class="lbl">Choisis le ou les groupes qui verront cette liste.</p><div class="chklist">${G.map(g=>`<label class="chk"><input type="checkbox" data-gchk="${esc(g.id)}" ${gs.includes(g.id)?"checked":""}> ${esc(g.name)} <small>· ${g.members.length} membre${g.members.length>1?"s":""}</small></label>`).join("")}</div>
