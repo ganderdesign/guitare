@@ -268,6 +268,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .mobsel{display:none}@media(max-width:640px){.mobsel{display:block;width:100%;height:40px;margin:6px 0 10px;padding:0 12px;border:1.5px solid rgba(242,239,233,.45);border-radius:3px;background:#1a1918;color:#f2efe9;font:600 15px "Inter Tight",sans-serif;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#f2efe9 50%),linear-gradient(135deg,#f2efe9 50%,transparent 50%);background-position:calc(100% - 18px) 17px,calc(100% - 13px) 17px;background-size:5px 5px;background-repeat:no-repeat}.chips.fil,.wholists{display:none!important}}
 .qrbox{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:center;margin:6px 0 10px}.qrbox .qrimg{grid-row:1/3;background:#fff;padding:6px;border-radius:3px}.qrbox .qrimg svg{width:100%;height:auto;display:block}.qrbox p{margin:0}@media(max-width:640px){.qrbox{display:none!important}}
 #qrCam{margin-top:10px}#qrCam video{width:100%;max-height:300px;object-fit:cover;border-radius:3px;background:#000}@media(min-width:900px){#qrScan{display:none}}
+.onlymob{display:none;margin:4px 0 8px}@media(max-width:640px){.onlymob{display:block}}
 </style>
 </head>
 <body>
@@ -948,7 +949,7 @@ async function joinGroup(code){$("joinGo").disabled=true;try{const {error}=await
 function meSheet(){setTimeout(async()=>{const c=await myCode();const e=$("myCode");if(e&&c){e.textContent=c;e.dataset.c=c;qrShow(APPURL+"#me-"+c)}},0);sheet(`<h3 style="font-size:26px;text-transform:uppercase">${esc(MYNAME)}</h3>
   <p class="lbl">Tes groupes</p><div class="chips" style="margin-bottom:14px">${G.length?G.map(g=>`<button data-grp="${esc(g.id)}">${esc(g.name)}</button>`).join(""):`<span class="lbl">Aucun pour l'instant.</span>`}<button id="newGrp">+ Créer un groupe</button></div>
   <button id="myProf" style="width:100%;margin-bottom:14px">Voir mes playlists, comme les autres les voient</button>${ME&&ME.id===ADMIN?`<button id="statsBtn" class="pri" style="width:100%;margin-bottom:14px">Statistiques d'usage</button>`:""}
-  <p class="lbl">Tes autres appareils</p><p style="margin:4px 0 8px">Pour retrouver tes listes et tes groupes sur un ordinateur, une tablette ou un autre navigateur, ouvre ce lien dessus, ou entre ton code à la connexion.</p><div class="qrbox" id="qrBox" hidden></div><div class="codebox"><b id="myCode">······</b><button id="cpLink">Copier le lien</button><button id="waLink">Envoyer par WhatsApp</button></div>
+  <p class="lbl">Tes autres appareils</p><p style="margin:4px 0 8px">Pour retrouver tes listes et tes groupes sur un ordinateur, une tablette ou un autre navigateur, ouvre ce lien dessus, ou entre ton code à la connexion.</p><div class="qrbox" id="qrBox" hidden></div><p class="onlymob"><b>Pour ton ordinateur :</b> ouvre l'appli dessus, tape ton prénom, puis ce code. Un ordinateur ne peut pas scanner de QR code, le code est fait pour ça.</p><div class="codebox"><b id="myCode">······</b><button id="cpLink">Copier le lien</button><button id="waLink">Envoyer par WhatsApp</button></div>
   <p class="lbl" style="margin-top:14px">Changer de prénom</p><input class="in" id="meIn" maxlength="40" value="${esc(MYNAME)}" aria-label="Prénom"><button class="pri" id="meGo" style="width:100%;margin-top:8px">Enregistrer</button>`)}
 async function renameMe(n){if(!n)return;MYNAME=n;try{localStorage.setItem("setlists_nom",n)}catch(e){}try{await sb.from("profiles").upsert({id:ME.id,name:n})}catch(e){}meUI();closeSheet();pushAll();route()}
 // ---------- fiches complétées automatiquement (vidéo, tuto, tempo) ----------
@@ -1283,7 +1284,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const takeR=r&&(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.prof||PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795964575";
+const APPVER="1795964591";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkVer()});
 // ---------- scanner un QR code pour relier l'appareil ----------
