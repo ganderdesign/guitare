@@ -148,11 +148,16 @@ textarea.in{min-height:110px}
 .hello{margin:22px 0 -6px;font:600 15px "Inter Tight";color:#f2efe9;opacity:.8;letter-spacing:.02em;text-transform:uppercase}.subtitle{margin:18px 0 0;font:600 13px "Inter Tight";letter-spacing:.08em;text-transform:uppercase;color:#c9d2df}
 .uglink{display:inline-block;margin-top:12px;font:600 15px "Inter Tight";color:var(--ink);text-underline-offset:4px}.tutobox{position:relative;aspect-ratio:16/9;margin-top:10px}.tutobox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:3px}
 .sendgrp{margin-top:12px;display:grid;gap:8px}.chipa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font:600 15px "Inter Tight"}.chipa:hover{background:var(--ink);color:#fff}
+.hdrbtns{display:flex;gap:8px}.back.light{color:#f2efe9;border-color:rgba(242,239,233,.5)}.back.light:hover{background:#f2efe9;color:var(--ink)}
+.grpbtn{all:unset;display:block;cursor:pointer;margin:22px 0 0;font:700 22px "Inter Tight";text-transform:uppercase;letter-spacing:-.01em;color:#f2efe9}.grpbtn span{font:600 13px "Inter Tight";letter-spacing:.06em;color:var(--lime)}.grpbtn:hover span{text-decoration:underline}
+.grpline{margin-top:14px}.chklist{display:grid;gap:6px}.chk{display:flex;gap:10px;align-items:center;font-weight:600;padding:10px 12px;border:1.5px solid rgba(26,25,24,.2);border-radius:3px}.chk input{width:22px;height:22px}.chk small{font-weight:400;opacity:.7}
+.mchip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:3px;background:var(--ink);color:#fff;font:600 14px "Inter Tight"}
+.gtr,.day{min-height:0!important;padding:14px 16px 14px 20px!important;max-height:150px}.gtr h2,.day h2{font-size:clamp(22px,3.2vw,34px)!important;margin:2px 0 4px!important}.gtr p,.day p{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gtr .gacts{margin-top:8px}.gtr .gbtn{min-height:34px;font-size:13px;padding:0 10px}.day .go2{margin-top:4px}.gtr>button,.day>button{width:40px;min-height:40px;font-size:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="playcol"><span class="play">Let's play?</span><button class="back" id="backBtn" hidden>← Retour</button></span></div></div></header>
+<header class="b blue top"><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="playcol"><span class="play">Let's play!</span><span class="hdrbtns"><button class="back" id="backBtn" hidden>← Retour</button><button class="back" id="meBtn" hidden></button></span></span></div></div></header>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
@@ -409,7 +414,8 @@ const saveL=()=>{saveLocal();clearTimeout(pushT);pushT=setTimeout(pushAll,700)};
 function subOff(){$("backBtn").hidden=true;document.body.classList.remove("sub")}
 function subOn(){const b=$("backBtn");b.hidden=false;document.body.classList.add("sub");setTimeout(()=>{const t=b.dataset.to;const l=t&&t!=="home"&&t!=="all"?findList(t):null;b.textContent="← "+(t==="all"?"Tous les morceaux":l?l.name:"Accueil")},0)}
 const allLists=()=>{const taken=new Set([...R.lists,...L.lists].map(l=>l.src).filter(Boolean));return [...D.lists.filter(l=>!taken.has(l.id)).map(l=>({...l,ro:1,grp:1,songs:(L.over||{})[l.id]||l.songs})),...R.lists,...L.lists]};
-const editable=id=>{const o=L.lists.find(x=>x.id===id);if(o)return o;const g=D.lists.find(x=>x.id===id);if(!g)return null;L.over=L.over||{};if(!L.over[id])L.over[id]=[...g.songs];return {id,songs:L.over[id]}};
+const canEdit=l=>!l.by||!!l.collab;
+const editable=id=>{const o=L.lists.find(x=>x.id===id);if(o)return o;const r=R.lists.find(x=>x.id===id&&x.collab);if(r){r.dirty=1;return r}const g=D.lists.find(x=>x.id===id);if(!g)return null;L.over=L.over||{};if(!L.over[id])L.over[id]=[...g.songs];return {id,songs:L.over[id]}};
 const findList=id=>allLists().find(x=>x.id===id);
 const libKey=(a,t)=>(String(a)+"|"+String(t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9|]/g,"");
 let LIB=null;const libFor=s=>{if(!LIB){LIB={};for(const x of (D.library||[]))LIB[libKey(x.a,x.t)]=x}return LIB[libKey(s.a,s.t)]};
@@ -423,12 +429,13 @@ let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
 const PL={spotify:"Spotify",deezer:"Deezer",apple:"Apple Music",ytm:"YouTube Music",youtube:"YouTube"};
 let yearF="";
 const APPURL="https://ganderdesign.github.io/guitare/";const shareTxt=l=>`${l.name} : ${l.songs.length} morceaux à travailler. Les fiches (vidéo, grille, métronome) sont ici : ${APPURL}#g-${l.rid}`;
-const visLbl=l=>l.grp?"Partagée · groupe":l.by?"Partagée par "+esc(l.by):l.pub?"Partagée par moi":"Privée · moi seul";
+let G=[];const gName=id=>(G.find(g=>g.id===id)||{}).name||"groupe";const shared=l=>!!(l.gids&&l.gids.length);
+const visLbl=l=>l.grp?"Liste du groupe · pas encore en ligne":l.by?"Par "+esc(l.by)+(l.collab?" · modifiable par tous":""):shared(l)?"Partagée · "+l.gids.map(gName).map(esc).join(", ")+(l.collab?" · modifiable par tous":""):"Perso · moi seul";
 function home(){subOff();const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF)).sort((x,y)=>(y.year||0)-(x.year||0));const nAll=Object.keys({...D.songs,...L.songs}).length;
   V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div>${MYNAME?`<p class="hello">Bonjour ${esc(MYNAME)}</p>`:""}<h2 class="sectitle">Vos setlists</h2><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
-  ${(()=>{const sh=shown.filter(l=>l.ro||l.pub),mine=shown.filter(l=>!l.ro&&!l.pub);const card=(l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker vis">${l.ro||l.pub?ICO.group:ICO.lock}${visLbl(l)}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol>${l.songs.length>4?`<span class="more">+${l.songs.length-4} autre${l.songs.length-4>1?"s":""}</span>`:""}<span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`;
-    return `<h3 class="subtitle">Partagées avec le groupe</h3><div class="grid2">${sh.length?sh.map(card).join(""):`<p class="lbl" style="color:#c9d2df">Aucune liste partagée pour l'instant.</p>`}</div><h3 class="subtitle">Mes listes</h3><div class="grid2">${mine.map((l,i)=>card(l,i+sh.length)).join("")}`})()}
+  ${(()=>{const mine=shown.filter(l=>!l.by&&!shared(l));let ci=0;const card=(l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker vis">${l.ro||l.pub?ICO.group:ICO.lock}${visLbl(l)}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol>${l.songs.length>4?`<span class="more">+${l.songs.length-4} autre${l.songs.length-4>1?"s":""}</span>`:""}<span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`;
+    return G.map(g=>{const gl=shown.filter(l=>(l.gids||[]).includes(g.id));return `<button class="subtitle grpbtn" data-grp="${esc(g.id)}">${esc(g.name)} <span>· ${g.members.length} membre${g.members.length>1?"s":""} · inviter ›</span></button><div class="grid2">${gl.length?gl.map(l=>card(l,ci++)).join(""):`<p class="lbl" style="color:#c9d2df;margin:8px 0">Aucune liste partagée dans ce groupe.</p>`}</div>`}).join("")+`<div class="grpline">${ME?`<button class="back light" id="newGrp">+ Créer un groupe</button>`:""}</div><h3 class="subtitle">Mes listes</h3><div class="grid2">${mine.map(l=>card(l,ci++)).join("")}`})()}
 <button class="card sage" data-all="1"><span class="kicker">Répertoire · recherche et filtres</span><h2>Tous les morceaux</h2><span class="bignum"><b>${String(nAll).padStart(2,"0")}</b>morceaux</span></button>
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
   <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button><button class="card newcard" id="suggBtn"><span class="plus">✦</span><h2>Suggestions selon vos goûts</h2><span class="lbl" style="color:#c9d2df">Styles, époque : 10 idées à la fois</span></button></div><section class="b sand conn"><span class="kicker">Vous avez une plateforme ?</span><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section>`}
@@ -449,10 +456,10 @@ function drawAll(){const S={...D.songs,...L.songs};const norm=x=>String(x||"").t
   $("allRows").innerHTML=E.length?E.map(([id,s],i)=>`<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(id)}" data-from="all"><span class="num">${esc((s.t||"?")[0])}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${(s.y||[]).length?" · "+esc(s.y.join(", ")):""}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</span></span><span class="go">›</span></button></div>`).join(""):`<section class="b mint"><p style="margin:0">Aucun morceau ne correspond.</p></section>`}
 function list(id){const l=findList(id);if(!l)return home();subOn();$("backBtn").dataset.to="";
   V.innerHTML=`<section class="b blue title" style="--tab:20%"><h2>${esc(l.name)}</h2><p>${visLbl(l)}${l.year?" · "+esc(l.year):""} · ${l.songs.length} morceau${l.songs.length>1?"x":""}</p>
-    <div class="acts">${l.by?"":`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button>`}${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>${l.grp?`<button data-adopt="${esc(l.id)}">${ICO.group} Partager en ligne avec le groupe</button>`:""}`:`<button data-pub="${esc(l.id)}" class="vistog${l.pub?"":" pri"}">${l.pub?ICO.lock+" Ne plus partager":ICO.group+" Partager avec le groupe"}</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div>
-    ${(l.pub||l.by)&&l.rid?`<div class="sendgrp"><p class="lbl" style="margin:0">${l.by?"Partagée par "+esc(l.by)+".":"Visible par tout le groupe. Toi seul peux la modifier."} Prévenir les copains :</p><div class="chips"><a class="chipa" href="https://wa.me/?text=${encodeURIComponent(shareTxt(l))}" target="_blank" rel="noopener">WhatsApp</a><a class="chipa" href="mailto:?subject=${encodeURIComponent("Setlist · "+l.name)}&body=${encodeURIComponent(shareTxt(l))}">Mail</a><button data-cplink="${esc(l.rid)}">Copier le lien</button></div></div>`:l.pub?`<p class="lbl" style="margin:10px 0 0">Mise en ligne en cours…</p>`:""}${l.grp?`<p class="lbl" style="margin:10px 0 0">Tes changements sur cette liste restent sur ton appareil tant qu'elle n'est pas partagée en ligne.</p>`:""}</section>`+
-  (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${l.by?"":`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
-  (l.by?"":`<button class="song addrow" data-add="${esc(l.id)}"><span class="num">+</span><span class="t">Ajouter un nouveau morceau</span></button>`)+`<section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
+    <div class="acts">${canEdit(l)?`<button class="pri" data-add="${esc(l.id)}">+ Ajouter un morceau</button>`:""}${l.ro?`<button data-copy="${esc(l.id)}">Dupliquer dans mes listes</button>${l.grp?`<button data-adopt="${esc(l.id)}">${ICO.group} Mettre en ligne dans un groupe</button>`:""}`:`<button data-share="${esc(l.id)}" class="${shared(l)?"":"pri"}">${ICO.group} ${shared(l)?"Groupes : "+l.gids.map(gName).map(esc).join(", "):"Partager avec un groupe"}</button><button data-ren="${esc(l.id)}">Renommer</button><button data-del="${esc(l.id)}">Supprimer la liste</button>`}</div>
+    ${(shared(l)||l.by)&&l.rid?`<div class="sendgrp"><p class="lbl" style="margin:0">${l.by?(l.collab?"Tout le groupe peut la modifier.":"Seul "+esc(l.by)+" peut la modifier. Duplique-la pour faire ta version."):l.collab?"Tout le groupe peut la modifier.":"Visible par les membres du groupe. Toi seul peux la modifier."} Prévenir les copains :</p><div class="chips"><a class="chipa" href="https://wa.me/?text=${encodeURIComponent(shareTxt(l))}" target="_blank" rel="noopener">WhatsApp</a><a class="chipa" href="mailto:?subject=${encodeURIComponent("Setlist · "+l.name)}&body=${encodeURIComponent(shareTxt(l))}">Mail</a><button data-cplink="${esc(l.rid)}">Copier le lien</button></div></div>`:shared(l)?`<p class="lbl" style="margin:10px 0 0">Mise en ligne en cours…</p>`:""}${l.grp?`<p class="lbl" style="margin:10px 0 0">Tes changements sur cette liste restent sur ton appareil tant qu'elle n'est pas partagée en ligne.</p>`:""}</section>`+
+  (l.songs.length?l.songs.map((sid,i)=>{const s=SG(sid);if(!s)return"";return `<div class="song ${["mint","sage","pink","sand","lime","blue"][i%6]}"><button class="smain" data-s="${esc(sid)}" data-from="${esc(l.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><span class="t">${esc(s.t)}</span><br><span class="a">${esc(s.a)}${s.key?" · "+esc(s.key)+" · "+(s.capo?"capo "+s.capo:"sans capo"):" · à compléter"}</span></span><span class="go">›</span></button>${!canEdit(l)?"":`<span class="sctl"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-dn="${i}" aria-label="Descendre" ${i<l.songs.length-1?"":"disabled"}>↓</button><button data-rm="${i}" aria-label="Retirer de la liste">×</button></span>`}</div>`}).join(""):`<section class="b mint"><p style="margin:0">Liste vide. Ajoute ton premier morceau.</p></section>`)+
+  (!canEdit(l)?"":`<button class="song addrow" data-add="${esc(l.id)}"><span class="num">+</span><span class="t">Ajouter un nouveau morceau</span></button>`)+`<section class="b sand conn"><span class="kicker">Envoyer cette liste vers</span><div class="chips">${Object.entries(PL).map(([k,v])=>`<button data-plat="${k}" class="${plat===k?"on":""}">${v}</button>`).join("")}</div>
     ${plat==="spotify"?`<button class="pri" data-spexp="${esc(l.id)}">${SPT?"Envoyer vers Spotify":"Se connecter et envoyer"}</button>`:plat?`<button class="pri" data-export="${esc(l.id)}">Envoyer vers ${PL[plat]}</button>`:""}</section>`;
   V.dataset.list=l.id}
 function renSheet(id){const l=findList(id);sheet(`<h3 style="font-size:26px;text-transform:uppercase">Nom de la liste</h3><input class="in" id="lnT" value="${esc(l.name)}" aria-label="Nom de la liste"><button class="pri" id="lnGo" data-lid="${esc(id)}" style="width:100%;margin-top:8px">Enregistrer</button>${l.songs.length?"":`<div class="b pink" style="margin-top:16px"><h3 style="font-size:18px">Connectez-vous à votre plateforme</h3><p class="lbl">Pour récupérer vos morceaux préférés au lieu de tout saisir.</p><button id="impAny" style="width:100%;margin-top:8px">Récupérer mes morceaux</button></div>`}`)}
@@ -600,8 +607,17 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.add)addSheet(d.add);
   else if(d.ren)renSheet(d.ren);
   else if(d.cplink){navigator.clipboard&&navigator.clipboard.writeText(APPURL+"#g-"+d.cplink).then(()=>{b.textContent="Lien copié"},()=>{})}
-  else if(d.pub){const l=L.lists.find(x=>x.id===d.pub);if(l){if(!ME){nameSheet();return}l.pub=!l.pub;saveL();list(l.id)}}
-  else if(d.adopt){if(!ME){nameSheet();return}const g=findList(d.adopt);const n={id:"p-"+uid(),name:g.name,year:g.year,songs:[...g.songs],pub:true,src:g.id};L.lists.push(n);saveL();location.hash="l-"+n.id}
+  else if(d.share){if(!ME){nameSheet();return}shareSheet(d.share)}
+  else if(b.id==="shGo"){const l=L.lists.find(x=>x.id===b.dataset.lid);if(l){l.gids=[...document.querySelectorAll("[data-gchk]:checked")].map(x=>x.dataset.gchk);l.collab=$("shCol").checked;saveL();closeSheet();list(l.id)}}
+  else if(d.grp)grpSheet(d.grp);
+  else if(b.id==="newGrp"||b.id==="newGrp2")newGrpSheet(b.dataset.lid);
+  else if(b.id==="ngGo")createGroup($("ngIn").value.trim(),b.dataset.lid);
+  else if(b.id==="joinGo")joinGroup(b.dataset.code);
+  else if(d.leave)leaveGroup(d.leave);
+  else if(b.id==="meBtn")meSheet();
+  else if(b.id==="meGo")renameMe($("meIn").value.trim());
+  else if(d.cpinv){navigator.clipboard&&navigator.clipboard.writeText(APPURL+"#join-"+d.cpinv).then(()=>{b.textContent="Lien copié"},()=>{})}
+  else if(d.adopt){if(!ME){nameSheet();return}const g=findList(d.adopt);const n={id:"p-"+uid(),name:g.name,year:g.year,songs:[...g.songs],gids:[],src:g.id};L.lists.push(n);saveL();location.hash="l-"+n.id;setTimeout(()=>shareSheet(n.id),80)}
   else if(d.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : supprimer ?";return}const gone=L.lists.find(x=>x.id===d.del);L.lists=L.lists.filter(x=>x.id!==d.del);saveLocal();if(gone)delRemote(gone.rid);location.hash=""}
   else if(d.up!==undefined||d.dn!==undefined||d.rm!==undefined){const l=editable(V.dataset.list);if(!l)return;const k=+(d.up??d.dn??d.rm);
     if(d.rm!==undefined)l.songs.splice(k,1);else{const j=d.up!==undefined?k-1:k+1;[l.songs[k],l.songs[j]]=[l.songs[j],l.songs[k]]}saveL();list(l.id)}
@@ -633,7 +649,7 @@ document.addEventListener("change",e=>{if(e.target.id==="aFile"&&e.target.files[
 $("home").addEventListener("click",()=>location.hash="");
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 function route(){if(!location.hash.startsWith("#s-"))auReset();if($("intro"))$("intro").hidden=!!location.hash.slice(1);const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
-  if(h==="all")allView();else if(h==="sugg")suggView();else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("g-")){const l=allLists().find(x=>x.rid===h.slice(2));if(l)location.replace("#l-"+l.id);else home()}else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
+  if(h==="all")allView();else if(h==="sugg")suggView();else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("join-")){home();joinFlow(h.slice(5))}else if(h.startsWith("g-")){const l=allLists().find(x=>x.rid===h.slice(2));if(l)location.replace("#l-"+l.id);else home()}else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
 addEventListener("hashchange",route);
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("#audioBox"))e.preventDefault()});document.addEventListener("drop",e=>{const b=e.target.closest&&e.target.closest("#audioBox");if(b&&e.dataTransfer.files[0]){e.preventDefault();auLoad(e.dataTransfer.files[0],V.dataset.song)}});
 // ---------- compte par prénom et listes partagées (Supabase) ----------
@@ -642,20 +658,20 @@ let sb=null,ME=null,MYNAME="";const R={lists:[],songs:{}};
 try{MYNAME=localStorage.getItem("setlists_nom")||""}catch(e){}
 const songRef=id=>{const s=SG(id);return s?{k:libKey(s.a,s.t),a:s.a,t:s.t}:null};
 const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
-async function pushList(l){if(!sb||!ME)return;const row={name:l.name,year:l.year||null,is_public:!!l.pub,songs:l.songs.map(songRef).filter(Boolean),src:l.src||null,owner_name:MYNAME,updated_at:new Date().toISOString()};
+async function pushList(l){if(!sb||!ME)return;const row={name:l.name,year:l.year||null,songs:l.songs.map(songRef).filter(Boolean),src:l.src||null,owner_name:MYNAME,updated_at:new Date().toISOString()};if(Array.isArray(l.gids)){row.group_ids=l.gids;row.is_public=l.gids.length>0;row.collab=!!l.collab}
   if(l.rid){await sb.from("lists").update(row).eq("id",l.rid)}else{const {data}=await sb.from("lists").insert(row).select("id").single();if(data){l.rid=data.id;saveLocal();if(V.dataset.list===l.id&&location.hash==="#l-"+l.id)list(l.id)}}
   const rows=l.songs.map(SG).filter(Boolean).map(songRow);if(rows.length)await sb.from("songs").upsert(rows,{onConflict:"key",ignoreDuplicates:true})}
-async function pushAll(){if(!sb||!ME)return;for(const l of L.lists){try{await pushList(l)}catch(e){}}}
+async function pushAll(){if(!sb||!ME)return;for(const l of L.lists){try{await pushList(l)}catch(e){}}for(const r of R.lists.filter(x=>x.dirty)){r.dirty=0;try{await sb.from("lists").update({songs:r.songs.map(songRef).filter(Boolean),updated_at:new Date().toISOString()}).eq("id",r.rid);const rows=r.songs.map(SG).filter(Boolean).map(songRow);if(rows.length)await sb.from("songs").upsert(rows,{onConflict:"key",ignoreDuplicates:true})}catch(e){}}}
 async function pushSong(s){if(!sb||!ME||!s)return;try{await sb.from("songs").upsert(songRow(s),{onConflict:"key"})}catch(e){}}
 async function delRemote(rid){if(sb&&ME&&rid){try{await sb.from("lists").delete().eq("id",rid)}catch(e){}}}
 function logEv(kind,ref){if(sb&&ME)sb.from("events").insert({kind,ref:ref||null,name:MYNAME}).then(()=>{},()=>{})}
 const localIdFor=r=>{const d=dKey(r.k);if(d)return d;for(const [i,s] of Object.entries(L.songs))if(libKey(s.a,s.t)===r.k)return i;return "r:"+r.k};
-async function pull(){if(!sb||!ME)return;const {data,error}=await sb.from("lists").select("*").order("updated_at",{ascending:false});if(error||!data)return;
+async function pull(){if(!sb||!ME)return;try{const [{data:gs},{data:ms}]=await Promise.all([sb.from("groups").select("*").order("created_at"),sb.from("group_members").select("*").order("joined_at")]);G=(gs||[]).map(g=>({...g,members:(ms||[]).filter(m=>m.group_id===g.id)}))}catch(e){}const {data,error}=await sb.from("lists").select("*").order("updated_at",{ascending:false});if(error||!data)return;
   const keys=[...new Set(data.flatMap(l=>(l.songs||[]).map(s=>s.k)))];
   for(const l of data)for(const s of l.songs||[])if(!R.songs[s.k])R.songs[s.k]={t:s.t,a:s.a};
   if(keys.length){const {data:ss}=await sb.from("songs").select("key,a,t,data").in("key",keys);for(const s of ss||[])R.songs[s.key]={t:s.t,a:s.a,...(s.data||{})}}
-  for(const l of data.filter(x=>x.owner===ME.id))if(!L.lists.some(x=>x.rid===l.id))L.lists.push({id:"p-"+uid(),rid:l.id,name:l.name,year:l.year,pub:l.is_public,src:l.src,songs:(l.songs||[]).map(localIdFor)});
-  R.lists=data.filter(x=>x.owner!==ME.id).map(l=>({id:"r-"+l.id,rid:l.id,name:l.name,year:l.year,ro:1,src:l.src,by:l.owner_name||"quelqu'un",songs:(l.songs||[]).map(s=>"r:"+s.k)}));
+  for(const l of data.filter(x=>x.owner===ME.id)){const loc=L.lists.find(x=>x.rid===l.id);if(loc){if(!Array.isArray(loc.gids)){loc.gids=l.group_ids||[];loc.collab=l.collab}delete loc.pub}else L.lists.push({id:"p-"+uid(),rid:l.id,name:l.name,year:l.year,gids:l.group_ids||[],collab:l.collab,src:l.src,songs:(l.songs||[]).map(localIdFor)})}
+  R.lists=data.filter(x=>x.owner!==ME.id).map(l=>({id:"r-"+l.id,rid:l.id,name:l.name,year:l.year,ro:1,src:l.src,gids:l.group_ids||[],collab:l.collab,by:l.owner_name||"quelqu'un",songs:(l.songs||[]).map(s=>"r:"+s.k)}));
   saveLocal()}
 function nameSheet(){sheet(`<h3 style="font-size:26px;text-transform:uppercase">Bienvenue</h3><p>Entre ton prénom : il apparaîtra sur les listes que tu partages avec le groupe.</p>
   <input class="in" id="nmIn" maxlength="40" placeholder="Ton prénom" aria-label="Ton prénom" value="${esc(MYNAME)}"><button class="pri" id="nmGo" style="width:100%;margin-top:10px">C'est parti</button><p class="lbl" id="nmMsg"></p>`)}
@@ -664,10 +680,44 @@ async function signIn(name){if(!sb){$("nmMsg").textContent="Connexion impossible
   try{if(!ME){const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;ME=data.user}
     const {error:e2}=await sb.from("profiles").upsert({id:ME.id,name});if(e2)throw e2;
     MYNAME=name;try{localStorage.setItem("setlists_nom",name)}catch(e){}
-    await pushAll();await pull();logEv("open");closeSheet();route()}
+    await pushAll();await pull();logEv("open");closeSheet();meUI();route();let jc=null;try{jc=sessionStorage.getItem("setlists_join")}catch(e){}if(jc)joinFlow(jc)}
   catch(e){$("nmGo").disabled=false;$("nmMsg").textContent="La connexion a échoué. Vérifie ta connexion internet et réessaie."}}
+// ---------- groupes ----------
+const invTxt=g=>`Rejoins le groupe « ${g.name} » sur Setlists : nos listes de morceaux avec vidéo, grille et métronome. ${APPURL}#join-${g.invite}`;
+function meUI(){const b=$("meBtn");if(!b)return;b.hidden=!MYNAME;b.textContent=MYNAME?"● "+MYNAME:""}
+function shareSheet(lid){const l=L.lists.find(x=>x.id===lid);if(!l)return;const gs=l.gids||[];
+  sheet(`<h3 style="font-size:26px;text-transform:uppercase">Partager « ${esc(l.name)} »</h3>
+  ${G.length?`<p class="lbl">Choisis le ou les groupes qui verront cette liste.</p><div class="chklist">${G.map(g=>`<label class="chk"><input type="checkbox" data-gchk="${esc(g.id)}" ${gs.includes(g.id)?"checked":""}> ${esc(g.name)} <small>· ${g.members.length} membre${g.members.length>1?"s":""}</small></label>`).join("")}</div>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="shCol" ${l.collab?"checked":""}> Modifiable par tout le groupe <small>(sinon, toi seul la modifies)</small></label>
+  <button class="pri" id="shGo" data-lid="${esc(l.id)}" style="width:100%;margin-top:12px">Enregistrer</button>`:`<p>Tu n'es dans aucun groupe pour l'instant. Crée-en un, puis invite tes copains par WhatsApp.</p><input type="checkbox" id="shCol" hidden>`}
+  <button id="newGrp2" data-lid="${esc(l.id)}" style="width:100%;margin-top:8px">+ Créer un groupe</button>`)}
+function newGrpSheet(lid){sheet(`<h3 style="font-size:26px;text-transform:uppercase">Nouveau groupe</h3><p class="lbl">Par exemple : Pop Club, le duo du dimanche…</p>
+  <input class="in" id="ngIn" maxlength="60" placeholder="Nom du groupe" aria-label="Nom du groupe"><button class="pri" id="ngGo" data-lid="${esc(lid||"")}" style="width:100%;margin-top:10px">Créer le groupe</button><p class="lbl" id="ngMsg"></p>`)}
+async function createGroup(name,lid){if(!name){$("ngIn").focus();return}$("ngGo").disabled=true;
+  try{const {data,error}=await sb.from("groups").insert({name}).select("*").single();if(error)throw error;
+    const {error:e2}=await sb.from("group_members").insert({group_id:data.id,name:MYNAME});if(e2)throw e2;
+    await pull();if(lid){const l=L.lists.find(x=>x.id===lid);if(l){l.gids=[...(l.gids||[]),data.id];saveL()}}grpSheet(data.id);route()}
+  catch(e){$("ngGo").disabled=false;$("ngMsg").textContent="Le groupe n'a pas pu être créé. Réessaie."}}
+function grpSheet(gid){const g=G.find(x=>x.id===gid);if(!g)return;const mine=g.owner===ME?.id;
+  sheet(`<h3 style="font-size:26px;text-transform:uppercase">${esc(g.name)}</h3>
+  <p class="lbl">${g.members.length} membre${g.members.length>1?"s":""}</p><div class="chips" style="margin-bottom:14px">${g.members.map(m=>`<span class="mchip">${esc(m.name||"?")}${m.user_id===g.owner?" · créateur":""}</span>`).join("")}</div>
+  <h3 style="font-size:18px">Inviter des copains</h3><p class="lbl">Envoie ce lien dans votre groupe WhatsApp : en cliquant, chacun entre son prénom et rejoint « ${esc(g.name)} ».</p>
+  <div class="chips"><a class="chipa" href="https://wa.me/?text=${encodeURIComponent(invTxt(g))}" target="_blank" rel="noopener">WhatsApp</a><a class="chipa" href="mailto:?subject=${encodeURIComponent("Rejoins "+g.name+" sur Setlists")}&body=${encodeURIComponent(invTxt(g))}">Mail</a><button data-cpinv="${esc(g.invite)}">Copier le lien</button></div>
+  ${mine?"":`<button data-leave="${esc(g.id)}" style="width:100%;margin-top:16px">Quitter le groupe</button>`}`)}
+async function leaveGroup(gid){const b=document.querySelector(`[data-leave="${gid}"]`);if(b&&b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : quitter le groupe ?";return}
+  try{await sb.from("group_members").delete().eq("group_id",gid).eq("user_id",ME.id)}catch(e){}R.lists=[];await pull();closeSheet();route()}
+async function joinFlow(code){try{sessionStorage.setItem("setlists_join",code)}catch(e){}if(!sb||!ME||!MYNAME){nameSheet();return}
+  let info=null;try{const {data}=await sb.rpc("group_preview",{code});info=(data||[])[0]}catch(e){}
+  if(!info){sheet(`<h3 style="font-size:24px">Invitation introuvable</h3><p>Ce lien ne correspond à aucun groupe. Demande un nouveau lien à la personne qui t'a invité.</p>`);return}
+  if(G.some(g=>g.invite===code)){try{sessionStorage.removeItem("setlists_join")}catch(e){}location.replace("#");return}
+  sheet(`<h3 style="font-size:26px;text-transform:uppercase">Rejoindre « ${esc(info.name)} »</h3><p>${info.members} membre${info.members>1?"s":""}. Tu verras les listes partagées dans ce groupe.</p><button class="pri" id="joinGo" data-code="${esc(code)}" style="width:100%">Rejoindre le groupe</button><p class="lbl" id="jMsg"></p>`)}
+async function joinGroup(code){$("joinGo").disabled=true;try{const {error}=await sb.rpc("join_group",{code,who:MYNAME});if(error)throw error;try{sessionStorage.removeItem("setlists_join")}catch(e){}await pull();closeSheet();location.replace("#");route()}catch(e){$("joinGo").disabled=false;$("jMsg").textContent="Impossible de rejoindre le groupe. Réessaie."}}
+function meSheet(){sheet(`<h3 style="font-size:26px;text-transform:uppercase">${esc(MYNAME)}</h3>
+  <p class="lbl">Tes groupes</p><div class="chips" style="margin-bottom:14px">${G.length?G.map(g=>`<button data-grp="${esc(g.id)}">${esc(g.name)}</button>`).join(""):`<span class="lbl">Aucun pour l'instant.</span>`}<button id="newGrp">+ Créer un groupe</button></div>
+  <p class="lbl">Changer de prénom</p><input class="in" id="meIn" maxlength="40" value="${esc(MYNAME)}" aria-label="Prénom"><button class="pri" id="meGo" style="width:100%;margin-top:8px">Enregistrer</button>`)}
+async function renameMe(n){if(!n)return;MYNAME=n;try{localStorage.setItem("setlists_nom",n)}catch(e){}try{await sb.from("profiles").upsert({id:ME.id,name:n})}catch(e){}meUI();closeSheet();pushAll();route()}
 async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_URL,SB_KEY);try{const {data}=await sb.auth.getSession();ME=data.session?.user||null}catch(e){}
-  if(ME&&MYNAME){await pull();logEv("open");route();pushAll()}else nameSheet()}
+  if(ME&&MYNAME){await pull();logEv("open");meUI();route();pushAll()}else nameSheet()}
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 }
 </script>
