@@ -762,7 +762,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.copy){const g=findList(d.copy);const n={id:"p-"+uid(),name:g.name+" (ma copie)",songs:[...g.songs]};L.lists.push(n);saveL();location.hash="l-"+n.id}
   else if(d.add)addSheet(d.add);
   else if(d.ren)renSheet(d.ren);
-  else if(d.cplink){navigator.clipboard&&navigator.clipboard.writeText(APPURL+"#g-"+d.cplink).then(()=>{b.textContent="Lien copié"},()=>{})}
+  else if(d.cplink){navigator.clipboard&&navigator.clipboard.writeText(APPURL+"#g-"+d.cplink).then(()=>{if(b.classList.contains("ico")){const o=b.innerHTML;b.innerHTML="✓";b.title="Lien copié";setTimeout(()=>{b.innerHTML=o;b.title="Copier le lien"},1800)}else b.textContent="Lien copié"},()=>{})}
   else if(d.share){if(!ME){nameSheet();return}shareSheet(d.share)}
   else if(b.id==="shGo"){const l=L.lists.find(x=>x.id===b.dataset.lid);if(l){l.gids=[...document.querySelectorAll("[data-gchk]:checked")].map(x=>x.dataset.gchk);l.collab=$("shCol").checked;saveL();closeSheet();list(l.id)}}
   else if(d.grp)grpSheet(d.grp);
@@ -830,7 +830,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="nmHas"){$("nmCode").hidden=false;b.hidden=true;$("nmC").focus()}
   else if(b.id==="cpLink"||b.id==="waLink"){const c=$("myCode")?.dataset.c;if(!c)return;const u=APPURL+"#me-"+c;if(b.id==="waLink")window.open("https://wa.me/?text="+encodeURIComponent("Mon lien Setlists pour cet appareil : "+u),"_blank");else{try{navigator.clipboard.writeText(u);b.textContent="Lien copié"}catch(e){}}}
   else if(b.id==="meGo")renameMe($("meIn").value.trim());
-  else if(d.cpinv){navigator.clipboard&&navigator.clipboard.writeText(APPURL+"#join-"+d.cpinv).then(()=>{b.textContent="Lien copié"},()=>{})}
+  else if(d.cpinv){navigator.clipboard&&navigator.clipboard.writeText(APPURL+"#join-"+d.cpinv).then(()=>{if(b.classList.contains("ico")){const o=b.innerHTML;b.innerHTML="✓";b.title="Lien copié";setTimeout(()=>{b.innerHTML=o;b.title="Copier le lien"},1800)}else b.textContent="Lien copié"},()=>{})}
   else if(d.adopt){if(!ME){nameSheet();return}const g=findList(d.adopt);const n={id:"p-"+uid(),name:g.name,year:g.year,songs:[...g.songs],gids:[],src:g.id};L.lists.push(n);saveL();location.hash="l-"+n.id;setTimeout(()=>shareSheet(n.id),80)}
   else if(d.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : supprimer ?";return}const gone=L.lists.find(x=>x.id===d.del);L.lists=L.lists.filter(x=>x.id!==d.del);saveLocal();if(gone)delRemote(gone.rid);location.hash=""}
   else if(d.up!==undefined||d.dn!==undefined||d.rm!==undefined){const l=editable(V.dataset.list);if(!l)return;const k=+(d.up??d.dn??d.rm);
@@ -1285,7 +1285,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.prof||PR.co);const takeR=r&&(r.prof||r.co)&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.prof||PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795964730";
+const APPVER="1795964802";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
