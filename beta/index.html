@@ -334,6 +334,7 @@ header.top.blue{background:transparent!important}header.top>.brand::before{displ
 .actrow{grid-template-columns:1fr 1fr!important}.actrow button{font-size:13px!important;padding:0 10px!important;min-height:44px}
 }
 .prat .lbl{display:none!important}.prat.pink p{color:rgba(242,239,233,.8)}
+.tunt{flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px}.tunt .tuntx{min-width:0}.tunt .tunnotes{margin:2px 0 0!important}.tunt .pri{margin:0!important;align-self:center!important;flex:none}
 </style>
 </head>
 <body>
@@ -1319,7 +1320,7 @@ const TUNS=[["Standard","E2 A2 D3 G3 B3 E4"],["Drop D","D2 A2 D3 G3 B3 E4"],["De
 const midiOf=n=>{const m=n.match(/^([A-G]#?)(\d)$/);return NN.indexOf(m[1])+12*(+m[2]+1)};
 const nFR=m=>NFR[NN[m%12]].replace("#","♯");
 let TU={t:0,lock:null,on:false,st:null,an:null,raf:0,hist:[]};try{TU.t=+localStorage.getItem("setlists_tun")||0}catch(e){}
-function tunerTile(){const [n,s]=TUNS[TU.t];return `<section class="b sage tunt"><span class="kicker">Accordeur</span><h3>${esc(n)}</h3><p class="tunnotes">${s.split(" ").map(x=>nFR(midiOf(x))).join(" · ")}</p><button class="pri" data-tuner="1">🎙 Accorder ma guitare</button></section>`}
+function tunerTile(){const [n,s]=TUNS[TU.t];return `<section class="b sage tunt"><div class="tuntx"><span class="kicker">Accordeur</span><h3>${esc(n)}</h3><p class="tunnotes">${s.split(" ").map(x=>nFR(midiOf(x))).join(" · ")}</p></div><button class="pri" data-tuner="1">🎙 Accorder</button></section>`}
 function tunerView(){subOn();$("backBtn").dataset.to="home";const [n,s]=TUNS[TU.t];const strs=s.split(" ").map(midiOf);
   V.innerHTML=`<section class="b lhero title tunhero"><div class="lhtop"><h2>Accordeur</h2><p>${esc(n)}</p></div>
    <div class="chips tunsel">${TUNS.map(([l],i)=>`<button data-tun="${i}" class="${i===TU.t?"on":""}">${esc(l)}</button>`).join("")}</div>
@@ -1351,7 +1352,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795975408";
+const APPVER="1795975495";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
