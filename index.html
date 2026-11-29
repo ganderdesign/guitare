@@ -85,6 +85,8 @@ select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:3px;
 header.top.blue{background:radial-gradient(120% 140% at 70% 135%,rgba(255,122,36,.85) 0%,rgba(255,150,80,.45) 30%,rgba(242,239,233,0) 62%),#f2efe9}.top .kicker{font-size:15px}
 .card h2{font-size:clamp(26px,3.6vw,34px);text-transform:uppercase;margin-top:4px}
 .card ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+.more{display:block;margin:4px 0 0 20px;font:600 14px "Inter Tight"}
+.vis{display:flex;align-items:center;gap:6px}
 .bignum{margin-top:auto;align-self:flex-end;text-align:right;font:500 13px "Inter Tight";text-transform:uppercase}
 .bignum b{display:block;font:400 clamp(72px,9vw,104px)/.82 "Inter Tight";letter-spacing:-.06em}
 .newcard{justify-content:center}
@@ -388,7 +390,7 @@ function chordSVG(ch){const s=shapeOf(ch);if(!s)return `<div class="cd"><b>${esc
 
 // ---------- vues ----------
 const COL=["pink","sage","lime","mint","sand","blue"];
-const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
+const ICO={group:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.6c3.3-.6 6.5 1.7 6.5 5.4"/></svg>',lock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
  pause:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
  note:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
  grid:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M14 4v16"/></svg>',
@@ -408,7 +410,7 @@ function home(){$("backBtn").hidden=true;const A=allLists();const years=[...new 
   const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF)).sort((x,y)=>(y.year||0)-(x.year||0));const nAll=Object.keys({...D.songs,...L.songs}).length;
   V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div><h2 class="sectitle">Vos setlists</h2><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
   <div class="grid2">
-  ${shown.map((l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker">${l.ro?"Liste du groupe":"Ma liste"}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol><span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`).join("")}
+  ${shown.map((l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker vis">${l.ro?ICO.group:ICO.lock}${l.ro?"Partagée · groupe":"Perso"}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol>${l.songs.length>4?`<span class="more">+${l.songs.length-4} autre${l.songs.length-4>1?"s":""}</span>`:""}<span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`).join("")}
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
   <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button><button class="card newcard" id="suggBtn"><span class="plus">✦</span><h2>Suggestions selon vos goûts</h2><span class="lbl" style="color:#c9d2df">Styles, époque : 10 idées à la fois</span></button><button class="card sage" data-all="1"><span class="kicker">Répertoire · recherche et filtres</span><h2>Tous les morceaux</h2><span class="bignum"><b>${String(nAll).padStart(2,"0")}</b>morceaux</span></button></div><section class="b sand conn"><span class="kicker">Vous avez une plateforme ?</span><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section>`}
 let F={q:"",style:"",artist:"",year:"",list:"",sort:"t"};
