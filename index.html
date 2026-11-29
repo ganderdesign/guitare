@@ -374,6 +374,7 @@ svg.fret{--pc1:#b8860b;--pc2:#2f6f9f;--pc3:#6a4fa3;--pc4:#2e7d32;--pc5:#c0502e}
 .pwin rect{stroke-width:1.2}.pwin.pw1 rect{fill:rgba(242,193,78,.28);stroke:rgba(184,134,11,.5)}.pwin.pw2 rect{fill:rgba(127,179,213,.28);stroke:rgba(47,111,159,.5)}.pwin.pw3 rect{fill:rgba(179,157,219,.28);stroke:rgba(106,79,163,.5)}.pwin.pw4 rect{fill:rgba(129,199,132,.28);stroke:rgba(46,125,50,.5)}.pwin.pw5 rect{fill:rgba(255,171,145,.3);stroke:rgba(192,80,46,.5)}
 .pwin.cur rect{fill:rgba(245,137,156,.45)!important;stroke:#f5899c!important;stroke-width:2}
 .sckey{margin-right:4px!important}.sckey select{-webkit-appearance:none;appearance:none;width:auto;min-width:0;padding:0 18px 0 8px!important;font-size:14px!important;min-height:34px!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%231a1918'/%3E%3C/svg%3E") no-repeat right 6px center!important}
+.nt.dim{opacity:.2}.fret.sel{min-width:780px}.fret.full{max-height:none!important}
 </style>
 </head>
 <body>
@@ -1143,14 +1144,14 @@ const isPenta=ty=>ty.startsWith("penta")||ty==="blues";
 // fenêtre (cases) de la position p, pour toutes les gammes
 function posWin(ty,key,p){const rt=NN.indexOf(key);const maj=ty==="pentaMaj"||ty==="major";const base=((maj?rt-3:rt)-4+24)%12||12;let [a,b]=BOX[(p-1)%5];if(!isPenta(ty))a-=1;let lo=base+a,hi=base+b;if(lo>12){lo-=12;hi-=12}if(hi>NECK){lo-=12;hi-=12}if(lo<0){lo+=12;hi+=12}return [Math.max(0,lo),hi]}
 function neckNotes(ty,key,lo,hi){const rt=NN.indexOf(key);const iv=SC[ty].iv.map(x=>(rt+x)%12);const out=[];OPS.forEach((o,s)=>{for(let f=lo;f<=hi;f++){const pc=(o+f)%12;if(iv.includes(pc))out.push({s,f,m:o+f,root:pc===rt})}});return out}
-function neckSVG(ty,key,view){const full=view==="all";const [lo,hi]=full?[0,NECK]:posWin(ty,key,view);const notes=neckNotes(ty,key,lo,hi);const n=hi-lo+(lo===0?0:1),W=full?40:50,H=26,x0=34,y0=30;const w=x0+n*W+12,h=y0+5*H+30;const fx=f=>lo===0?(f===0?x0-12:x0+(f-.5)*W):x0+(f-lo+.5)*W;
-  let g=`<svg viewBox="0 0 ${w} ${h}" class="fret${full?" full":""}" role="img" aria-label="${SC[ty].n} de ${NFR[key]}${full?", tout le manche":", position "+view}">`;
-  if(full)for(let p=1;p<=5;p++){const [a,b]=posWin(ty,key,p);const x1=a===0?x0-24:x0+(a-1)*W,x2=x0+b*W;g+=`<g id="pw${p}" class="pwin pw${p}"><rect x="${x1}" y="${y0-6}" width="${x2-x1}" height="${5*H+12}" rx="4"/></g><text x="${(x1+x2)/2}" y="${y0-12}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--pc${p})">P${p}</text>`}
+function neckSVG(ty,key,view){const full=view==="all",sel=full?0:+view;const [lo,hi]=[0,NECK];const [wa,wb]=sel?posWin(ty,key,sel):[0,NECK];const notes=neckNotes(ty,key,lo,hi);const n=hi-lo+(lo===0?0:1),W=full?40:48,H=26,x0=34,y0=30;const w=x0+n*W+12,h=y0+5*H+30;const fx=f=>lo===0?(f===0?x0-12:x0+(f-.5)*W):x0+(f-lo+.5)*W;
+  let g=`<svg viewBox="0 0 ${w} ${h}" class="fret full${sel?" sel":""}" role="img" aria-label="${SC[ty].n} de ${NFR[key]}${full?", tout le manche":", position "+view}">`;
+  for(let p=1;p<=5;p++){if(sel&&p!==sel)continue;const [a,b]=posWin(ty,key,p);const x1=a===0?x0-24:x0+(a-1)*W,x2=x0+b*W;g+=`<g id="pw${p}" class="pwin pw${p}${sel?" cur":""}"><rect x="${x1}" y="${y0-6}" width="${x2-x1}" height="${5*H+12}" rx="4"/></g><text x="${(x1+x2)/2}" y="${y0-12}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--pc${p})">P${p}</text>`}
   const off=lo===0?0:lo-1;for(let i=0;i<=n;i++)g+=`<line x1="${x0+i*W}" y1="${y0}" x2="${x0+i*W}" y2="${y0+5*H}" stroke="#1a1918" stroke-width="${i===0&&lo===0?5:1.3}"/>`;
   ["Mi","Si","Sol","Ré","La","Mi"].forEach((l,i)=>{g+=`<line x1="${x0}" y1="${y0+i*H}" x2="${x0+n*W}" y2="${y0+i*H}" stroke="#1a1918" stroke-width="${1+i*.35}"/><text x="${x0-(lo===0?22:8)}" y="${y0+i*H+4}" font-size="11" text-anchor="end" fill="#1a1918">${l}</text>`});
   for(let i=1;i<=n;i++){const f=off+i;g+=`<text x="${x0+(i-.5)*W}" y="${y0+5*H+20}" font-size="11" text-anchor="middle" fill="#1a1918" font-weight="${[3,5,7,9,12,15,17].includes(f)?700:400}" opacity="${[3,5,7,9,12,15,17].includes(f)?.95:.5}">${f}</text>`}
   for(let f=Math.max(1,lo);f<=hi;f++){if([3,5,7,9,15,17,19,21].includes(f))g+=`<circle cx="${fx(f)}" cy="${y0+2.5*H}" r="5" fill="#1a1918" opacity=".18"/>`;else if(f===12||f===24)g+=`<circle cx="${fx(f)}" cy="${y0+1.5*H}" r="5" fill="#1a1918" opacity=".18"/><circle cx="${fx(f)}" cy="${y0+3.5*H}" r="5" fill="#1a1918" opacity=".18"/>`}
-  notes.forEach(p=>{const cx=fx(p.f),cy=y0+(5-p.s)*H;g+=`<g class="nt${p.root?" rt":""}" id="nt-${p.s}-${p.f}"><circle cx="${cx}" cy="${cy}" r="${full?10:11}"/><text x="${cx}" y="${cy+3.5}" font-size="${full?8.5:10}" text-anchor="middle" font-weight="700">${NFR[NN[p.m%12]].replace("#","♯")}</text></g>`});
+  notes.forEach(p=>{const cx=fx(p.f),cy=y0+(5-p.s)*H,dim=sel&&(p.f<wa||p.f>wb);g+=`<g class="nt${p.root?" rt":""}${dim?" dim":""}" id="nt-${p.s}-${p.f}"><circle cx="${cx}" cy="${cy}" r="${full?10:11}"/><text x="${cx}" y="${cy+3.5}" font-size="${full?8.5:9.5}" text-anchor="middle" font-weight="700">${NFR[NN[p.m%12]].replace("#","♯")}</text></g>`});
   return g+`</svg>`}
 // lecteur de gamme : un seul à la fois, vitesse = métronome, note jouée allumée
 let SCV={ty:"pentaMin",key:"A",view:1},SCP=null;
@@ -1159,7 +1160,7 @@ function scBlock(ty,key,pos){SCV={ty,key,view:SCV.ty===ty&&SCV.key===key&&SCV.vi
   <p class="lbl" style="margin:6px 0 8px">Cerclé de rose : ${NFR[key]}, la note de base. La note jouée s'allume en rose, sur chaque clic du métronome : joue avec elle.</p>
   <div class="r2"><button class="pri" id="scPlay">▶ Écouter la position</button><button id="scChain">▶ Enchaîner les 5 positions</button></div>
   <div class="volrow"><button id="scMute" aria-label="Couper le son de la gamme">${scVol()?"🔊":"🔇"}</button><input type="range" id="scVol" min="0" max="100" value="${Math.round(scVol()*100)}" aria-label="Volume de la gamme"><small>Volume de la gamme, le métronome garde le sien</small></div></section>`}
-function scRender(){const e=$("neck");if(!e)return;e.innerHTML=neckSVG(SCV.ty,SCV.key,SCV.view);document.querySelectorAll("[data-scv]").forEach(b=>b.classList.toggle("on",String(SCV.view)===b.dataset.scv));const pb=$("scPlay");if(pb)pb.textContent=SCP&&!SCP.chain?"■ Arrêter":(SCV.view==="all"?"▶ Écouter tout le manche":"▶ Écouter la position "+SCV.view);const cb=$("scChain");if(cb)cb.textContent=SCP&&SCP.chain?"■ Arrêter":"▶ Enchaîner les 5 positions"}
+function scRender(){const e=$("neck");if(!e)return;e.innerHTML=neckSVG(SCV.ty,SCV.key,SCV.view);requestAnimationFrame(()=>{const r=SCV.view!=="all"&&e.querySelector(".pwin.cur rect");if(r){const a=r.getBoundingClientRect(),b=e.getBoundingClientRect();e.scrollTo({left:e.scrollLeft+a.left-b.left-(b.width-a.width)/2,behavior:"smooth"})}else e.scrollTo({left:0})});document.querySelectorAll("[data-scv]").forEach(b=>b.classList.toggle("on",String(SCV.view)===b.dataset.scv));const pb=$("scPlay");if(pb)pb.textContent=SCP&&!SCP.chain?"■ Arrêter":(SCV.view==="all"?"▶ Écouter tout le manche":"▶ Écouter la position "+SCV.view);const cb=$("scChain");if(cb)cb.textContent=SCP&&SCP.chain?"■ Arrêter":"▶ Enchaîner les 5 positions"}
 function scSeq(p){const [lo,hi]=posWin(SCV.ty,SCV.key,p);const up=neckNotes(SCV.ty,SCV.key,lo,hi).sort((a,b)=>a.m-b.m||b.s-a.s);return [...up,...up.slice(0,-1).reverse()].map(x=>({...x,p}))}
 document.addEventListener("input",e=>{if(e.target.id!=="scVol")return;PR.scvol=e.target.value/100;if(SCG)SCG.gain.value=PR.scvol;const m=$("scMute");if(m)m.textContent=PR.scvol?"🔊":"🔇";clearTimeout(window.__sv);window.__sv=setTimeout(savePR,400)});
 let SCG=null;const scVol=()=>PR.scvol==null?.7:PR.scvol;
@@ -1397,7 +1398,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795987161";
+const APPVER="1795987250";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
