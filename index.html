@@ -776,6 +776,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.wzonly){WZ=null;wzOpen(+d.wzonly,1)}
   else if(WZ&&WZ.open&&(d.wz||d.door!==undefined||d.wzgo||d.addgo||d.addlist!==undefined))wzClick(b);
   else if(d.easy)easySheet();
+  else if(d.newinv){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : l'ancien lien ne marchera plus";return}const c=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,"0")).join("");sb.from("groups").update({invite:c}).eq("id",d.newinv).then(async({error})=>{if(error){b.textContent="Impossible, réessaie";return}await pull();grpSheet(d.newinv)})}
   else if(d.gf){const [g,u]=d.gf.split("|");GRPF[g]=u;home()}
   else if(d.user){closeSheet();location.hash="u-"+d.user+"~"+encodeURIComponent(d.uname)}
   else if(b.id==="statsBtn"){closeSheet();location.hash="stats"}
@@ -887,7 +888,7 @@ async function signIn(name){if(!sb){$("nmMsg").textContent="Connexion impossible
   catch(e){$("nmGo").disabled=false;$("nmMsg").textContent="La connexion a échoué. Vérifie ta connexion internet et réessaie."}}
 // ---------- groupes ----------
 const invTxt=g=>`Rejoins le groupe « ${g.name} » sur Setlists : nos listes de morceaux avec vidéo, grille et métronome. ${APPURL}#join-${g.invite}`;
-function meUI(){const b=$("meBtn");if(!b)return;b.hidden=!MYNAME;b.innerHTML=MYNAME?`<i class="dotg${ME?"":" off"}"></i>${esc(MYNAME)}`:"";b.title=ME?"Connecté : les membres de tes groupes te voient en ligne":"Pas connecté"}
+function meUI(){const b=$("meBtn");if(!b)return;b.hidden=!MYNAME;b.textContent=MYNAME||"";b.title=ME?"Connecté : les membres de tes groupes te voient en ligne":"Pas connecté"}
 function shareSheet(lid){const l=L.lists.find(x=>x.id===lid);if(!l)return;const gs=l.gids||[];
   sheet(`<h3 style="font-size:26px;text-transform:uppercase">Partager « ${esc(l.name)} »</h3>
   ${G.length?`<p class="lbl">Choisis le ou les groupes qui verront cette liste.</p><div class="chklist">${G.map(g=>`<label class="chk"><input type="checkbox" data-gchk="${esc(g.id)}" ${gs.includes(g.id)?"checked":""}> ${esc(g.name)} <small>· ${g.members.length} membre${g.members.length>1?"s":""}</small></label>`).join("")}</div>
@@ -913,8 +914,8 @@ function userView(uid,name){subOn();$("backBtn").dataset.to="home";const me=uid=
 function grpSheet(gid){const g=G.find(x=>x.id===gid);if(!g)return;const mine=g.owner===ME?.id;setTimeout(onlUI,0);
   sheet(`<h3 style="font-size:26px;text-transform:uppercase">${esc(g.name)}</h3>
   <h3 style="font-size:18px">Membres · ${g.members.length}</h3><ul class="mlist">${g.members.map(m=>`<li><i class="dotg off${isOn(g.id,m.user_id)?" is":""}" data-onl="${esc(g.id)}" data-uid="${esc(m.user_id)}" title="${isOn(g.id,m.user_id)?"En ligne":"Hors ligne"}"></i><button class="lnk mname" data-user="${esc(m.user_id)}" data-uname="${esc(m.name||"?")}">${esc(m.name||"?")} ›</button>${m.user_id===g.owner?`<small>créateur</small>`:mine&&m.user_id!==ME?.id?`<button data-kick="${esc(g.id)}|${esc(m.user_id)}">Retirer</button>`:""}</li>`).join("")}</ul>
-  <h3 style="font-size:18px;margin-top:18px">+ Ajouter un membre</h3><p class="lbl">Envoie-lui le lien d'invitation (dans votre WhatsApp, par mail ou en le copiant) : il clique, entre son prénom et rejoint « ${esc(g.name)} ».</p>
-  <div class="chips"><a class="chipa" href="https://wa.me/?text=${encodeURIComponent(invTxt(g))}" target="_blank" rel="noopener">WhatsApp</a><a class="chipa" href="mailto:?subject=${encodeURIComponent("Rejoins "+g.name+" sur Setlists")}&body=${encodeURIComponent(invTxt(g))}">Mail</a><button data-cpinv="${esc(g.invite)}">Copier le lien</button></div>
+  <h3 style="font-size:18px;margin-top:18px">+ Inviter quelqu'un</h3><p class="lbl">Le groupe est privé : seuls ses membres voient ses listes. Pour faire entrer quelqu'un, envoie-lui ce lien personnel, à lui seulement (WhatsApp, mail ou copie). Il clique, entre son prénom et rejoint « ${esc(g.name)} ».</p>
+  <div class="chips"><a class="chipa" href="https://wa.me/?text=${encodeURIComponent(invTxt(g))}" target="_blank" rel="noopener">WhatsApp</a><a class="chipa" href="mailto:?subject=${encodeURIComponent("Rejoins "+g.name+" sur Setlists")}&body=${encodeURIComponent(invTxt(g))}">Mail</a><button data-cpinv="${esc(g.invite)}">Copier le lien</button></div>${mine?`<p class="lbl" style="margin-top:10px">Le lien a circulé trop loin ? Remplace-le : l'ancien ne marchera plus, les membres déjà entrés restent.</p><button data-newinv="${esc(g.id)}">Créer un nouveau lien</button>`:""}
   ${mine?`<h3 style="font-size:18px;margin-top:18px">Renommer</h3><input class="in" id="grIn" maxlength="60" value="${esc(g.name)}" aria-label="Nom du groupe"><button id="grRen" data-gid="${esc(g.id)}" style="width:100%;margin-top:8px">Enregistrer le nom</button>
   <button data-gdel="${esc(g.id)}" style="width:100%;margin-top:16px">Supprimer le groupe</button><p class="lbl">Les listes ne sont pas supprimées : elles redeviennent visibles par leur auteur seul.</p>`:`<button data-leave="${esc(g.id)}" style="width:100%;margin-top:16px">Quitter le groupe</button>`}`)}
 async function renameGroup(gid,name){if(!name)return;try{const {error}=await sb.from("groups").update({name}).eq("id",gid);if(error)throw error;await pull();grpSheet(gid);route()}catch(e){}}
