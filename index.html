@@ -278,6 +278,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 @media(max-width:640px){.lhmos{display:none}.lhero .lhtop{padding-right:0}.mosaic{display:none}.scov{width:76px;top:14px;right:14px}.numc{width:42px;height:42px}}
 .mcov[hidden],.cov[hidden],.scov[hidden]{display:none!important}
 .tlv{height:6px;background:rgba(242,239,233,.15);border-radius:3px;margin-top:14px;overflow:hidden;max-width:260px}.tlv i{display:block;height:100%;width:0;background:#4cd37a;transition:width .1s}.tlvl{display:block;font-size:11px;opacity:.6;margin-top:4px}
+@media(max-width:640px){.card:not(.newcard){grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"m k n" "m h n"!important}.card:not(.newcard) .mosaic{display:grid!important;position:static;grid-area:m;grid-template-columns:repeat(2,19px);gap:2px;align-self:center}.card:not(.newcard) .mcov{width:19px;height:19px}}
 </style>
 </head>
 <body>
@@ -1274,14 +1275,14 @@ function tunerView(){subOn();$("backBtn").dataset.to="home";const [n,s]=TUNS[TU.
    <div class="r2" style="margin-top:10px"><button class="pri" id="tunGo">${TU.on?"■ Couper le micro":"🎙 Activer le micro"}</button><button id="tunAuto" class="${TU.lock==null?"on":""}">Corde détectée automatiquement</button></div>
    <p class="lbl lhnote">Joue une corde à la fois, près du micro du téléphone ou de l'ordinateur. L'aiguille au centre et le vert : c'est juste. Toucher une corde ci-dessus la fait entendre et la sélectionne.</p></section>`}
 function tunPluck(m){try{A();const t=ac.currentTime+.02,f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime([.35,.12,.05][i],t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+2.2);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+2.3)})}catch(e){}}
-function tunDetect(b,sr){let rms=0;for(const x of b)rms+=x*x;rms=Math.sqrt(rms/b.length);TU.lvl=rms;if(rms<.0025)return -1;
+function tunDetect(b,sr){let rms=0;for(const x of b)rms+=x*x;rms=Math.sqrt(rms/b.length);TU.lvl=rms;if(rms<.0015)return -1;{let mx=0;for(const x of b)mx=Math.max(mx,Math.abs(x));if(mx>0&&mx<.5){const k=.5/mx;b=b.map(x=>x*k)}}
   const N=b.length,minL=Math.floor(sr/1100),maxL=Math.floor(sr/65);let best=-1,bv=0;const c=new Float32Array(maxL+2);
   for(let L=minL;L<=maxL+1;L++){let s=0;for(let i=0;i<N-L;i++)s+=b[i]*b[i+L];c[L]=s}
   let L0=minL;while(L0<maxL&&c[L0]>c[L0+1])L0++;for(let L=L0;L<=maxL;L++)if(c[L]>bv){bv=c[L];best=L}if(best<=0||bv<c[0]*.3)return -1;
   const x1=c[best-1]||0,x2=c[best],x3=c[best+1]||0,a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;const T=a?best-bb/(2*a):best;return sr/T}
-async function tunStart(){try{A();const pr=ac.resume&&ac.resume();TU.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});try{await pr;if(ac.state!=="running")await ac.resume()}catch(x){}const src=ac.createMediaStreamSource(TU.st);TU.an=ac.createAnalyser();TU.an.fftSize=2048;src.connect(TU.an);const mute=ac.createGain();mute.gain.value=0;TU.an.connect(mute);mute.connect(ac.destination);TU.on=true;TU.hist=[];$("tunGo").textContent="■ Couper le micro";tunLoop()}catch(e){const c=$("tcents");if(c)c.textContent="Micro refusé : autorise-le dans les réglages du navigateur."}}
+async function tunStart(){try{A();const pr=ac.resume&&ac.resume();TU.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});try{await pr;if(ac.state!=="running")await ac.resume()}catch(x){}const src=ac.createMediaStreamSource(TU.st);TU.an=ac.createAnalyser();TU.an.fftSize=2048;const boost=ac.createGain();boost.gain.value=8;src.connect(boost);boost.connect(TU.an);const mute=ac.createGain();mute.gain.value=0;TU.an.connect(mute);mute.connect(ac.destination);TU.on=true;TU.hist=[];$("tunGo").textContent="■ Couper le micro";tunLoop()}catch(e){const c=$("tcents");if(c)c.textContent="Micro refusé : autorise-le dans les réglages du navigateur."}}
 function tunStop(){TU.on=false;cancelAnimationFrame(TU.raf);if(TU.st)TU.st.getTracks().forEach(t=>t.stop());TU.st=null;const g=$("tunGo");if(g)g.textContent="🎙 Activer le micro"}
-function tunLoop(){if(!TU.on)return;if(!$("tnote")){tunStop();return}if(ac.state==="suspended")ac.resume();const lv=$("tlvl");if(lv)lv.style.width=Math.min(100,Math.round((TU.lvl||0)*900))+"%";TU.fr=(TU.fr||0)+1;if(TU.fr%3){TU.raf=requestAnimationFrame(tunLoop);return}const buf=new Float32Array(TU.an.fftSize);TU.an.getFloatTimeDomainData(buf);const f=tunDetect(buf,ac.sampleRate);
+function tunLoop(){if(!TU.on)return;if(!$("tnote")){tunStop();return}if(ac.state==="suspended")ac.resume();const lv=$("tlvl");if(lv)lv.style.width=Math.min(100,Math.round(Math.sqrt(TU.lvl||0)*220))+"%";TU.fr=(TU.fr||0)+1;if(TU.fr%3){TU.raf=requestAnimationFrame(tunLoop);return}const buf=new Float32Array(TU.an.fftSize);TU.an.getFloatTimeDomainData(buf);const f=tunDetect(buf,ac.sampleRate);
   if(f>0){TU.hist=[...TU.hist,f].slice(-5);const fm=[...TU.hist].sort((a,b)=>a-b)[Math.floor(TU.hist.length/2)];const strs=TUNS[TU.t][1].split(" ").map(midiOf);const mf=69+12*Math.log2(fm/440);
     const i=TU.lock!=null?TU.lock:strs.reduce((bi,m,k)=>Math.abs(m-mf)<Math.abs(strs[bi]-mf)?k:bi,0);const tgt=strs[i];const cents=Math.round(100*(mf-tgt));const cl=Math.max(-50,Math.min(50,cents));
     $("tneedle").style.transform=`rotate(${cl/50*60}deg)`;$("tnote").textContent=nFR(tgt)+" · corde "+(6-i);const ok=Math.abs(cents)<=4;$("tcents").textContent=ok?"Juste !":cents<0?`Trop bas de ${-cents} cents : resserre`:`Trop haut de ${cents} cents : desserre`;
@@ -1296,7 +1297,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795965505";
+const APPVER="1795965591";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
