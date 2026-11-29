@@ -737,8 +737,8 @@
   {
    "a": "John Lennon",
    "t": "Oh Yoko!",
-   "key": "D",
-   "capo": 0,
+   "key": "Db",
+   "capo": 1,
    "styles": [
     "Pop",
     "Folk"
@@ -750,8 +750,21 @@
      "yt": "itk-ndTnNWc"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro et couplet",
+     "c": "C Em7 Am (×2)"
+    },
+    {
+     "s": "Refrain",
+     "c": "C G C F C | C G Am | F C Em7 Am"
+    },
+    {
+     "s": "Solo et outro",
+     "c": "C Em7 Am"
+    }
+   ],
+   "note": "Capo 1, formes de C."
   },
   {
    "a": "Johnny Cash",
@@ -835,7 +848,7 @@
   {
    "a": "Johnny Cash",
    "t": "Personal Jesus",
-   "key": "Am",
+   "key": "Em",
    "capo": 0,
    "styles": [
     "Folk",
@@ -848,8 +861,25 @@
      "yt": "K3QDDlWmR9Q"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro et couplet",
+     "c": "Em (riff)"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "G D Am Em"
+    },
+    {
+     "s": "Refrain",
+     "c": "F# F Em"
+    },
+    {
+     "s": "Outro",
+     "c": "F# F Em (×3)"
+    }
+   ],
+   "note": "Grille simplifiée (riff de basse et enrichissements omis). Pré-refrain incertain selon les sources. Grille à vérifier en répétition."
   },
   {
    "a": "The Rolling Stones",
@@ -923,7 +953,7 @@
   {
    "a": "Red Hot Chili Peppers",
    "t": "I Could Have Lied",
-   "key": "",
+   "key": "Bm",
    "capo": 0,
    "styles": [
     "Rock"
@@ -935,8 +965,25 @@
      "yt": "vvfWewLU7N0"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro et couplet",
+     "c": "Bm A G"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "B D A G"
+    },
+    {
+     "s": "Refrain",
+     "c": "Em G D C (×2)"
+    },
+    {
+     "s": "Outro",
+     "c": "Em G D C (×3) | Em7"
+    }
+   ],
+   "note": "Grille simplifiée (arpèges et riffs dans l'original). Grille à vérifier en répétition."
   },
   {
    "a": "Queen",
@@ -1028,7 +1075,8 @@
     }
    ],
    "grid": [],
-   "note": "Grille à relever."
+   "note": "Grille à relever.",
+   "checked": "2026-11-29"
   },
   {
    "a": "Dusty Springfield",
@@ -1045,8 +1093,29 @@
      "yt": "oAZLgsDRUv4"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "E | A E | E | B7"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "A E | B7"
+    },
+    {
+     "s": "Refrain",
+     "c": "E | A E | E | A E | B A"
+    },
+    {
+     "s": "Pont",
+     "c": "D | A | B7 | E7"
+    },
+    {
+     "s": "Refrain final (en A)",
+     "c": "A | D A | A | D A | E D7"
+    }
+   ],
+   "note": "Modulation en A pour le dernier refrain. Grille à vérifier en répétition."
   },
   {
    "a": "David Bowie",
@@ -1088,7 +1157,7 @@
   {
    "a": "Nirvana",
    "t": "Dumb",
-   "key": "",
+   "key": "Ebm",
    "capo": 0,
    "styles": [
     "Rock",
@@ -1101,13 +1170,30 @@
      "yt": "11G9j9utRCs"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "E5 A G C"
+    },
+    {
+     "s": "Refrain",
+     "c": "G E"
+    },
+    {
+     "s": "Pont",
+     "c": "B C (×4)"
+    },
+    {
+     "s": "Outro",
+     "c": "E5 A G C"
+    }
+   ],
+   "note": "Accordage un demi-ton plus bas (Eb) : formes en E. Grille simplifiée (violoncelle et riff omis). Grille à vérifier en répétition."
   },
   {
    "a": "The Rolling Stones",
    "t": "Mother's Little Helper",
-   "key": "",
+   "key": "Em",
    "capo": 0,
    "styles": [
     "Rock"
@@ -1119,8 +1205,25 @@
      "yt": "QAszapI0unE"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Am C D Em"
+    },
+    {
+     "s": "Couplet",
+     "c": "Em | Em F D | G C Am | Am D7 Em"
+    },
+    {
+     "s": "Refrain",
+     "c": "C D G C | Am C D Em"
+    },
+    {
+     "s": "Outro",
+     "c": "G C G"
+    }
+   ],
+   "note": "Original à la 12 cordes. Grille à vérifier en répétition."
   },
   {
    "a": "Ed Sheeran",
@@ -1208,7 +1311,7 @@
   {
    "a": "Simon & Garfunkel",
    "t": "A Hazy Shade of Winter",
-   "key": "",
+   "key": "Dm",
    "capo": 0,
    "styles": [
     "Folk",
@@ -1221,13 +1324,34 @@
      "yt": "FQRTpN_UuFs"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Dm C Bb Am"
+    },
+    {
+     "s": "Couplet",
+     "c": "Dm C Bb Am C"
+    },
+    {
+     "s": "Refrain",
+     "c": "Dm C Bb A7 Dm"
+    },
+    {
+     "s": "Pont",
+     "c": "Bb F C Dm | F C Bb Am C"
+    },
+    {
+     "s": "Outro",
+     "c": "C Bb A7 Dm (×3)"
+    }
+   ],
+   "note": "Riff descendant omis. Grille à vérifier en répétition."
   },
   {
    "a": "The Beatles",
    "t": "And I Love Her",
-   "key": "",
+   "key": "E",
    "capo": 0,
    "styles": [
     "Pop"
@@ -1239,13 +1363,34 @@
      "yt": "5tc0gLSSU1M"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "F#m E"
+    },
+    {
+     "s": "Couplet",
+     "c": "F#m C#m (×3) | A B7 | E"
+    },
+    {
+     "s": "Pont",
+     "c": "C#m B | C#m G#m | C#m G#m B"
+    },
+    {
+     "s": "Solo et dernier couplet (en F)",
+     "c": "Gm Dm (×2) | Bb C7 | F"
+    },
+    {
+     "s": "Outro",
+     "c": "Gm F Gm D"
+    }
+   ],
+   "note": "Monte d'un demi-ton (F) au solo. Variante facile : capo 2, formes de D."
   },
   {
    "a": "Bob Dylan",
    "t": "Just Like a Woman",
-   "key": "",
+   "key": "E",
    "capo": 0,
    "styles": [
     "Folk"
@@ -1257,14 +1402,31 @@
      "yt": "dRLXZVojdhQ"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E A B E (×2)"
+    },
+    {
+     "s": "Couplet",
+     "c": "E A B E (×2) | A B A B | A E F#m E A B | C#m B A B"
+    },
+    {
+     "s": "Refrain",
+     "c": "E G#m F#m A (×3) | B E"
+    },
+    {
+     "s": "Pont",
+     "c": "G# | E | G# | A | B"
+    }
+   ],
+   "note": "Version studio. Grille simplifiée (sus et septièmes omis). Variante : capo 4, formes de C. Grille à vérifier en répétition."
   },
   {
    "a": "Bruno Mars",
    "t": "The Lazy Song",
-   "key": "",
-   "capo": 0,
+   "key": "B",
+   "capo": 4,
    "styles": [
     "Pop"
    ],
@@ -1275,8 +1437,25 @@
      "yt": "fLexgOxsZu0"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "G D C (×3)"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "Am Bm C D"
+    },
+    {
+     "s": "Refrain",
+     "c": "G D C (×3) | G B7 C"
+    },
+    {
+     "s": "Pont",
+     "c": "Am D Em (×3)"
+    }
+   ],
+   "note": "Capo 4, formes de G."
   },
   {
    "a": "Creedence Clearwater Revival",
@@ -1348,8 +1527,21 @@
      "yt": "zhjW5bcqIQw"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever."
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Dm Dm/C Dm/B Dm/Bb | A A/G A/F A/E"
+    },
+    {
+     "s": "Couplet",
+     "c": "Dm C7 | F C7 | A A/G A/F A/E | Dm"
+    },
+    {
+     "s": "Refrain",
+     "c": "D7 G7 | C7 F A7 | Dm G7 | Dm G7 C7 | F A7 Dm"
+    }
+   ],
+   "note": "Basse descendante en intro et fin de couplet."
   },
   {
    "a": "The Little Rabbits",
