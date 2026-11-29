@@ -276,6 +276,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .lhmos{position:absolute;right:20px;top:18px;display:grid;grid-template-columns:repeat(2,56px);gap:3px;opacity:.95}.lhmos .mcov{width:56px;height:56px}.lhero .lhtop{padding-right:130px}
 .stitle{position:relative}.scov{position:absolute;right:20px;top:20px;width:clamp(90px,14vw,150px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media(max-width:640px){.lhmos{display:none}.lhero .lhtop{padding-right:0}.mosaic{display:none}.scov{width:76px;top:14px;right:14px}.numc{width:42px;height:42px}}
+.mcov[hidden],.cov[hidden],.scov[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1294,7 +1295,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795965346";
+const APPVER="1795965434";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
