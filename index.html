@@ -375,6 +375,7 @@ svg.fret{--pc1:#b8860b;--pc2:#2f6f9f;--pc3:#6a4fa3;--pc4:#2e7d32;--pc5:#c0502e}
 .pwin.cur rect{fill:rgba(245,137,156,.45)!important;stroke:#f5899c!important;stroke-width:2}
 .sckey{margin-right:4px!important}.sckey select{-webkit-appearance:none;appearance:none;width:auto;min-width:0;padding:0 18px 0 8px!important;font-size:14px!important;min-height:34px!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%231a1918'/%3E%3C/svg%3E") no-repeat right 6px center!important}
 .nt.dim{opacity:.2}.fret.sel{min-width:780px}.fret.full{max-height:none!important}
+.sctype{margin:8px 0 0}.sctype select{-webkit-appearance:none;appearance:none;width:100%;font:600 15px "Inter Tight";padding:8px 30px 8px 12px;min-height:42px;border:1.5px solid #1a1918;border-radius:3px;color:#1a1918;background:rgba(255,255,255,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231a1918'/%3E%3C/svg%3E") no-repeat right 12px center}
 </style>
 </head>
 <body>
@@ -1138,11 +1139,11 @@ function pratDone(){clearInterval(PT);stopMet();PR.log=[...(PR.log||[]),Date.now
   V.innerHTML=`<section class="b lime title"><span class="kicker">Séance terminée</span><h2>Bien joué !</h2><p>${n} séance${n>1?"s":""} cette semaine.</p><div class="acts"><button class="pri" id="pAgain">Une autre séance</button><button id="home2">Retour à l'accueil</button></div></section>`}
 // ---------- Coaching : objectif, gammes, progression (bêta) ----------
 const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],NFR={C:"Do","C#":"Do#",D:"Ré","D#":"Ré#",E:"Mi",F:"Fa","F#":"Fa#",G:"Sol","G#":"Sol#",A:"La","A#":"La#",B:"Si"};
-const SC={pentaMin:{n:"Pentatonique mineure",iv:[0,3,5,7,10]},blues:{n:"Gamme blues",iv:[0,3,5,6,7,10]},pentaMaj:{n:"Pentatonique majeure",iv:[0,2,4,7,9]},major:{n:"Gamme majeure",iv:[0,2,4,5,7,9,11]},minor:{n:"Mineure naturelle",iv:[0,2,3,5,7,8,10]}};
+const SC={pentaMin:{n:"Pentatonique mineure",iv:[0,3,5,7,10]},blues:{n:"Gamme blues",iv:[0,3,5,6,7,10]},pentaMaj:{n:"Pentatonique majeure",iv:[0,2,4,7,9],rm:9},bluesMaj:{n:"Blues majeure",iv:[0,2,3,4,7,9],rm:9},major:{n:"Gamme majeure",iv:[0,2,4,5,7,9,11],rm:9},minor:{n:"Mineure naturelle",iv:[0,2,3,5,7,8,10]},harm:{n:"Mineure harmonique",iv:[0,2,3,5,7,8,11]},melo:{n:"Mineure mélodique",iv:[0,2,3,5,7,9,11]},dorian:{n:"Mode dorien",iv:[0,2,3,5,7,9,10],rm:7},phrygian:{n:"Mode phrygien",iv:[0,1,3,5,7,8,10],rm:5},lydian:{n:"Mode lydien",iv:[0,2,4,6,7,9,11],rm:4},mixo:{n:"Mode mixolydien",iv:[0,2,4,5,7,9,10],rm:2},locrian:{n:"Mode locrien",iv:[0,1,3,5,6,8,10],rm:10}};
 const BOX=[[0,3],[2,5],[4,8],[7,10],[9,12]],OPS=[40,45,50,55,59,64],NECK=15;
-const isPenta=ty=>ty.startsWith("penta")||ty==="blues";
+const isPenta=ty=>ty.startsWith("penta")||ty.startsWith("blues");
 // fenêtre (cases) de la position p, pour toutes les gammes
-function posWin(ty,key,p){const rt=NN.indexOf(key);const maj=ty==="pentaMaj"||ty==="major";const base=((maj?rt-3:rt)-4+24)%12||12;let [a,b]=BOX[(p-1)%5];if(!isPenta(ty))a-=1;let lo=base+a,hi=base+b;if(lo>12){lo-=12;hi-=12}if(hi>NECK){lo-=12;hi-=12}if(lo<0){lo+=12;hi+=12}return [Math.max(0,lo),hi]}
+function posWin(ty,key,p){const rt=NN.indexOf(key);const base=((rt+((SC[ty]||{}).rm||0))-4+24)%12||12;let [a,b]=BOX[(p-1)%5];if(!isPenta(ty))a-=1;let lo=base+a,hi=base+b;if(lo>12){lo-=12;hi-=12}if(hi>NECK){lo-=12;hi-=12}if(lo<0){lo+=12;hi+=12}return [Math.max(0,lo),hi]}
 function neckNotes(ty,key,lo,hi){const rt=NN.indexOf(key);const iv=SC[ty].iv.map(x=>(rt+x)%12);const out=[];OPS.forEach((o,s)=>{for(let f=lo;f<=hi;f++){const pc=(o+f)%12;if(iv.includes(pc))out.push({s,f,m:o+f,root:pc===rt})}});return out}
 function neckSVG(ty,key,view){const full=view==="all",sel=full?0:+view;const [lo,hi]=[0,NECK];const [wa,wb]=sel?posWin(ty,key,sel):[0,NECK];const notes=neckNotes(ty,key,lo,hi);const n=hi-lo+(lo===0?0:1),W=full?40:48,H=26,x0=34,y0=30;const w=x0+n*W+12,h=y0+5*H+30;const fx=f=>lo===0?(f===0?x0-12:x0+(f-.5)*W):x0+(f-lo+.5)*W;
   let g=`<svg viewBox="0 0 ${w} ${h}" class="fret full${sel?" sel":""}" role="img" aria-label="${SC[ty].n} de ${NFR[key]}${full?", tout le manche":", position "+view}">`;
@@ -1156,7 +1157,7 @@ function neckSVG(ty,key,view){const full=view==="all",sel=full?0:+view;const [lo
 // lecteur de gamme : un seul à la fois, vitesse = métronome, note jouée allumée
 let SCV={ty:"pentaMin",key:"A",view:1},SCP=null;
 function scBlock(ty,key,pos){SCV={ty,key,view:SCV.ty===ty&&SCV.key===key&&SCV.view?SCV.view:pos};const pz=isPenta(ty)||true;return `<section class="b sage" id="scbox"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Sur le manche</h3><p>${esc(SC[ty].n)} de ${NFR[key]} · une note par clic du métronome</p></div></div>
-  <div class="chips scv"><label class="sckey"><select id="scKey" aria-label="Note de départ">${NN.map(n=>`<option value="${n}" ${n===key?"selected":""}>${NFR[n]}</option>`).join("")}</select></label>${[1,2,3,4,5].map(p=>`<button data-scv="${p}" title="Position ${p}">P${p}</button>`).join("")}<button data-scv="all" title="Tout le manche">Tout</button></div><div class="neckwrap" id="neck"></div>
+  <div class="chips scv"><label class="sckey"><select id="scKey" aria-label="Note de départ">${NN.map(n=>`<option value="${n}" ${n===key?"selected":""}>${NFR[n]}</option>`).join("")}</select></label>${[1,2,3,4,5].map(p=>`<button data-scv="${p}" title="Position ${p}">P${p}</button>`).join("")}<button data-scv="all" title="Tout le manche">Tout</button></div><div class="neckwrap" id="neck"></div><div class="sctype"><select id="scType" aria-label="Changer de gamme">${[["Pentatoniques et blues",["pentaMin","pentaMaj","blues","bluesMaj"]],["Majeure et modes",["major","dorian","phrygian","lydian","mixo","locrian"]],["Mineures",["minor","harm","melo"]]].map(([g,l])=>`<optgroup label="${g}">${l.map(k=>`<option value="${k}" ${k===ty?"selected":""}>${SC[k].n}</option>`).join("")}</optgroup>`).join("")}</select></div>
   <p class="lbl" style="margin:6px 0 8px">Cerclé de rose : ${NFR[key]}, la note de base. La note jouée s'allume en rose, sur chaque clic du métronome : joue avec elle.</p>
   <div class="r2"><button class="pri" id="scPlay">▶ Écouter la position</button><button id="scChain">▶ Enchaîner les 5 positions</button></div>
   <div class="volrow"><button id="scMute" aria-label="Couper le son de la gamme">${scVol()?"🔊":"🔇"}</button><input type="range" id="scVol" min="0" max="100" value="${Math.round(scVol()*100)}" aria-label="Volume de la gamme"><small>Volume de la gamme, le métronome garde le sien</small></div></section>`}
@@ -1398,7 +1399,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795987336";
+const APPVER="1795987523";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
@@ -1434,6 +1435,7 @@ async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_
   if(ME&&MYNAME){await pull();pullPR();logEv("open",devName());trackView();meUI();route();pushAll();enrichMine()}else nameSheet()}
 fetch((BETA?"../":"")+"data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="scKey"){const run=!!SCP;if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}SCV.key=e.target.value;const hp=document.querySelector("#scbox .head p");if(hp)hp.textContent=SC[SCV.ty].n+" de "+NFR[SCV.key]+" · une note par clic du métronome";scRender();if(run)scStart(0)}});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="scType"){const run=!!SCP;if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}SCV.ty=e.target.value;const hp=document.querySelector("#scbox .head p");if(hp)hp.textContent=SC[SCV.ty].n+" de "+NFR[SCV.key]+" · une note par clic du métronome";scRender();if(run)scStart(0)}});
 }
 document.getElementById("tunBtn").onclick=()=>{location.hash="tuner"};
 </script>
