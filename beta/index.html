@@ -1186,7 +1186,7 @@ function presence(){if(!sb||!ME||!sb.channel)return;for(const g of G){if(CHS[g.i
 // ---------- statistiques (réservées à Greg) ----------
 const ADMIN="ca1931f5-5f4a-4f77-81cc-f15824a51ccc";
 const ago=t=>{if(!t)return"jamais";const m=Math.round((Date.now()-new Date(t))/6e4);return m<2?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`};
-const KL={open:"Ouvertures de l'appli",song:"Fiches ouvertes",seance:"Séances de pratique terminées",objectif:"Objectifs de pratique choisis",playall:"Setlists jouées en entier",profil:"Profils de pratique remplis",appareil:"Appareils reliés"};
+const KL={open:"Ouvertures de l'appli",song:"Fiches ouvertes",seance:"Séances de pratique terminées",objectif:"Objectifs de pratique choisis",playall:"Setlists jouées en entier",profil:"Profils de pratique remplis",appareil:"Appareils reliés",prat:"Échauffements flash lancés",join:"Groupes rejoints"};
 async function statsView(){subOn();$("backBtn").dataset.to="home";V.innerHTML=`<section class="b lhero title"><div class="lhtop"><h2>Statistiques</h2><p>Chargement…</p></div></section>`;
   let S=null;try{const {data,error}=await sb.rpc("admin_stats");if(error)throw error;S=data}catch(e){V.innerHTML=`<section class="b lhero title"><h2>Statistiques</h2><p>Réservé à l'administrateur.</p></section>`;return}
   const T=S.totals,P=S.people||[],Dd=S.days||[],K=S.kinds||{};const act7=P.filter(x=>x.week>0).length;
