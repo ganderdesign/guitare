@@ -1398,7 +1398,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795987250";
+const APPVER="1795987336";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
@@ -1433,9 +1433,9 @@ async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_
   if(ME)await whoami();let lk=null;try{lk=sessionStorage.getItem("setlists_link")}catch(e){}if(lk){await linkDevice(lk);return}
   if(ME&&MYNAME){await pull();pullPR();logEv("open",devName());trackView();meUI();route();pushAll();enrichMine()}else nameSheet()}
 fetch((BETA?"../":"")+"data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="scKey"){const run=!!SCP;if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}SCV.key=e.target.value;const hp=document.querySelector("#scbox .head p");if(hp)hp.textContent=SC[SCV.ty].n+" de "+NFR[SCV.key]+" · une note par clic du métronome";scRender();if(run)scStart(0)}});
 }
 document.getElementById("tunBtn").onclick=()=>{location.hash="tuner"};
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="scKey"){const run=!!SCP;if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}SCV.key=e.target.value;const hp=document.querySelector("#scbox .head p");if(hp)hp.textContent=SC[SCV.ty].n+" de "+NFR[SCV.key]+" · une note par clic du métronome";scRender();if(run)scStart(0)}});
 </script>
 </body>
 </html>
