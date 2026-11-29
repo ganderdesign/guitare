@@ -1281,12 +1281,12 @@ function qrShow(u){const box=$("qrBox");if(!box)return;const go=()=>{try{const q
 async function pushPR(){if(!sb||!ME||!(PR.prof||PR.co||PR.log))return;try{await sb.from("pratique").upsert({uid:ME.id,data:PR,updated_at:new Date().toISOString()},{onConflict:"uid"})}catch(e){}}
 async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("pratique").select("data").eq("uid",ME.id).limit(1);const r=data&&data[0]&&data[0].data;
   const rich=x=>((x&&x.log)||[]).length+((x&&x.co&&x.co.hist)||[]).length+(x&&x.co?2:0)+(x&&x.prof?1:0);
-  const takeR=r&&(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR));
+  const empty=!(PR.prof||PR.co);const takeR=r&&(r.prof||r.co)&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.prof||PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795964591";
+const APPVER="1795964698";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
-setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkVer()});
+setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
 let QRS=null;
 async function qrStart(){const box=$("qrCam"),v=$("qrVid");if(!box)return;const run=async()=>{try{QRS=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});v.srcObject=QRS;await v.play();box.hidden=false;$("qrScan").hidden=true;const c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});
