@@ -292,6 +292,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .grprow{align-items:center!important;justify-content:flex-start!important;gap:6px 14px!important;margin:22px 0 10px}.grprow .grpbtn{margin:0}.grprow .wholists{margin:0}.grprow{flex-wrap:nowrap}.grprow .grpbtn{flex:none;white-space:nowrap}.grprow .mobsel{flex:1 1 auto;min-width:0;width:auto;margin:0}@media(min-width:641px){.grprow{flex-wrap:wrap}}
 .actrow{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
 .prat .pdet{margin:4px 0 0;font-size:14px;line-height:1.35;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sectitle.mysec{font:700 22px "Inter Tight"!important;letter-spacing:-.01em;text-transform:uppercase;margin-top:26px;padding-top:18px}
 header.top{position:relative;overflow:hidden}header.top>.brand{position:relative;z-index:1}
 header.top.blue{background:radial-gradient(90% 120% at 85% 140%,rgba(255,122,36,.28) 0%,rgba(255,122,36,0) 60%),#121212!important;color:#fff}
 header.top.blue{background:linear-gradient(90deg,rgba(14,14,14,.88) 0%,rgba(14,14,14,.58) 38%,rgba(14,14,14,.58) 55%,rgba(14,14,14,.86) 100%),url(https://ganderdesign.github.io/guitare/img/bandeau.jpg) center 48%/cover no-repeat,#121212!important}
@@ -1320,7 +1321,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795966365";
+const APPVER="1795966378";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
