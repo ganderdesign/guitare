@@ -1120,8 +1120,10 @@ const baseT=()=>({deb:60,inter:72,conf:88})[LVL()]||70;
 const weekSess=()=>(CO()?.log||[]).filter(x=>Date.now()-x.d<7*864e5).length;
 const scInfo=ty=>SCALES.find(x=>x[0]===ty);
 function libFind(t){for(const sec of["songs","suggestions","library"]){for(const [k,s] of Object.entries(D[sec]||{}))if(s&&s.t&&s.t.toLowerCase().includes(t))return {id:sec==="library"?null:k,s}}return null}
+function findSongId(a,t){const k=libKey(a||"",t);const ids=[...new Set([...allLists().flatMap(l=>l.songs),...Object.keys(L.songs),...Object.keys(D.songs||{}),...Object.keys(D.suggestions||{})])];return ids.find(id=>{const s=SG(id);return s&&s.t&&libKey(s.a||"",s.t)===k})||null}
+function tgFix(tg){if(tg&&tg.k==="s"&&!tg.t){const s=SG(tg.id);if(s&&s.t){tg.a=s.a||"";tg.t=s.t}}return tg}
 function tgtInfo(tg){if(!tg)return null;if(tg.k==="g"){const g=GOALS.find(x=>x.id===tg.id);if(!g)return null;const f=g.t?libFind(g.t):null;return {...g,bpm:f&&f.s.bpm,grid:(f&&f.s.grid&&f.s.grid.length)?f.s.grid:(g.grid||[]),songId:f&&f.id,key:f&&f.s.key,capo:f&&f.s.capo}}
-  const s=SG(tg.id);if(!s||!s.t)return null;const yt=(s.tuto&&s.tuto.yt)||((s.versions||[]).find(v=>v.yt)||{}).yt;const so=tg.solo||s.solo;return {n:s.t,sub:so?"le solo":"",a:s.a,yt:s.tuto&&s.tuto.yt?yt:null,vyt:yt,q:s.tuto&&s.tuto.yt?null:`${s.t} ${s.a} ${so?"solo ":""}tuto guitare`,parts:so?["la première phrase du solo","la deuxième phrase","le solo lentement en entier","le solo sur l'original"]:["l'intro ou le riff","le couplet","le refrain","le morceau entier"],grid:s.grid||[],songId:tg.id,key:s.key,capo:s.capo,bpm:s.bpm,set:1}}
+  let s=SG(tg.id);if((!s||!s.t)&&tg.t){const id=findSongId(tg.a,tg.t);if(id){tg.id=id;s=SG(id)}}if(!s||!s.t)return null;const yt=(s.tuto&&s.tuto.yt)||((s.versions||[]).find(v=>v.yt)||{}).yt;const so=tg.solo||s.solo;return {n:s.t,sub:so?"le solo":"",a:s.a,yt:s.tuto&&s.tuto.yt?yt:null,vyt:yt,q:s.tuto&&s.tuto.yt?null:`${s.t} ${s.a} ${so?"solo ":""}tuto guitare`,parts:so?["la première phrase du solo","la deuxième phrase","le solo lentement en entier","le solo sur l'original"]:["l'intro ou le riff","le couplet","le refrain","le morceau entier"],grid:s.grid||[],songId:tg.id,key:s.key,capo:s.capo,bpm:s.bpm,set:1}}
 const tName=x=>x.n+(x.sub?" · "+x.sub:"");
 function matchScale(k){const m=String(k||"").match(/^([A-G])([#b]?)(m?)/);if(!m)return null;let i=NN.indexOf(m[1]);if(m[2]==="#")i++;if(m[2]==="b")i--;const key=NN[(i+12)%12];return m[3]?["pentaMin",key]:["pentaMaj",key]}
 function matchBtn(t,ty,key,attr){const ms=t&&matchScale(t.key);if(!ms)return"";const same=ms[0]===ty&&ms[1]===key;return `<button class="match${same?" on":""}" ${attr}>${same?"✓":"✨"} Gamme assortie : ${scInfo(ms[0])[1].toLowerCase()} de ${NFR[ms[1]]}</button>`}
@@ -1164,7 +1166,7 @@ function wzAddTo(lid){const W=WZ,x=W.add;if(!x)return;let l;if(lid)l=L.lists.fin
   W.tgts.push({k:"s",id,solo:x.solo?1:0});W.add=null;wzDraw();try{enrichId(id)}catch(e){}if(x.solo)soloTuto(id)}
 async function soloTuto(id){const s=L.songs[id];if(!sb||!s)return;try{const r=await sb.functions.invoke("enrich",{body:{q:`${s.t} ${s.a} solo tuto guitare`}});const f=r.data&&r.data.found&&r.data.found[0];if(f){s.tuto={yt:f.id,l:"Tuto du solo"};s.solo=1;saveL()}}catch(e){}}
 function wzClick(b){const W=WZ;if(!W)return;const d=b.dataset;
-  if(d.wz){const [k,v,...r]=d.wz.split(":");const w=r.join(":");if(k==="match"){const ms=matchScale(t0key());if(ms){W.scs=[ms[0]];W.key=ms[1]}}else if(k==="dur"||k==="freq"||k==="warm")W[k]=+v;else if(k==="ty"){W.scs=W.scs.includes(v)?(W.scs.length>1?W.scs.filter(x=>x!==v):W.scs):[...W.scs,v]}else if(k==="key")W.key=v;else if(k==="tgt"){W.tgts=W.tgts.some(x=>x.id===w)?W.tgts.filter(x=>x.id!==w):[...W.tgts,{k:v,id:w}]}else if(k==="untgt")W.tgts=W.tgts.filter(x=>x.id!==w);wzDraw();return}
+  if(d.wz){const [k,v,...r]=d.wz.split(":");const w=r.join(":");if(k==="match"){const ms=matchScale(t0key());if(ms){W.scs=[ms[0]];W.key=ms[1]}}else if(k==="dur"||k==="freq"||k==="warm")W[k]=+v;else if(k==="ty"){W.scs=W.scs.includes(v)?(W.scs.length>1?W.scs.filter(x=>x!==v):W.scs):[...W.scs,v]}else if(k==="key")W.key=v;else if(k==="tgt"){W.tgts=W.tgts.some(x=>x.id===w)?W.tgts.filter(x=>x.id!==w):[...W.tgts,tgFix({k:v,id:w})]}else if(k==="untgt")W.tgts=W.tgts.filter(x=>x.id!==w);wzDraw();return}
   if(d.addgo){wzAdd(d.addgo);return}if(d.addlist!==undefined){wzAddTo(d.addlist);return}
   if(d.door!==undefined){W.door=d.door||null;wzDraw();return}
   if(d.wzgo){if(d.wzgo==="go"||d.wzgo==="save"){const p={...(PR.prof||{})};document.querySelectorAll("[data-pq]").forEach(g=>{const on=[...g.querySelectorAll("button.on")].map(x=>x.dataset.pqv);p[g.dataset.pq]=g.dataset.multi==="1"?on:on[0]});if(d.wzgo==="go"){PR.prof=p}
@@ -1281,13 +1283,13 @@ function tunLoop(){if(!TU.on)return;if(!$("tnote")){tunStop();return}TU.fr=(TU.f
 function qrShow(u){const box=$("qrBox");if(!box)return;const go=()=>{try{const q=qrcode(0,"M");q.addData(u);q.make();box.innerHTML=`<div class="qrimg">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}</div><p><b>Sur ton téléphone :</b> ouvre l'appareil photo et vise ce code. L'appli s'ouvre déjà reliée à ton compte.</p><p class="lbl">Dans l'autre sens, du téléphone vers l'ordinateur, entre le code ci-dessous à la connexion.</p>`;box.hidden=false}catch(e){}};
   if(window.qrcode)go();else{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=go;document.head.appendChild(s)}}
 // ---------- la pratique suit le compte ----------
-async function pushPR(){if(!sb||!ME||!(PR.co&&PR.co.tgts&&PR.co.tgts.length))return;try{await sb.from("pratique").upsert({uid:ME.id,data:PR,updated_at:new Date().toISOString()},{onConflict:"uid"})}catch(e){}}
+async function pushPR(){if(!sb||!ME||!(PR.co&&PR.co.tgts&&PR.co.tgts.length))return;PR.co.tgts.forEach(tgFix);if(PR.co.tgt)tgFix(PR.co.tgt);try{await sb.from("pratique").upsert({uid:ME.id,data:PR,updated_at:new Date().toISOString()},{onConflict:"uid"})}catch(e){}}
 async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("pratique").select("data").eq("uid",ME.id).limit(1);const r=data&&data[0]&&data[0].data;
   const rich=x=>((x&&x.log)||[]).length+((x&&x.co&&x.co.hist)||[]).length+(x&&x.co?2:0)+(x&&x.prof?1:0);
-  const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.length);const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
+  const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795965065";
+const APPVER="1795965160";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
