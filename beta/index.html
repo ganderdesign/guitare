@@ -293,6 +293,7 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .actrow{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
 .prat .pdet{margin:4px 0 0;font-size:14px;line-height:1.35;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sectitle.mysec{font:700 22px "Inter Tight"!important;letter-spacing:-.01em;text-transform:uppercase;margin-top:26px;padding-top:18px}
+.prat .tchips{flex-wrap:nowrap}.prat .tchips>button{flex:0 1 auto;min-width:0}@media(max-width:640px){.prat .tchips>button{padding:0 10px!important;font-size:13px!important}.prat .tchips .pri{flex:1 1 auto}}
 header.top{position:relative;overflow:hidden}header.top>.brand{position:relative;z-index:1}
 header.top.blue{background:radial-gradient(90% 120% at 85% 140%,rgba(255,122,36,.28) 0%,rgba(255,122,36,0) 60%),#121212!important;color:#fff}
 header.top.blue{background:linear-gradient(90deg,rgba(14,14,14,.88) 0%,rgba(14,14,14,.58) 38%,rgba(14,14,14,.58) 55%,rgba(14,14,14,.86) 100%),url(https://ganderdesign.github.io/guitare/img/bandeau.jpg) center 48%/cover no-repeat,#121212!important}
@@ -1207,8 +1208,8 @@ function wzClick(b){const W=WZ;if(!W)return;const d=b.dataset;
     W.step=+d.wzgo;wzDraw()}}
 // ----- tuile d'accueil -----
 function pratTile(){const c=CO(),t=c&&tgtInfo(c.tgt);
-  if(!t)return `<h2 class="sectitle">Votre pratique</h2><section class="b pink prat"><h3>Votre pratique</h3><p class="pdet">Progresse en jouant 10 à 30 minutes</p><p class="lbl" style="margin:6px 0 12px">Dis combien de temps tu as, choisis une gamme et un morceau : l'appli te prépare des séances qui avancent semaine après semaine, comme avec un prof.</p><div class="tchips"><button class="pri big" data-wzopen="1">Commencer</button><button class="tb t5" data-prat="5">Juste un échauffement · 5 min</button></div></section>`;
-  const w=Math.min(4,c.week),si=scInfo(c.sc.ty);return `<h2 class="sectitle">Votre pratique</h2><section class="b pink prat"><div class="prow"><div><h3>Votre pratique · semaine ${w} sur 4</h3><p class="pdet">${esc(tName(t))} · ${esc(t.a||"")}${c.tgts.length>1?` + ${c.tgts.length-1} autre${c.tgts.length>2?"s":""}`:""} · gamme${c.scs.length>1?"s":""} : ${c.scs.map(g=>scInfo(g.ty)[1].toLowerCase()).join(", ")} de ${NFR[c.sc.key]}</p></div><div class="ringbox">${ringSVG(weekSess(),c.freq)}<small>séances<br>cette semaine</small></div></div>${sparkSVG()}
+  if(!t)return `<h2 class="sectitle">Votre pratique</h2><section class="b pink prat"><h3>Votre pratique</h3><p class="pdet">Progresse en jouant 10 à 30 minutes</p><p class="lbl" style="margin:6px 0 12px">Dis combien de temps tu as, choisis une gamme et un morceau : l'appli te prépare des séances qui avancent semaine après semaine, comme avec un prof.</p><div class="tchips"><button class="pri big" data-wzopen="1">Commencer</button><button class="tb t5" data-prat="5">Échauffement · 5 min</button></div></section>`;
+  const w=Math.min(4,c.week),si=scInfo(c.sc.ty);return `<h2 class="sectitle">Votre pratique</h2><section class="b pink prat"><div class="prow"><div><h3>Votre pratique · semaine ${w}/4</h3><p class="pdet">${esc(tName(t))} · ${esc(t.a||"")}${c.tgts.length>1?` + ${c.tgts.length-1} autre${c.tgts.length>2?"s":""}`:""} · gamme${c.scs.length>1?"s":""} : ${c.scs.map(g=>scInfo(g.ty)[1].toLowerCase()).join(", ")} de ${NFR[c.sc.key]}</p></div><div class="ringbox">${ringSVG(weekSess(),c.freq)}<small>séances<br>cette semaine</small></div></div>${sparkSVG()}
   <div class="tchips"><button class="pri big" data-coach="${c.dur}">▶ Lancer la séance · ${c.dur} min</button><button class="tb t10" data-wzopen="1">Modifier</button></div></section>`}
 // ----- la séance -----
 function coachView(m){const c=CO(),t=c&&tgtInfo(c.tgt);if(!t){home();wzOpen(1);return}subOn();$("backBtn").dataset.to="home";stopMet();const w=Math.min(4,c.week);
@@ -1321,7 +1322,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795966378";
+const APPVER="1795966450";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
