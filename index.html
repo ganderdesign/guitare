@@ -91,7 +91,7 @@ header.top.blue{background:radial-gradient(120% 140% at 70% 135%,rgba(255,122,36
 .bignum b{display:block;font:400 clamp(72px,9vw,104px)/.82 "Inter Tight";letter-spacing:-.06em}
 .newcard{justify-content:center}
 .num{font:300 34px/1 "Inter Tight";letter-spacing:-.04em;min-width:44px}
-.cdrow{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-bottom:4px;border-bottom:1.5px solid rgba(26,25,24,.12);scroll-snap-type:x proximity}
+.cdrow{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px;margin-bottom:4px;border-bottom:1.5px solid rgba(26,25,24,.12)}
 .cd{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 4px;border-radius:3px;background:rgba(255,255,255,.55);scroll-snap-align:center;color:var(--ink)}
 .cd b{font:600 16px "Inter Tight"}.cd .lbl{margin:0;font-size:11px}.cd.hi{background:#ff8a1e}
 .chb{all:unset;cursor:pointer;font:inherit;border-radius:3px;padding:0 3px}.chb:hover,.chb:focus-visible{background:rgba(255,138,30,.35);outline:none}
@@ -547,7 +547,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="suggNew"){const ids=suggSongIds();const n={id:"p-"+uid(),name:"Mes suggestions",songs:ids};L.lists.push(n);saveL();SGS.keep.clear();SGS.shown=[];location.hash="l-"+n.id;setTimeout(()=>renSheet(n.id),50)}
   else if(b.id==="suggAdd"){sheet(`<h3 style="font-size:24px;text-transform:uppercase">Ajouter la sélection</h3>${L.lists.map(l=>`<div class="rrow"><span><b>${esc(l.name)}</b><br><span class="lbl">${l.songs.length} morceaux</span></span><button data-saddto="${esc(l.id)}">Ajouter</button></div>`).join("")}`)}
   else if(d.saddto){const l=L.lists.find(x=>x.id===d.saddto);if(l){for(const id of suggSongIds())if(!l.songs.includes(id))l.songs.push(id);saveL()}SGS.keep.clear();SGS.shown=[];closeSheet();location.hash="l-"+d.saddto}
-  else if(d.ch){const el=[...document.querySelectorAll(".cd")].find(x=>x.dataset.cdn===d.ch);document.querySelectorAll(".cd.hi").forEach(x=>x.classList.remove("hi"));if(el){el.classList.add("hi");el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}}
+  else if(d.ch){const el=[...document.querySelectorAll(".cd")].find(x=>x.dataset.cdn===d.ch);document.querySelectorAll(".cd.hi").forEach(x=>x.classList.remove("hi"));if(el){el.classList.add("hi");el.scrollIntoView({block:"nearest",behavior:"smooth"})}}
   else if(d.au)auAct(d.au);
   else if(d.arate){AU.rate=+d.arate;if(AU.ps)AU.ps.tempo=AU.rate;auUI()}
   else if(d.snext){sIdx++;const g=$("day");if(g)g.outerHTML=dayBento()}
