@@ -266,6 +266,15 @@ function list(id){const l=findList(id);if(!l)return home();$("backBtn").hidden=f
     ${plat==="spotify"?`<button class="pri" data-spexp="${esc(l.id)}" style="width:100%;margin-top:12px;background:#1ed760;border-color:#1ed760;color:#131a24">${SPT?"Créer cette liste dans mon Spotify":"Se connecter à Spotify et créer la liste"}</button>`:plat?`<button class="pri" data-export="${esc(l.id)}" style="width:100%;margin-top:12px">Envoyer cette liste vers ${PL[plat]}</button>`:""}</section>`;
   V.dataset.list=l.id}
 function renSheet(id){const l=findList(id);sheet(`<h3 style="font-size:26px;text-transform:uppercase">Nom de la liste</h3><input class="in" id="lnT" value="${esc(l.name)}" aria-label="Nom de la liste"><button class="pri" id="lnGo" data-lid="${esc(id)}" style="width:100%;margin-top:8px">Enregistrer</button>${l.songs.length?"":`<div class="b pink" style="margin-top:16px"><h3 style="font-size:18px">Connectez-vous à votre plateforme</h3><p class="lbl">Pour récupérer vos morceaux préférés au lieu de tout saisir.</p><button id="impAny" style="width:100%;margin-top:8px">Récupérer mes morceaux</button></div>`}`)}
+
+function pitchSheet(){const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  sheet(`<h3 style="font-size:24px;text-transform:uppercase">Changer la tonalité de la vidéo</h3>
+  <p>YouTube ne laisse aucune page modifier le son de ses vidéos. Il faut un petit outil en plus, à installer une seule fois.</p>
+  ${mob?`<div class="b pink" style="margin-top:12px"><h3 style="font-size:18px">Sur téléphone ou tablette</h3><p>Les navigateurs mobiles n'acceptent pas les extensions. Utilise l'appli <b>Moises</b> : elle change la tonalité, ralentit et peut retirer la guitare.</p></div>`:""}
+  <div class="b lime" style="margin-top:12px"><h3 style="font-size:18px">Sur ordinateur (Chrome) : Transpose</h3>
+  <ol style="padding-left:20px;line-height:1.6;margin:8px 0"><li>Installe l'extension gratuite Transpose.</li><li>Reviens sur cette fiche et lance la vidéo.</li><li>Clique sur l'icône Transpose, accepte l'autorisation pour les vidéos intégrées, puis règle la tonalité (+1, −2…).</li></ol>
+  <a href="https://chromewebstore.google.com/detail/transpose-pitch-loop-for/ioimlbgefgadofblnajllknopjboejda" target="_blank" rel="noopener"><button class="pri" style="width:100%">Installer Transpose</button></a></div>
+  <p class="lbl">Astuce : si tu changes la tonalité de la vidéo, règle la même valeur sur « Tonalité » dans la grille pour que les accords suivent.</p>`)}
 function sheet(html){$("sheetIn").innerHTML=html+`<button id="sheetX" style="width:100%;margin-top:14px">Fermer</button>`;$("sheet").hidden=false;const f=$("sheetIn").querySelector("input");if(f)f.focus()}
 const closeSheet=()=>{$("sheet").hidden=true;$("sheetIn").innerHTML=""};
 function addSheet(lid){const l=findList(lid);
@@ -303,6 +312,8 @@ function song(id,from){const s=SG(id);if(!s)return home();cur=s;capo=s.capo||0;s
       <div class="r5">${[.5,.6,.75,.9,1].map(r=>`<button data-rate="${r}" class="${r===1?"on":""}">${Math.round(r*100)}%</button>`).join("")}</div>
       <p class="lbl">Boucle · répéter un passage</p>
       <div class="r3b"><button id="la">Début A</button><button id="lb">Fin B</button><button id="lx">Effacer</button></div>
+      <p class="lbl">Tonalité de la vidéo</p>
+      <button id="pitchHelp" style="width:100%">Changer la tonalité de la vidéo</button>
     </section>
   </div><div>
     <section class="b mint" style="--tab:60%"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>Grille d'accords</h3><p>Change le capo : la grille suit.</p></div></div>
@@ -351,6 +362,7 @@ function metUI(){$("bpmV").textContent=met.bpm;const c=cfg();$("beats").innerHTM
 document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();return}const b=e.target.closest("button,[data-l]");if(!b)return;const d=b.dataset;
   if(d.l)location.hash="l-"+d.l;else if(d.s)location.hash="s-"+d.s+"~"+(d.from||"");
   else if(d.gnext){gIdx++;const g=$("gtr");if(g)g.outerHTML=gtrBento()}
+  else if(b.id==="pitchHelp")pitchSheet();
   else if(d.yf!==undefined){yearF=d.yf;home()}
   else if(d.all)location.hash="all";
   else if(d.sort){F.sort=d.sort;allView()}
