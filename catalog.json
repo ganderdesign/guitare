@@ -1,0 +1,1367 @@
+[
+{
+"id": "c-the-rolling-stones-satisfaction",
+"t": "Satisfaction",
+"a": "The Rolling Stones",
+"d": "60",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-rolling-stones-paint-it-black",
+"t": "Paint It Black",
+"a": "The Rolling Stones",
+"d": "60",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-animals-house-of-the-rising-sun",
+"t": "House of the Rising Sun",
+"a": "The Animals",
+"d": "60",
+"styles": [
+"Rock",
+"Folk"
+]
+},
+{
+"id": "c-jimi-hendrix-hey-joe",
+"t": "Hey Joe",
+"a": "Jimi Hendrix",
+"d": "60",
+"styles": [
+"Rock",
+"Blues"
+]
+},
+{
+"id": "c-cream-sunshine-of-your-love",
+"t": "Sunshine of Your Love",
+"a": "Cream",
+"d": "60",
+"styles": [
+"Rock",
+"Blues"
+]
+},
+{
+"id": "c-steppenwolf-born-to-be-wild",
+"t": "Born to Be Wild",
+"a": "Steppenwolf",
+"d": "60",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-kinks-you-really-got-me",
+"t": "You Really Got Me",
+"a": "The Kinks",
+"d": "60",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-beatles-day-tripper",
+"t": "Day Tripper",
+"a": "The Beatles",
+"d": "60",
+"styles": [
+"Rock",
+"Pop"
+]
+},
+{
+"id": "c-the-doors-light-my-fire",
+"t": "Light My Fire",
+"a": "The Doors",
+"d": "60",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-deep-purple-smoke-on-the-water",
+"t": "Smoke on the Water",
+"a": "Deep Purple",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-lynyrd-skynyrd-sweet-home-alabama",
+"t": "Sweet Home Alabama",
+"a": "Lynyrd Skynyrd",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-eagles-hotel-california",
+"t": "Hotel California",
+"a": "Eagles",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-led-zeppelin-stairway-to-heaven",
+"t": "Stairway to Heaven",
+"a": "Led Zeppelin",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-led-zeppelin-whole-lotta-love",
+"t": "Whole Lotta Love",
+"a": "Led Zeppelin",
+"d": "60",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-ac-dc-highway-to-hell",
+"t": "Highway to Hell",
+"a": "AC/DC",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-rolling-stones-brown-sugar",
+"t": "Brown Sugar",
+"a": "The Rolling Stones",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-derek-and-the-dominos-layla",
+"t": "Layla",
+"a": "Derek and the Dominos",
+"d": "70",
+"styles": [
+"Rock",
+"Blues"
+]
+},
+{
+"id": "c-creedence-clearwater-revival-bad-moon-rising",
+"t": "Bad Moon Rising",
+"a": "Creedence Clearwater Revival",
+"d": "60",
+"styles": [
+"Rock",
+"Country"
+]
+},
+{
+"id": "c-creedence-clearwater-revival-proud-mary",
+"t": "Proud Mary",
+"a": "Creedence Clearwater Revival",
+"d": "60",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-dire-straits-sultans-of-swing",
+"t": "Sultans of Swing",
+"a": "Dire Straits",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-boston-more-than-a-feeling",
+"t": "More Than a Feeling",
+"a": "Boston",
+"d": "70",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-guns-n-roses-sweet-child-o-mine",
+"t": "Sweet Child O' Mine",
+"a": "Guns N' Roses",
+"d": "80",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-ac-dc-back-in-black",
+"t": "Back in Black",
+"a": "AC/DC",
+"d": "80",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-bon-jovi-livin-on-a-prayer",
+"t": "Livin' on a Prayer",
+"a": "Bon Jovi",
+"d": "80",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-dire-straits-money-for-nothing",
+"t": "Money for Nothing",
+"a": "Dire Straits",
+"d": "80",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-u2-with-or-without-you",
+"t": "With or Without You",
+"a": "U2",
+"d": "80",
+"styles": [
+"Rock",
+"Pop"
+]
+},
+{
+"id": "c-the-clash-should-i-stay-or-should-i-go",
+"t": "Should I Stay or Should I Go",
+"a": "The Clash",
+"d": "80",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-neil-young-rockin-in-the-free-world",
+"t": "Rockin' in the Free World",
+"a": "Neil Young",
+"d": "80",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-police-every-breath-you-take",
+"t": "Every Breath You Take",
+"a": "The Police",
+"d": "80",
+"styles": [
+"Pop",
+"Rock"
+]
+},
+{
+"id": "c-tom-petty-free-fallin",
+"t": "Free Fallin'",
+"a": "Tom Petty",
+"d": "80",
+"styles": [
+"Rock",
+"Folk"
+]
+},
+{
+"id": "c-nirvana-smells-like-teen-spirit",
+"t": "Smells Like Teen Spirit",
+"a": "Nirvana",
+"d": "90",
+"styles": [
+"Rock",
+"Grunge"
+]
+},
+{
+"id": "c-nirvana-come-as-you-are",
+"t": "Come As You Are",
+"a": "Nirvana",
+"d": "90",
+"styles": [
+"Rock",
+"Grunge"
+]
+},
+{
+"id": "c-nirvana-lithium",
+"t": "Lithium",
+"a": "Nirvana",
+"d": "90",
+"styles": [
+"Rock",
+"Grunge"
+]
+},
+{
+"id": "c-pearl-jam-black",
+"t": "Black",
+"a": "Pearl Jam",
+"d": "90",
+"styles": [
+"Rock",
+"Grunge"
+]
+},
+{
+"id": "c-radiohead-creep",
+"t": "Creep",
+"a": "Radiohead",
+"d": "90",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-blur-song-2",
+"t": "Song 2",
+"a": "Blur",
+"d": "90",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-oasis-don-t-look-back-in-anger",
+"t": "Don't Look Back in Anger",
+"a": "Oasis",
+"d": "90",
+"styles": [
+"Rock",
+"Pop"
+]
+},
+{
+"id": "c-green-day-basket-case",
+"t": "Basket Case",
+"a": "Green Day",
+"d": "90",
+"styles": [
+"Rock",
+"Punk"
+]
+},
+{
+"id": "c-red-hot-chili-peppers-under-the-bridge",
+"t": "Under the Bridge",
+"a": "Red Hot Chili Peppers",
+"d": "90",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-verve-bitter-sweet-symphony",
+"t": "Bitter Sweet Symphony",
+"a": "The Verve",
+"d": "90",
+"styles": [
+"Rock",
+"Pop"
+]
+},
+{
+"id": "c-pulp-common-people",
+"t": "Common People",
+"a": "Pulp",
+"d": "90",
+"styles": [
+"Rock",
+"Pop"
+]
+},
+{
+"id": "c-foo-fighters-everlong",
+"t": "Everlong",
+"a": "Foo Fighters",
+"d": "90",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-r-e-m-losing-my-religion",
+"t": "Losing My Religion",
+"a": "R.E.M.",
+"d": "90",
+"styles": [
+"Rock",
+"Pop"
+]
+},
+{
+"id": "c-the-white-stripes-seven-nation-army",
+"t": "Seven Nation Army",
+"a": "The White Stripes",
+"d": "2000",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-killers-mr-brightside",
+"t": "Mr. Brightside",
+"a": "The Killers",
+"d": "2000",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-the-strokes-last-nite",
+"t": "Last Nite",
+"a": "The Strokes",
+"d": "2000",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-kings-of-leon-use-somebody",
+"t": "Use Somebody",
+"a": "Kings of Leon",
+"d": "2000",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-arctic-monkeys-i-bet-you-look-good-on-the-dancefloor",
+"t": "I Bet You Look Good on the Dancefloor",
+"a": "Arctic Monkeys",
+"d": "2000",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-arctic-monkeys-do-i-wanna-know",
+"t": "Do I Wanna Know?",
+"a": "Arctic Monkeys",
+"d": "2010",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-red-hot-chili-peppers-can-t-stop",
+"t": "Can't Stop",
+"a": "Red Hot Chili Peppers",
+"d": "2000",
+"styles": [
+"Rock",
+"Funk"
+]
+},
+{
+"id": "c-green-day-boulevard-of-broken-dreams",
+"t": "Boulevard of Broken Dreams",
+"a": "Green Day",
+"d": "2000",
+"styles": [
+"Rock"
+]
+},
+{
+"id": "c-coldplay-yellow",
+"t": "Yellow",
+"a": "Coldplay",
+"d": "2000",
+"styles": [
+"Pop",
+"Rock"
+]
+},
+{
+"id": "c-coldplay-viva-la-vida",
+"t": "Viva la Vida",
+"a": "Coldplay",
+"d": "2000",
+"styles": [
+"Pop"
+]
+},
+{
+"id": "c-the-beatles-hey-jude",
+"t": "Hey Jude",
+"a": "The Beatles",
+"d": "60",
+"styles": [
+"Pop",
+"Rock"
+]
+},
+{
+"id": "c-the-beatles-here-comes-the-sun",
+"t": "Here Comes the Sun",
+"a": "The Beatles",
+"d": "60",
+"styles": [
+"Pop",
+"Folk"
+]
+},
+{
+"id": "c-the-beatles-let-it-be",
+"t": "Let It Be",
+"a": "The Beatles",
+"d": "70",
+"styles": [
+"Pop"
+]
+},
+{
+"id": "c-van-morrison-brown-eyed-girl",
+"t": "Brown Eyed Girl",
+"a": "Van Morrison",
+"d": "60",
+"styles": [
+"Pop",
+"Rock"
+]
+},
+{
+"id": "c-vance-joy-riptide",
+"t": "Riptide",
+"a": "Vance Joy",
+"d": "2010",
+"styles": [
+"Pop",
+"Folk"
+]
+},
+{
+"id": "c-the-lumineers-ho-hey",
+"t": "Ho Hey",
+"a": "The Lumineers",
+"d": "2010",
+"styles": [
+"Folk",
+"Pop"
+]
+},
+{
+"id": "c-ed-sheeran-shape-of-you",
+"t": "Shape of You",
+"a": "Ed Sheeran",
+"d": "2010",
+"styles": [
+"Pop"
+]
+},
+{
+"id": "c-ed-sheeran-perfect",
+"t": "Perfect",
+"a": "Ed Sheeran",
+"d": "2010",
+"styles": [
+"Pop",
+"Ballade"
+]
+},
+{
+"id": "c-ed-sheeran-thinking-out-loud",
+"t": "Thinking Out Loud",
+"a": "Ed Sheeran",
+"d": "2010",
+"styles": [
+"Pop",
+"Ballade"
+]
+},
+{
+"id": "c-jeff-buckley-hallelujah",
+"t": "Hallelujah",
+"a": "Jeff Buckley",
+"d": "90",
+"styles": [
+"Folk",
+"Ballade"
+]
+},
+{
+"id": "c-jason-mraz-i-m-yours",
+"t": "I'm Yours",
+"a": "Jason Mraz",
+"d": "2000",
+"styles": [
+"Pop"
+]
+},
+{
+"id": "c-gotye-somebody-that-i-used-to-know",
+"t": "Somebody That I Used to Know",
+"a": "Gotye",
+"d": "2010",
+"styles": [
+"Pop"
+]
+},
+{
+"id": "c-george-ezra-budapest",
+"t": "Budapest",
+"a": "George Ezra",
+"d": "2010",
+"styles": [
+"Pop",
+"Folk"
+]
+},
+{
+"id": "c-passenger-let-her-go",
+"t": "Let Her Go",
+"a": "Passenger",
+"d": "2010",
+"styles": [
+"Folk",
+"Pop"
+]
+},
+{
+"id": "c-bob-dylan-blowin-in-the-wind",
+"t": "Blowin' in the Wind",
+"a": "Bob Dylan",
+"d": "60",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-simon-garfunkel-the-sound-of-silence",
+"t": "The Sound of Silence",
+"a": "Simon & Garfunkel",
+"d": "60",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-simon-garfunkel-the-boxer",
+"t": "The Boxer",
+"a": "Simon & Garfunkel",
+"d": "60",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-simon-garfunkel-mrs-robinson",
+"t": "Mrs. Robinson",
+"a": "Simon & Garfunkel",
+"d": "60",
+"styles": [
+"Folk",
+"Pop"
+]
+},
+{
+"id": "c-tracy-chapman-fast-car",
+"t": "Fast Car",
+"a": "Tracy Chapman",
+"d": "80",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-neil-young-heart-of-gold",
+"t": "Heart of Gold",
+"a": "Neil Young",
+"d": "70",
+"styles": [
+"Folk",
+"Country"
+]
+},
+{
+"id": "c-neil-young-harvest-moon",
+"t": "Harvest Moon",
+"a": "Neil Young",
+"d": "90",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-james-taylor-fire-and-rain",
+"t": "Fire and Rain",
+"a": "James Taylor",
+"d": "70",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-joni-mitchell-big-yellow-taxi",
+"t": "Big Yellow Taxi",
+"a": "Joni Mitchell",
+"d": "70",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-kansas-dust-in-the-wind",
+"t": "Dust in the Wind",
+"a": "Kansas",
+"d": "70",
+"styles": [
+"Folk",
+"Rock"
+]
+},
+{
+"id": "c-of-monsters-and-men-little-talks",
+"t": "Little Talks",
+"a": "Of Monsters and Men",
+"d": "2010",
+"styles": [
+"Folk",
+"Pop"
+]
+},
+{
+"id": "c-bon-iver-skinny-love",
+"t": "Skinny Love",
+"a": "Bon Iver",
+"d": "2000",
+"styles": [
+"Folk"
+]
+},
+{
+"id": "c-johnny-cash-hurt",
+"t": "Hurt",
+"a": "Johnny Cash",
+"d": "2000",
+"styles": [
+"Country",
+"Folk"
+]
+},
+{
+"id": "c-the-blues-brothers-sweet-home-chicago",
+"t": "Sweet Home Chicago",
+"a": "The Blues Brothers",
+"d": "80",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-b-b-king-the-thrill-is-gone",
+"t": "The Thrill Is Gone",
+"a": "B.B. King",
+"d": "60",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-stevie-ray-vaughan-pride-and-joy",
+"t": "Pride and Joy",
+"a": "Stevie Ray Vaughan",
+"d": "80",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-stevie-ray-vaughan-texas-flood",
+"t": "Texas Flood",
+"a": "Stevie Ray Vaughan",
+"d": "80",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-cream-crossroads",
+"t": "Crossroads",
+"a": "Cream",
+"d": "60",
+"styles": [
+"Blues",
+"Rock"
+]
+},
+{
+"id": "c-eric-clapton-before-you-accuse-me",
+"t": "Before You Accuse Me",
+"a": "Eric Clapton",
+"d": "80",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-john-lee-hooker-boom-boom",
+"t": "Boom Boom",
+"a": "John Lee Hooker",
+"d": "60",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-muddy-waters-hoochie-coochie-man",
+"t": "Hoochie Coochie Man",
+"a": "Muddy Waters",
+"d": "50",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-jimi-hendrix-red-house",
+"t": "Red House",
+"a": "Jimi Hendrix",
+"d": "60",
+"styles": [
+"Blues"
+]
+},
+{
+"id": "c-charles-aznavour-la-boheme",
+"t": "La Bohème",
+"a": "Charles Aznavour",
+"d": "60",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-nino-ferrer-le-sud",
+"t": "Le Sud",
+"a": "Nino Ferrer",
+"d": "70",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-joe-dassin-les-champs-elysees",
+"t": "Les Champs-Élysées",
+"a": "Joe Dassin",
+"d": "60",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-indochine-l-aventurier",
+"t": "L'Aventurier",
+"a": "Indochine",
+"d": "80",
+"styles": [
+"Chanson française",
+"Rock"
+]
+},
+{
+"id": "c-telephone-cendrillon",
+"t": "Cendrillon",
+"a": "Téléphone",
+"d": "80",
+"styles": [
+"Chanson française",
+"Rock"
+]
+},
+{
+"id": "c-telephone-un-autre-monde",
+"t": "Un autre monde",
+"a": "Téléphone",
+"d": "80",
+"styles": [
+"Chanson française",
+"Rock"
+]
+},
+{
+"id": "c-alain-souchon-foule-sentimentale",
+"t": "Foule sentimentale",
+"a": "Alain Souchon",
+"d": "90",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-francis-cabrel-la-corrida",
+"t": "La Corrida",
+"a": "Francis Cabrel",
+"d": "90",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-francis-cabrel-petite-marie",
+"t": "Petite Marie",
+"a": "Francis Cabrel",
+"d": "70",
+"styles": [
+"Chanson française",
+"Folk"
+]
+},
+{
+"id": "c-francis-cabrel-je-l-aime-a-mourir",
+"t": "Je l'aime à mourir",
+"a": "Francis Cabrel",
+"d": "70",
+"styles": [
+"Chanson française",
+"Folk"
+]
+},
+{
+"id": "c-daniel-balavoine-le-chanteur",
+"t": "Le Chanteur",
+"a": "Daniel Balavoine",
+"d": "70",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-renaud-mistral-gagnant",
+"t": "Mistral gagnant",
+"a": "Renaud",
+"d": "80",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-georges-brassens-les-copains-d-abord",
+"t": "Les Copains d'abord",
+"a": "Georges Brassens",
+"d": "60",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-hugues-aufray-santiano",
+"t": "Santiano",
+"a": "Hugues Aufray",
+"d": "60",
+"styles": [
+"Chanson française",
+"Folk"
+]
+},
+{
+"id": "c-zebda-tomber-la-chemise",
+"t": "Tomber la chemise",
+"a": "Zebda",
+"d": "90",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-zaz-je-veux",
+"t": "Je veux",
+"a": "Zaz",
+"d": "2010",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-mylene-farmer-desenchantee",
+"t": "Désenchantée",
+"a": "Mylène Farmer",
+"d": "90",
+"styles": [
+"Chanson française",
+"Pop"
+]
+},
+{
+"id": "c-noir-desir-le-vent-nous-portera",
+"t": "Le vent nous portera",
+"a": "Noir Désir",
+"d": "2000",
+"styles": [
+"Chanson française",
+"Rock"
+]
+},
+{
+"id": "c-noir-desir-aux-sombres-heros-de-l-amer",
+"t": "Aux sombres héros de l'amer",
+"a": "Noir Désir",
+"d": "80",
+"styles": [
+"Chanson française",
+"Rock"
+]
+},
+{
+"id": "c-clara-luciani-la-grenade",
+"t": "La Grenade",
+"a": "Clara Luciani",
+"d": "2010",
+"styles": [
+"Chanson française",
+"Pop"
+]
+},
+{
+"id": "c-edith-piaf-l-hymne-a-l-amour",
+"t": "L'Hymne à l'amour",
+"a": "Édith Piaf",
+"d": "50",
+"styles": [
+"Chanson française"
+]
+},
+{
+"id": "c-bob-marley-redemption-song",
+"t": "Redemption Song",
+"a": "Bob Marley",
+"d": "80",
+"styles": [
+"Reggae",
+"Folk"
+]
+},
+{
+"id": "c-bob-marley-no-woman-no-cry",
+"t": "No Woman, No Cry",
+"a": "Bob Marley",
+"d": "70",
+"styles": [
+"Reggae"
+]
+},
+{
+"id": "c-bob-marley-three-little-birds",
+"t": "Three Little Birds",
+"a": "Bob Marley",
+"d": "70",
+"styles": [
+"Reggae"
+]
+},
+{
+"id": "c-bob-marley-is-this-love",
+"t": "Is This Love",
+"a": "Bob Marley",
+"d": "70",
+"styles": [
+"Reggae"
+]
+},
+{
+"id": "c-bob-marley-could-you-be-loved",
+"t": "Could You Be Loved",
+"a": "Bob Marley",
+"d": "80",
+"styles": [
+"Reggae"
+]
+},
+{
+"id": "c-ub40-red-red-wine",
+"t": "Red Red Wine",
+"a": "UB40",
+"d": "80",
+"styles": [
+"Reggae",
+"Pop"
+]
+},
+{
+"id": "c-otis-redding-sittin-on-the-dock-of-the-bay",
+"t": "(Sittin' On) The Dock of the Bay",
+"a": "Otis Redding",
+"d": "60",
+"styles": [
+"Soul"
+]
+},
+{
+"id": "c-stevie-wonder-superstition",
+"t": "Superstition",
+"a": "Stevie Wonder",
+"d": "70",
+"styles": [
+"Funk",
+"Soul"
+]
+},
+{
+"id": "c-daft-punk-get-lucky",
+"t": "Get Lucky",
+"a": "Daft Punk",
+"d": "2010",
+"styles": [
+"Funk",
+"Pop"
+]
+},
+{
+"id": "c-bill-withers-ain-t-no-sunshine",
+"t": "Ain't No Sunshine",
+"a": "Bill Withers",
+"d": "70",
+"styles": [
+"Soul",
+"Folk"
+]
+},
+{
+"id": "c-bill-withers-lean-on-me",
+"t": "Lean on Me",
+"a": "Bill Withers",
+"d": "70",
+"styles": [
+"Soul"
+]
+},
+{
+"id": "c-chic-le-freak",
+"t": "Le Freak",
+"a": "Chic",
+"d": "70",
+"styles": [
+"Funk"
+]
+},
+{
+"id": "c-amy-winehouse-valerie",
+"t": "Valerie",
+"a": "Amy Winehouse",
+"d": "2000",
+"styles": [
+"Soul",
+"Pop"
+]
+},
+{
+"id": "c-aretha-franklin-respect",
+"t": "Respect",
+"a": "Aretha Franklin",
+"d": "60",
+"styles": [
+"Soul"
+]
+},
+{
+"id": "c-james-brown-i-got-you-i-feel-good",
+"t": "I Got You (I Feel Good)",
+"a": "James Brown",
+"d": "60",
+"styles": [
+"Funk",
+"Soul"
+]
+},
+{
+"id": "c-dolly-parton-jolene",
+"t": "Jolene",
+"a": "Dolly Parton",
+"d": "70",
+"styles": [
+"Country"
+]
+},
+{
+"id": "c-johnny-cash-ring-of-fire",
+"t": "Ring of Fire",
+"a": "Johnny Cash",
+"d": "60",
+"styles": [
+"Country"
+]
+},
+{
+"id": "c-johnny-cash-folsom-prison-blues",
+"t": "Folsom Prison Blues",
+"a": "Johnny Cash",
+"d": "50",
+"styles": [
+"Country",
+"Blues"
+]
+},
+{
+"id": "c-john-denver-take-me-home-country-roads",
+"t": "Take Me Home, Country Roads",
+"a": "John Denver",
+"d": "70",
+"styles": [
+"Country",
+"Folk"
+]
+},
+{
+"id": "c-old-crow-medicine-show-wagon-wheel",
+"t": "Wagon Wheel",
+"a": "Old Crow Medicine Show",
+"d": "2000",
+"styles": [
+"Country",
+"Folk"
+]
+},
+{
+"id": "c-chris-stapleton-tennessee-whiskey",
+"t": "Tennessee Whiskey",
+"a": "Chris Stapleton",
+"d": "2010",
+"styles": [
+"Country",
+"Soul"
+]
+},
+{
+"id": "c-metallica-enter-sandman",
+"t": "Enter Sandman",
+"a": "Metallica",
+"d": "90",
+"styles": [
+"Metal"
+]
+},
+{
+"id": "c-metallica-nothing-else-matters",
+"t": "Nothing Else Matters",
+"a": "Metallica",
+"d": "90",
+"styles": [
+"Metal",
+"Ballade"
+]
+},
+{
+"id": "c-black-sabbath-paranoid",
+"t": "Paranoid",
+"a": "Black Sabbath",
+"d": "70",
+"styles": [
+"Metal",
+"Rock"
+]
+},
+{
+"id": "c-black-sabbath-iron-man",
+"t": "Iron Man",
+"a": "Black Sabbath",
+"d": "70",
+"styles": [
+"Metal"
+]
+},
+{
+"id": "c-motorhead-ace-of-spades",
+"t": "Ace of Spades",
+"a": "Motörhead",
+"d": "80",
+"styles": [
+"Metal",
+"Rock"
+]
+},
+{
+"id": "c-iron-maiden-the-trooper",
+"t": "The Trooper",
+"a": "Iron Maiden",
+"d": "80",
+"styles": [
+"Metal"
+]
+},
+{
+"id": "c-anonyme-romance-anonyme",
+"t": "Romance anonyme",
+"a": "Anonyme",
+"d": "ancien",
+"styles": [
+"Classique"
+]
+},
+{
+"id": "c-narciso-yepes-jeux-interdits-theme",
+"t": "Jeux interdits (thème)",
+"a": "Narciso Yepes",
+"d": "50",
+"styles": [
+"Classique"
+]
+},
+{
+"id": "c-isaac-albeniz-asturias",
+"t": "Asturias",
+"a": "Isaac Albéniz",
+"d": "ancien",
+"styles": [
+"Classique"
+]
+},
+{
+"id": "c-francisco-tarrega-lagrima",
+"t": "Lágrima",
+"a": "Francisco Tárrega",
+"d": "ancien",
+"styles": [
+"Classique"
+]
+},
+{
+"id": "c-francisco-tarrega-recuerdos-de-la-alhambra",
+"t": "Recuerdos de la Alhambra",
+"a": "Francisco Tárrega",
+"d": "ancien",
+"styles": [
+"Classique"
+]
+},
+{
+"id": "c-erik-satie-gymnopedie-n-1",
+"t": "Gymnopédie n° 1",
+"a": "Erik Satie",
+"d": "ancien",
+"styles": [
+"Classique"
+]
+},
+{
+"id": "c-jean-sebastien-bach-prelude-de-la-suite-n-1-bwv-1007",
+"t": "Prélude de la Suite n° 1 BWV 1007",
+"a": "Jean-Sébastien Bach",
+"d": "ancien",
+"styles": [
+"Classique"
+]
+},
+{
+"id": "c-johann-pachelbel-canon-en-re",
+"t": "Canon en ré",
+"a": "Johann Pachelbel",
+"d": "ancien",
+"styles": [
+"Classique"
+]
+}
+]

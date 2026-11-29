@@ -71,7 +71,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:3
 select{font:600 17px "Inter Tight";min-height:52px;width:100%;border-radius:3px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:0 18px;margin-top:8px}
 .bar{display:flex;justify-content:center;gap:10px;border-radius:30px;padding:10px}
 .empty{color:#cfcac2;padding:20px}
-.conn .chips{margin-top:12px}.conn{margin-top:8px}
+.conn{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px 14px;margin-top:6px}.conn .chips{margin:0;gap:6px}.conn button{min-height:40px;padding:0 12px;font-size:15px}
 .fil{margin:12px 0 6px}.fil button{border-color:rgba(255,255,255,.35);color:#eeeae3;min-height:44px}.fil button.on{background:#ff8a1e;color:var(--ink);border-color:#ff8a1e}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 8px}
 .intro{max-width:62ch;margin-top:10px!important;font-size:15px;color:var(--ink)!important;opacity:.75}
@@ -293,6 +293,31 @@ async function auAct(k){if(!AU.buf)return;A();const dur=AU.buf.duration;
   else if(k==="del"){auReset();await idbSet(AU.sid,null);AU.name=""}
   auUI()}
 
+
+// ---------- suggestions selon les goûts ----------
+let CAT=null;const SGS={styles:new Set(),decs:new Set(),shown:[],keep:new Set(),seen:new Set()};
+const DECS=[["ancien","Avant 1950"],["50","Années 50"],["60","60"],["70","70"],["80","80"],["90","90"],["2000","2000"],["2010","2010 et après"]];
+const nk=(a,t)=>(String(a)+"|"+String(t)).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9|]/g,"");
+async function loadCat(){if(!CAT){try{CAT=await (await fetch("catalog.json")).json()}catch(e){CAT=[]}}return CAT}
+function suggPick(n){const inLists=new Set(allLists().flatMap(l=>l.songs).map(SG).filter(Boolean).map(s=>nk(s.a,s.t)));
+  const pool=CAT.filter(c=>!inLists.has(nk(c.a,c.t))&&!SGS.seen.has(c.id)&&!SGS.keep.has(c.id));
+  const sc=c=>(SGS.styles.size&&c.styles.some(s=>SGS.styles.has(s))?4:0)+(SGS.decs.size&&SGS.decs.has(c.d)?2:0)+Math.random()*1.5;
+  return pool.map(c=>[sc(c),c]).sort((x,y)=>y[0]-x[0]).slice(0,n).map(x=>x[1])}
+async function suggView(){$("backBtn").hidden=false;$("backBtn").dataset.to="home";await loadCat();
+  const allStyles=[...new Set(CAT.flatMap(c=>c.styles))].sort((a,b)=>a.localeCompare(b));
+  V.innerHTML=`<section class="b pink title"><span class="kicker">Suggestions</span><h2>Selon vos goûts</h2><p>Choisis des styles et, si tu veux, une époque. Ce sont des préférences, pas des filtres stricts.</p>
+    <p class="lbl">Styles</p><div class="chips">${allStyles.map(s=>`<button data-sst="${esc(s)}" class="${SGS.styles.has(s)?"on":""}">${esc(s)}</button>`).join("")}</div>
+    <p class="lbl">Époque (facultatif)</p><div class="chips">${DECS.map(([k,v])=>`<button data-sdec="${k}" class="${SGS.decs.has(k)?"on":""}">${v}</button>`).join("")}</div>
+    <button class="pri" id="suggGo" style="width:100%;margin-top:14px">${SGS.shown.length?"Relancer avec ces goûts":"Proposer 10 morceaux"}</button></section><div id="suggRes"></div>`;
+  drawSugg()}
+function drawSugg(){const box=$("suggRes");if(!box)return;if(!SGS.shown.length){box.innerHTML="";return}const byId=Object.fromEntries(CAT.map(c=>[c.id,c]));
+  const keep=[...SGS.keep].map(id=>byId[id]).filter(Boolean),fresh=SGS.shown.filter(c=>!SGS.keep.has(c.id));
+  box.innerHTML=[...keep,...fresh].map((c,i)=>`<div class="song ${SGS.keep.has(c.id)?"lime":["mint","sand","blue"][i%3]}"><button class="smain" data-skeep="${esc(c.id)}" aria-pressed="${SGS.keep.has(c.id)}"><span class="num">${SGS.keep.has(c.id)?"✓":"+"}</span><span><span class="t">${esc(c.t)}</span><br><span class="a">${esc(c.a)} · ${esc(c.styles.join(", "))} · ${esc((DECS.find(d=>d[0]===c.d)||["",""])[1])}</span></span></button></div>`).join("")+
+  `<section class="b sand"><p style="margin:0 0 10px">${SGS.keep.size?`<b>${SGS.keep.size} morceau${SGS.keep.size>1?"x":""} gardé${SGS.keep.size>1?"s":""}.</b> `:""}Touche un morceau pour le garder, puis relance : les autres sont remplacés.</p>
+   <div class="acts"><button id="suggMore">↻ Nouvelles propositions</button><button class="pri" id="suggNew" ${SGS.keep.size?"":"disabled"}>Créer une playlist avec la sélection</button><button id="suggAdd" ${SGS.keep.size&&L.lists.length?"":"disabled"}>Ajouter à une liste existante</button></div></section>`}
+function suggSongIds(){const byId=Object.fromEntries(CAT.map(c=>[c.id,c]));const idx={};for(const [id,s] of Object.entries({...D.songs,...(D.suggestions||{}),...L.songs}))idx[nk(s.a,s.t)]=id;
+  return [...SGS.keep].map(id=>byId[id]).filter(Boolean).map(c=>{let id=idx[nk(c.a,c.t)];if(!id){id="m-"+uid();L.songs[id]={t:c.t,a:c.a,y:[],styles:c.styles,key:"",capo:0,bpm:null,sig:4,groove:"click",versions:[],grid:[],local:1}}return id})}
+
 // ---------- vues ----------
 const COL=["pink","lime","mint","sand","blue"];
 const ICO={play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -312,12 +337,12 @@ let plat="";try{plat=localStorage.getItem("setlists_plat")||""}catch(e){}
 const PL={spotify:"Spotify",deezer:"Deezer",apple:"Apple Music",ytm:"YouTube Music",youtube:"YouTube"};
 let yearF="";
 function home(){$("backBtn").hidden=true;$("intro").hidden=false;const A=allLists();const years=[...new Set(A.map(l=>l.year).filter(Boolean))].sort((a,b)=>b-a);
-  const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF));const nAll=Object.keys({...D.songs,...L.songs}).length;
+  const shown=A.filter(l=>!yearF||(yearF==="none"?!l.year:String(l.year)===yearF)).sort((x,y)=>(y.year||0)-(x.year||0));const nAll=Object.keys({...D.songs,...L.songs}).length;
   V.innerHTML=`<div class="duo">${gtrBento()}${dayBento()}</div><div class="chips fil"><button data-yf="" class="${yearF?"":"on"}">Toutes</button>${years.map(y=>`<button data-yf="${y}" class="${yearF==y?"on":""}">${y}</button>`).join("")}${A.some(l=>!l.year)?`<button data-yf="none" class="${yearF==="none"?"on":""}">Sans année</button>`:""}</div>
-  <div class="grid2"><button class="card mint" data-all="1"><span class="kicker">Répertoire · recherche et filtres</span><h2>Tous les morceaux</h2><span class="bignum"><b>${String(nAll).padStart(2,"0")}</b>morceaux</span></button>
+  <div class="grid2">
   ${shown.map((l,i)=>`<button class="card ${COL[i%COL.length]}" data-l="${esc(l.id)}"><span class="kicker">${l.ro?"Liste du groupe":"Ma liste"}${l.year?" · "+esc(l.year):""}</span><h2>${esc(l.name)}</h2><ol>${l.songs.slice(0,4).map(id=>SG(id)?`<li>${esc(SG(id).t)}</li>`:"").join("")}</ol><span class="bignum"><b>${String(l.songs.length).padStart(2,"0")}</b>morceaux</span></button>`).join("")}
   <button class="card newcard" id="newList"><span class="plus">+</span><h2>Nouvelle liste</h2><span class="lbl" style="color:#c9d2df">Tes envies, un concert, une soirée…</span></button>
-  <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button></div><section class="b sand conn"><div class="head" style="margin:0"><span class="dot">${ICO.note}</span><div><h3>Vous avez une plateforme ?</h3><p>Connectez-vous pour récupérer vos playlists et vos morceaux préférés.</p></div></div><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section>`}
+  <button class="card newcard" id="impAny"><span class="plus" style="color:#f6d2e7">♫</span><h2>Récupérer mes morceaux</h2><span class="lbl" style="color:#c9d2df">Spotify, Deezer, Apple Music, YouTube…</span></button><button class="card newcard" id="suggBtn"><span class="plus">✦</span><h2>Suggestions selon vos goûts</h2><span class="lbl" style="color:#c9d2df">Styles, époque : 10 idées à la fois</span></button><button class="card mint" data-all="1"><span class="kicker">Répertoire · recherche et filtres</span><h2>Tous les morceaux</h2><span class="bignum"><b>${String(nAll).padStart(2,"0")}</b>morceaux</span></button></div><section class="b sand conn"><span class="kicker">Vous avez une plateforme ?</span><div class="chips">${IMP.map(([k,v])=>`<button data-imp="${k}">${v}</button>`).join("")}</div></section>`}
 let F={q:"",style:"",artist:"",year:"",list:"",sort:"t"};
 function allView(){$("backBtn").hidden=false;$("backBtn").dataset.to="home";const S={...D.songs,...L.songs};const E=Object.entries(S);
   const yrs=s=>(s.y||[]);const styles=[...new Set(E.flatMap(([,s])=>s.styles||[]))].sort();const artists=[...new Set(E.map(([,s])=>s.a))].sort((a,b)=>a.localeCompare(b));
@@ -438,6 +463,14 @@ function metUI(){$("bpmV").textContent=met.bpm;const c=cfg();$("beats").innerHTM
 // ---------- événements ----------
 document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();return}const b=e.target.closest("button,[data-l]");if(!b)return;const d=b.dataset;
   if(d.l)location.hash="l-"+d.l;else if(d.s)location.hash="s-"+d.s+"~"+(d.from||"");
+  else if(b.id==="suggBtn")location.hash="sugg";
+  else if(d.sst){SGS.styles.has(d.sst)?SGS.styles.delete(d.sst):SGS.styles.add(d.sst);b.classList.toggle("on")}
+  else if(d.sdec){SGS.decs.has(d.sdec)?SGS.decs.delete(d.sdec):SGS.decs.add(d.sdec);b.classList.toggle("on")}
+  else if(b.id==="suggGo"||b.id==="suggMore"){SGS.shown.forEach(c=>{if(!SGS.keep.has(c.id))SGS.seen.add(c.id)});SGS.shown=suggPick(Math.max(0,10-SGS.keep.size));if(!SGS.shown.length&&!SGS.keep.size){SGS.seen.clear();SGS.shown=suggPick(10)}drawSugg();if(b.id==="suggGo")$("suggRes").scrollIntoView({behavior:"smooth"})}
+  else if(d.skeep){SGS.keep.has(d.skeep)?SGS.keep.delete(d.skeep):SGS.keep.add(d.skeep);drawSugg()}
+  else if(b.id==="suggNew"){const ids=suggSongIds();const n={id:"p-"+uid(),name:"Mes suggestions",songs:ids};L.lists.push(n);saveL();SGS.keep.clear();SGS.shown=[];location.hash="l-"+n.id;setTimeout(()=>renSheet(n.id),50)}
+  else if(b.id==="suggAdd"){sheet(`<h3 style="font-size:24px;text-transform:uppercase">Ajouter la sélection</h3>${L.lists.map(l=>`<div class="rrow"><span><b>${esc(l.name)}</b><br><span class="lbl">${l.songs.length} morceaux</span></span><button data-saddto="${esc(l.id)}">Ajouter</button></div>`).join("")}`)}
+  else if(d.saddto){const l=L.lists.find(x=>x.id===d.saddto);if(l){for(const id of suggSongIds())if(!l.songs.includes(id))l.songs.push(id);saveL()}SGS.keep.clear();SGS.shown=[];closeSheet();location.hash="l-"+d.saddto}
   else if(d.au)auAct(d.au);
   else if(d.arate){AU.rate=+d.arate;if(AU.ps)AU.ps.tempo=AU.rate;auUI()}
   else if(d.snext){sIdx++;const g=$("day");if(g)g.outerHTML=dayBento()}
@@ -491,7 +524,7 @@ document.addEventListener("change",e=>{if(e.target.id==="aFile"&&e.target.files[
 $("home").addEventListener("click",()=>location.hash="");
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 function route(){if(!location.hash.startsWith("#s-"))auReset();if($("intro"))$("intro").hidden=!!location.hash.slice(1);const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
-  if(h==="all")allView();else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
+  if(h==="all")allView();else if(h==="sugg")suggView();else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
 addEventListener("hashchange",route);
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("#audioBox"))e.preventDefault()});document.addEventListener("drop",e=>{const b=e.target.closest&&e.target.closest("#audioBox");if(b&&e.dataTransfer.files[0]){e.preventDefault();auLoad(e.dataTransfer.files[0],V.dataset.song)}});
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
