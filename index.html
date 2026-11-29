@@ -210,6 +210,14 @@ button:not(.smain):not(.card):not(.song):not(.logo):not(.lnk):not(.grpnew):not(.
 .playall{display:grid;gap:10px}.playall h3{font-size:22px;text-transform:uppercase;margin:2px 0 4px}
 #pabar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;width:min(860px,calc(100% - 20px));padding:10px 12px 10px 16px;background:#1a1918;color:#f2efe9;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.4)}#pabar small{display:block;font-size:12px;opacity:.65}#pabar b{font-size:15px}#pabar span{display:flex;gap:6px}#pabar button{color:#f2efe9;border-color:rgba(242,239,233,.5)}
 .grip{cursor:grab;touch-action:none;user-select:none;padding:0 6px;font-weight:700;opacity:.55;letter-spacing:-2px;align-self:center}.song.drag{position:relative;z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:.95}.song.dropto{outline:2px dashed var(--ink);outline-offset:2px}
+
+/* dégradés : visibles sur le tiers bas de chaque bloc, même les blocs bas */
+.sand{background:radial-gradient(150% 66% at 50% 108%,rgba(245,137,156,.75) 0%,rgba(245,137,156,.35) 30%,rgba(232,220,203,0) 62%),#e8dccb}
+.mint{background:radial-gradient(150% 66% at 50% 108%,rgba(255,112,72,.9) 0%,rgba(247,137,150,.55) 30%,rgba(198,209,212,0) 62%),#c6d1d4}
+.blue{background:radial-gradient(150% 66% at 50% 108%,rgba(255,160,95,.7) 0%,rgba(255,180,130,.35) 30%,rgba(242,239,233,0) 62%),#f2efe9}
+.sage{background:radial-gradient(150% 66% at 50% 108%,rgba(222,236,120,1) 0%,rgba(190,214,140,.6) 32%,rgba(184,204,182,0) 62%),#b9ccb6}
+.pink{background:radial-gradient(150% 66% at 50% 108%,rgba(255,122,60,.6) 0%,rgba(255,140,110,.3) 30%,rgba(245,137,156,0) 62%),linear-gradient(172deg,#f5899c 0%,#f8a196 100%)}
+.lime{background:radial-gradient(150% 66% at 50% 108%,rgba(245,110,140,.55) 0%,rgba(255,100,70,.3) 30%,rgba(255,122,36,0) 62%),linear-gradient(172deg,#ff9b22 0%,#ff7a24 70%,#ff6a3a 100%)}
 </style>
 </head>
 <body>
