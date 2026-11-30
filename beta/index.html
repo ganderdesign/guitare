@@ -942,7 +942,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="gA"&&GP&&GP.getCurrentTime){GA=GP.getCurrentTime();$("gLoop").textContent="Début marqué. Marque la fin du passage."}
   else if(b.id==="gB"&&GP&&GP.getCurrentTime&&GA!=null){GB=GP.getCurrentTime();if(GB<=GA)GB=null;else{$("gLoop").textContent="Boucle active : le passage se répète.";GP.seekTo(GA,true)}}
   else if(b.id==="gX"){GA=GB=null;$("gLoop").textContent="Boucle effacée."}
-  else if(d.rate!==undefined)rate(+d.rate);
+  else if(d.srate!==undefined)rate(+d.srate);
   else if(b.id==="pVidNext"&&PS){PS.vi=(PS.vi||0)+1;loadVid(PS.plan[PS.i].q,PS.vi)}
   else if(b.id==="pSong"&&PS){PS.skip++;PS.plan[PS.i].song=pickSong(PS.skip);const r=PS.run;drawPrat()}
   else if(b.id==="pAgain")location.hash="";
@@ -1346,7 +1346,7 @@ function easySheet(){const c=CO(),ctg=(PS&&PS.plan[PS.i].tg)||c.tgt,t=tgtInfo(ct
 function swapTgt(k,id){const c=CO();const o=window.__ctg||c.tgt;const i=c.tgts.findIndex(x=>x.id===o.id);c.tgts[i<0?0:i]={k,id};c.tgt=c.tgts[0];c.week=1;c.cred=0;savePR();closeSheet();coachView(c.dur)}
 function coachStep(d){const P=PS;const n=P.i+d;if(n>=P.plan.length){bilanView();return}if(n<0)return;P.i=n;P.intro=0;P.left=P.plan[n].min*60;stopMet();drawCoach();if(P.run&&P.plan[n].bpm)startMet();if(P.run&&P.plan[n].sc)scStart(0);if(P.run&&P.plan[n].nx)nxStart()}
 function bilanView(){if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}if(NX){NX.tms.forEach(clearTimeout);NX=null}clearInterval(PT);stopMet();if(GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}clearInterval(GLT);
-  V.innerHTML=`<section class="b lime title"><span class="kicker">Bilan</span><h2>Comment ça s'est passé ?</h2><p>Ta réponse règle la prochaine séance : le tempo, et le moment où tu passes à l'étape suivante.</p><div class="acts"><button data-rate="2">😎 Facile</button><button data-rate="1">👍 Juste bien</button><button data-rate="0">😅 Trop dur</button></div></section>`}
+  V.innerHTML=`<section class="b lime title"><span class="kicker">Bilan</span><h2>Comment ça s'est passé ?</h2><p>Ta réponse règle la prochaine séance : le tempo, et le moment où tu passes à l'étape suivante.</p><div class="acts"><button data-srate="2">😎 Facile</button><button data-srate="1">👍 Juste bien</button><button data-srate="0">😅 Trop dur</button></div></section>`}
 function rate(r){const c=CO();if(!c)return;const dT=[-4,3,6][r];const oldG=c.t.gamme;c.t.doigts=Math.max(40,c.t.doigts+dT);c.t.gamme=Math.max(40,c.t.gamme+dT);if(c.tgts.some(x=>tgtInfo(x)?.nx))c.t.notes=Math.max(40,(c.t.notes||60)+dT);c.hist=[...(c.hist||[]),c.t.gamme].slice(-30);
   c.cred+=[0,1,1.5][r];let msg="";if(c.cred>=c.freq){c.cred=0;c.week++;msg=c.week>4?"Objectif atteint, bravo !":`On passe à la semaine ${c.week} : ${WK[c.week-1].t.toLowerCase()}.`}
   c.log=[...(c.log||[]),{d:Date.now(),r}].slice(-200);PR.log=[...(PR.log||[]),Date.now()].slice(-200);savePR();logEv("seance",c.tgt.id+":"+r);const done=c.week>4;const left=Math.ceil(c.freq-c.cred);
@@ -1433,7 +1433,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796022861";
+const APPVER="1796022957";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
