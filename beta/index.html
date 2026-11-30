@@ -383,6 +383,7 @@ svg.fret{--pc1:#b8860b;--pc2:#2f6f9f;--pc3:#6a4fa3;--pc4:#2e7d32;--pc5:#c0502e}
 #backBtn.arr{width:44px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}@media(max-width:640px){#backBtn.arr{width:40px}}
 .mvrow[hidden]{display:none!important}
 .beats i{background:rgba(19,26,36,.32)}.beats i.lit{background:var(--ink);transform:scale(1.15)}.mview .beats{gap:14px}.mview .beats i{width:20px;height:20px}.mview .beats i.a{width:26px;height:26px}
+.nvnote{margin:0 0 10px;font:600 13px "Inter Tight";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}.nvnote[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -756,6 +757,7 @@ function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" –
   <div class="desk"><div>
     <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)}${v.k?" · "+esc(v.k):""}${v.capo!=null?" · "+(v.capo?"capo "+v.capo:"sans capo"):""}</button>`).join("")}<button data-morev="1" class="morev" id="morevB" hidden>+ Autres versions</button>${lsnBtn(s)}</div><div id="versHint"></div><div class="video"><div id="yt"></div></div>
     <section class="b blue ctrl" style="--tab:30%">
+      <p class="nvnote" id="noVidNote" hidden>Vidéo pas encore là : vitesse et boucle arrivent avec elle.</p>
       <div class="r3"><button id="rw" aria-label="Reculer de 5 secondes">−5 s</button><button class="pri ic" id="pp">${ICO.play} Lecture</button><button id="ff" aria-label="Avancer de 5 secondes">+5 s</button></div>
       <p class="lbl">Vitesse · la tonalité reste juste</p>
       <div class="r5">${[.5,.6,.75,.9,1].map(r=>`<button data-rate="${r}" class="${r===1?"on":""}">${Math.round(r*100)}%</button>`).join("")}</div>
@@ -814,7 +816,7 @@ async function vcCheck(s){if(!s||!s.a||!s.t)return;const k=libKey(s.a,s.t);const
   if(Date.now()-(VCM[k+"#t"]||0)<2*864e5)return;
   try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});const d=r.data;l=(d&&d.youtube&&d.versions)||[];if(!l.length){VCM[k+"#t"]=Date.now();try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}return}VCM[k]=l;try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}show(l);
     const {data}=await sb.from("songs").select("data").eq("key",k).limit(1);if(data&&data[0])await sb.from("songs").update({data:{...data[0].data,vc:l}}).eq("key",k);else await sb.from("songs").insert({key:k,a:s.a,t:s.t,data:{vc:l}})}catch(e){}}
-function mkPlayer(vid){vcCheck(cur);clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p style="margin-top:0"><b style="color:#fff">Vidéo pas encore trouvée.</b> La recherche YouTube a une limite par jour : elle reprend demain matin. En attendant, écoute le morceau sur ta plateforme :</p><div id="platPlay"><p class="lbl" style="color:#c9d2df">Recherche du morceau…</p></div><a class="ytsearch" style="margin-top:12px;color:#fff" href="https://www.youtube.com/results?search_query='+encodeURIComponent(((cur&&cur.a)||'')+' '+String((cur&&cur.t)||'').replace(/\s+-\s+.*$/,''))+'" target="_blank" rel="noopener">Chercher sur YouTube ›</a><p style="margin:14px 0 6px">Puis colle le lien de la vidéo ici :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';platPlay(cur);return}
+function mkPlayer(vid){{const nn=$("noVidNote");if(nn)nn.hidden=!!vid}vcCheck(cur);clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p style="margin-top:0"><b style="color:#fff">Vidéo pas encore trouvée.</b> La recherche YouTube a une limite par jour : elle reprend demain matin. En attendant, écoute le morceau sur ta plateforme :</p><div id="platPlay"><p class="lbl" style="color:#c9d2df">Recherche du morceau…</p></div><a class="ytsearch" style="margin-top:12px;color:#fff" href="https://www.youtube.com/results?search_query='+encodeURIComponent(((cur&&cur.a)||'')+' '+String((cur&&cur.t)||'').replace(/\s+-\s+.*$/,''))+'" target="_blank" rel="noopener">Chercher sur YouTube ›</a><p style="margin:14px 0 6px">Puis colle le lien de la vidéo ici :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';platPlay(cur);return}
   if(!ytReady){$("yt").innerHTML='<p class="empty">La vidéo s\'affichera ici dans la version en ligne.</p>';return}player=new YT.Player("yt",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1,autoplay:PA?1:0},events:{onReady:e=>{if(PA&&!PA.paused)try{e.target.playVideo()}catch(x){}},onStateChange:e=>{$("pp")&&($("pp").innerHTML=e.data===1?ICO.pause+" Pause":ICO.play+" Lecture");if(e.data===0)paEnded()}}});
   loopT=setInterval(()=>{if(player&&player.getCurrentTime&&loopA!=null&&loopB!=null&&player.getCurrentTime()>=loopB)player.seekTo(loopA,true)},200)}
 const P=f=>{if(player&&player.getCurrentTime)f(player)};
@@ -1433,7 +1435,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796022957";
+const APPVER="1796023045";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
