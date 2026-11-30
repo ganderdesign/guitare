@@ -673,7 +673,7 @@ let LIB=null;const libFor=s=>{if(!LIB){LIB={};for(const x of (D.library||[]))LIB
 let DK=null;const dKey=k=>{if(!DK){DK={};for(const [i,s] of Object.entries(D.songs))DK[libKey(s.a,s.t)]=i}return DK[k]};
 const SG=id=>XV(SG0(id));
 const XV=s=>{if(!s||!s.a)return s;const x=(L.xv||{})[libKey(s.a,s.t)];if(!x||!x.length)return s;const have=new Set((s.versions||[]).map(v=>v.yt));return {...s,versions:[...(s.versions||[]),...x.filter(v=>!have.has(v.yt))]}};
-const SG0=id=>{if(typeof id==="string"&&id.startsWith("r:")){const k=id.slice(2);const did=dKey(k);if(did)return SG0(did);const r=R.songs[k];if(!r)return null;return SGm({...r,local:1})}const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];return SGm(b)};
+const SG0=id=>{if(typeof id==="string"&&id.startsWith("r:")){const k=id.slice(2);const did=dKey(k);if(did)return SG0(did);const r=R.songs[k];if(!r)return null;return SGm({...r,local:1})}const b=L.songs[id]||D.songs[id]||(D.suggestions||{})[id];const rr=b&&b.a&&b.t&&R.songs[libKey(b.a,b.t)];return SGm(rr&&rr.tutos?{...b,tutos:{...rr.tutos,...(b.tutos||{})}}:b)};
 const SGm=b=>{if(!b||!b.local)return b;const l0=libFor(b),r0=R.songs[libKey(b.a,b.t)];const x=l0||r0?{...(r0||{}),...(l0||{})}:null;if(!x)return b;
   return {...b,key:b.key||x.key,capo:b.key?b.capo:x.capo,bpm:b.bpm||x.bpm||null,groove:b.groove||x.groove,sig:b.sig||x.sig,styles:(b.styles||[]).length?b.styles:x.styles,versions:(b.versions||[]).length?b.versions:x.versions,grid:(b.grid||[]).length?b.grid:x.grid,note:b.note||x.note,amp:b.amp||x.amp,tuto:b.tuto||x.tuto}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1484,7 +1484,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796066638";
+const APPVER="1796067283";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
