@@ -2158,6 +2158,214 @@
    "checked": "2026-11-29",
    "bpm": 62,
    "groove": "ballade"
+  },
+  {
+   "a": "Talking Heads",
+   "t": "Psycho Killer - 2005 Remaster",
+   "key": "A",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "A G"
+    },
+    {
+     "s": "Refrain",
+     "c": "F G Am F G C"
+    },
+    {
+     "s": "Pont",
+     "c": "Bm G A G"
+    }
+   ],
+   "note": "A joué en power chord (A5). Riff de basse d'intro omis. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Prince",
+   "t": "Purple Rain",
+   "key": "Bb",
+   "capo": 1,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "A F#m E D"
+    },
+    {
+     "s": "Couplet",
+     "c": "A F#m E D"
+    },
+    {
+     "s": "Refrain",
+     "c": "D A F#m E"
+    }
+   ],
+   "note": "Capo 1, formes de A (sans capo : Bb Gm F Eb). Accords enrichis simplifiés (sus2, add9, m11). Pont et solo sur les mêmes accords. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Ramones",
+   "t": "I Wanna Be Sedated",
+   "key": "E",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E"
+    },
+    {
+     "s": "Couplet",
+     "c": "E A E"
+    },
+    {
+     "s": "Refrain",
+     "c": "B E B E B E A B"
+    },
+    {
+     "s": "Solo",
+     "c": "E A B E"
+    }
+   ],
+   "note": "Power chords (E5, A5, B5). Glissé d'intro omis. Dernière partie un ton plus haut (F#). Grille à vérifier en répétition."
+  },
+  {
+   "a": "John Mayer",
+   "t": "Vultures",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-30"
+  },
+  {
+   "a": "Low",
+   "t": "Quorum",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-30"
+  },
+  {
+   "a": "Low",
+   "t": "Dancing and Blood",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-30"
+  },
+  {
+   "a": "Low",
+   "t": "Always Up",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-30"
+  },
+  {
+   "a": "Low",
+   "t": "The Son, The Sun",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-30"
+  },
+  {
+   "a": "The Beatles",
+   "t": "Twist And Shout",
+   "key": "D",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D G A"
+    },
+    {
+     "s": "Couplet",
+     "c": "D G A"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "A A7"
+    }
+   ],
+   "note": "Tout le morceau tourne sur D G A. Montée « Ahh » réduite à A A7 ; riff d'intro et fin omis. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Radiohead",
+   "t": "No Surprises",
+   "key": "F",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "F Bbm"
+    },
+    {
+     "s": "Couplet",
+     "c": "F Dm Gm C"
+    },
+    {
+     "s": "Refrain",
+     "c": "Gm C Gm C F"
+    }
+   ],
+   "note": "Dm7, Gm7, Csus4 simplifiés. Arpège façon glockenspiel omis. Pont non relevé (sources divergentes). Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Low",
+   "t": "Tempest",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-11-30"
+  },
+  {
+   "a": "Eric Clapton",
+   "t": "Cocaine",
+   "key": "E",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E D E D"
+    },
+    {
+     "s": "Couplet",
+     "c": "E D E D"
+    },
+    {
+     "s": "Refrain",
+     "c": "E D C B"
+    }
+   ],
+   "note": "Le riff est remplacé par les accords E et D. Solo en blues de E, omis. Grille simplifiée. Grille à vérifier en répétition."
   }
  ]
 }
