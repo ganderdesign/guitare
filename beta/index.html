@@ -412,7 +412,7 @@ body[data-inst="batterie"] .nodrum,body[data-inst="batterie"] #tunBtn{display:no
 .ytopen{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .gpbar{display:grid;grid-template-columns:56px 1fr 56px auto;align-items:center;gap:8px;margin:14px 0 4px}.gpbar button{min-height:42px}.gpbar .pri{padding:0 12px}#gpB{font-size:15px;white-space:nowrap;min-width:64px;text-align:right}.gplbl{font-size:13px;margin:0 0 10px!important}.gphalf{margin:8px 0 4px;display:flex;gap:6px}.gphalf button{flex:1;min-height:34px;font-size:13px;background:transparent;border:1.5px solid var(--ink);border-radius:3px;color:var(--ink)}.gphalf button.on{background:var(--ink);color:#f2efe9}
 body[data-inst="batterie"] .gplbl{display:none}
-.chb.now{background:transparent;box-shadow:0 0 0 2.5px #ff8a1e;border-radius:999px;transition:box-shadow .08s}
+.chb.now{background:#f8c6d2;box-shadow:0 0 0 7px #f8c6d2;border-radius:999px;transition:background .08s,box-shadow .08s}
 body[data-inst="batterie"] .gpbar{display:none}
 </style>
 </head>
@@ -888,7 +888,7 @@ let GPH={};try{GPH=JSON.parse(localStorage.getItem("setlists_gph")||"{}")}catch(
 const gpHalf=()=>!!(cur&&GPH[libKey(cur.a,cur.t)]);
 function gpResync(){if(!GPON||!GQ||GQ.i<0||!ac)return;const e=GQ.ev[GQ.i];if(!e)return;gpMark(e,ac.currentTime);const ch=gpCh(e);if(ch!==GQ.lastCh){const rest=Math.max(.3,(GQ.endAt||ac.currentTime)-ac.currentTime);gpChord(ch,ac.currentTime+.01,rest,1)}}
 function gpCh(e){return tr(e.tok,(cur&&cur.capo||0)-capo+shift)||e.ch}
-function gpBar(){return `<div class="gpbar"><button id="gpM" aria-label="Ralentir de 5 bpm">−5</button><button class="pri" id="gpGo">${GPON?"■ Arrêter":"▶ Jouer la grille"}</button><button id="gpP" aria-label="Accélérer de 5 bpm">+5</button><b id="gpB">${met.bpm} bpm</b></div><div class="gphalf"><button id="gpH1" class="${gpHalf()?"":"on"}">1 accord = 1 mesure</button><button id="gpH2" class="${gpHalf()?"on":""}">½ mesure</button></div><p class="lbl gplbl">Accompagnement synthétique : l'accord joué est entouré. Suit le capo et la tonalité.</p>`}
+function gpBar(){if(!(cur&&cur.playOK))return "";return `<div class="gpbar"><button id="gpM" aria-label="Ralentir de 5 bpm">−5</button><button class="pri" id="gpGo">${GPON?"■ Arrêter":"▶ Jouer la grille"}</button><button id="gpP" aria-label="Accélérer de 5 bpm">+5</button><b id="gpB">${met.bpm} bpm</b></div><div class="gphalf"><button id="gpH1" class="${gpHalf()?"":"on"}">1 accord = 1 mesure</button><button id="gpH2" class="${gpHalf()?"on":""}">½ mesure</button></div><p class="lbl gplbl">Accompagnement synthétique : l'accord joué est entouré. Suit le capo et la tonalité.</p>`}
 function gpTempo(d){met.bpm=Math.max(30,Math.min(240,met.bpm+d));try{metUI()}catch(e){}const b=$("gpB");if(b)b.textContent=met.bpm+" bpm"}
 function gpMediaPause(){try{if(player&&player.getPlayerState&&player.getPlayerState()===1)player.pauseVideo()}catch(e){}try{if(SPC&&SPS&&!SPS.isPaused)SPC.togglePlay()}catch(e){}try{if(AU.on){auStop();auUI()}}catch(e){}}
 function gpStart(){gpMediaPause();const q=gpSeq();if(!q.ev.length)return;GQ={...q,i:-1,left:0,cnt:q.bpb};GPON=true;if(!on)startMet();const b=$("gpGo");if(b)b.textContent="■ Arrêter"}
@@ -1090,7 +1090,7 @@ const SB_URL="https://gtpcduoouahkwwnsxkdi.supabase.co",SB_KEY="sb_publishable_h
 let sb=null,ME=null,MYNAME="";const R={lists:[],songs:{}};
 try{MYNAME=localStorage.getItem("setlists_nom")||""}catch(e){}
 const songRef=id=>{const s=SG(id);return s?{k:libKey(s.a,s.t),a:s.a,t:s.t}:null};
-const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp","tuto","tutos","tutoAlt","vc","cover"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
+const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp","tuto","tutos","tutoAlt","playOK","arr","vc","cover"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
 async function pushList(l){if(!sb||!ME)return;const row={name:l.name,year:l.year||null,songs:l.songs.map(songRef).filter(Boolean),src:l.src||null,owner_name:MYNAME,updated_at:new Date().toISOString()};if(Array.isArray(l.gids)){row.group_ids=l.gids;row.is_public=l.gids.length>0;row.collab=!!l.collab}if(l.prof!==undefined)row.on_profile=!!l.prof;
   if(l.rid){await sb.from("lists").update(row).eq("id",l.rid)}else{const {data}=await sb.from("lists").insert(row).select("id").single();if(data){l.rid=data.id;saveLocal();if(V.dataset.list===l.id&&location.hash==="#l-"+l.id)list(l.id)}}
   const rows=l.songs.map(SG).filter(Boolean).map(songRow);if(rows.length)await sb.from("songs").upsert(rows,{onConflict:"key",ignoreDuplicates:true})}
@@ -1541,7 +1541,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796069994";
+const APPVER="1796070199";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
