@@ -416,6 +416,8 @@ body[data-inst="batterie"] .gplbl{display:none}
 body[data-inst="batterie"] .gpbar{display:none}
 .talist button{color:var(--ink)!important;background:#fff!important}.talist button.on{background:#f8c6d2!important;border-color:var(--ink)}.talist b,.talist small{color:var(--ink)}
 .tamore{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border:1.5px solid var(--ink);border-radius:3px;background:var(--ink);color:#f2efe9!important;font-weight:600;text-decoration:none}
+.r3b:has(#linf){grid-template-columns:1fr 1fr 64px 1fr}#linf{font-size:24px;line-height:1}#linf.on{background:var(--ink);color:#f2efe9}
+.video iframe.ybg{visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
@@ -809,7 +811,7 @@ function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" –
       <p class="lbl">Vitesse · la tonalité reste juste</p>
       <div class="r5">${[.5,.6,.75,.9,1].map(r=>`<button data-rate="${r}" class="${r===1?"on":""}">${Math.round(r*100)}%</button>`).join("")}</div>
       <p class="lbl">Boucle · répéter un passage</p>
-      <div class="r3b"><button id="la">Début A</button><button id="lb">Fin B</button><button id="lx">Effacer</button></div>
+      <div class="r3b"><button id="la">Début A</button><button id="lb">Fin B</button><button id="linf" title="Boucle continue, sans coupure" aria-label="Boucle continue">∞</button><button id="lx">Effacer</button></div>
       <p class="lbl nodrum">Tonalité de la vidéo</p>
       <button id="pitchHelp" class="nodrum" style="width:100%">Changer la tonalité de la vidéo (Transpose)</button>
     </section>
@@ -867,8 +869,20 @@ async function vcCheck(s){if(!s||!s.a||!s.t)return;const k=libKey(s.a,s.t);const
   try{const r=await sb.functions.invoke("enrich",{body:{a:s.a,t:s.t,need:["versions"]}});const d=r.data;l=(d&&d.youtube&&d.versions)||[];if(!l.length){VCM[k+"#t"]=Date.now();try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}return}VCM[k]=l;try{localStorage.setItem("setlists_vc",JSON.stringify(VCM))}catch(e){}show(l);
     const {data}=await sb.from("songs").select("data").eq("key",k).limit(1);if(data&&data[0])await sb.from("songs").update({data:{...data[0].data,vc:l}}).eq("key",k);else await sb.from("songs").insert({key:k,a:s.a,t:s.t,data:{vc:l}})}catch(e){}}
 function mkPlayer(vid){{const nn=$("noVidNote");if(nn)nn.hidden=!!vid}vcCheck(cur);clearInterval(loopT);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;if(!vid){$("yt").innerHTML='<div style="padding:20px;color:#c9d2df"><p style="margin-top:0"><b style="color:#fff">Vidéo pas encore trouvée.</b> La recherche YouTube a une limite par jour : elle reprend demain matin. En attendant, écoute le morceau sur ta plateforme :</p><div id="platPlay"><p class="lbl" style="color:#c9d2df">Recherche du morceau…</p></div><a class="ytsearch" style="margin-top:12px;color:#fff" href="https://www.youtube.com/results?search_query='+encodeURIComponent(((cur&&cur.a)||'')+' '+String((cur&&cur.t)||'').replace(/\s+-\s+.*$/,''))+'" target="_blank" rel="noopener">Chercher sur YouTube ›</a><p style="margin:14px 0 6px">Puis colle le lien de la vidéo ici :</p><input class="in" id="vIn" placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien YouTube"><button class="pri" id="vGo" style="margin-top:8px;background:#fff;color:#131a24">Ajouter la vidéo</button></div>';platPlay(cur);return}
-  if(!ytReady){$("yt").innerHTML='<p class="empty">La vidéo s\'affichera ici dans la version en ligne.</p>';return}player=new YT.Player("yt",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1,autoplay:PA?1:0},events:{onReady:e=>{if(PA&&!PA.paused)try{e.target.playVideo()}catch(x){}},onStateChange:e=>{if(e.data===1&&GPON)stopMet();$("pp")&&($("pp").innerHTML=e.data===1?ICO.pause+" Pause":ICO.play+" Lecture");if(e.data===0)paEnded()}}});
-  loopT=setInterval(()=>{if(player&&player.getCurrentTime&&loopA!=null&&loopB!=null&&player.getCurrentTime()>=loopB)player.seekTo(loopA,true)},200)}
+  if(!ytReady){$("yt").innerHTML='<p class="empty">La vidéo s\'affichera ici dans la version en ligne.</p>';return}infOff();CURVID=vid;player=new YT.Player("yt",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1,autoplay:PA?1:0},events:{onReady:e=>{if(PA&&!PA.paused)try{e.target.playVideo()}catch(x){}},onStateChange:ytState}});
+  loopT=setInterval(()=>{if(LINF){infTick();return}if(player&&player.getCurrentTime&&loopA!=null&&loopB!=null&&player.getCurrentTime()>=loopB)player.seekTo(loopA,true)},100)}
+function ytState(e){if(e.target!==player)return;if(e.data===1&&GPON)stopMet();$("pp")&&($("pp").innerHTML=e.data===1?ICO.pause+" Pause":ICO.play+" Lecture");if(e.data===0){if(LINF){const b=infBounds(player);player.seekTo(b.s,true);player.playVideo();return}paEnded()}}
+// ----- boucle continue ∞ : deux lecteurs qui se relaient en fondu (ordinateur), simple reprise sur iPhone -----
+let LINF=false,P2=null,XFADE=false,CURVID=null;
+function infBounds(p){const d=(p&&p.getDuration&&p.getDuration())||0;const s=loopA!=null?loopA:Math.min(1.5,d*.02);const e=loopB!=null?loopB:Math.max(s+8,d-6);const xf=IOSDEV?0:Math.min(2.5,(e-s)/4);return {s,e,xf}}
+function infOn(){LINF=true;const b=$("linf");if(b)b.classList.add("on");if(!IOSDEV&&ytReady&&CURVID&&player&&player.getIframe&&!P2){try{const host=player.getIframe().parentNode,d=document.createElement("div");d.id="yt2";host.appendChild(d);P2=new YT.Player("yt2",{videoId:CURVID,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:e=>{try{e.target.getIframe().classList.add("ybg");e.target.setVolume(0)}catch(x){}},onStateChange:ytState}})}catch(e){P2=null}}if(player&&player.getPlayerState&&player.getPlayerState()!==1)try{player.playVideo()}catch(e){}}
+function infOff(){LINF=false;XFADE=false;const b=$("linf");if(b)b.classList.remove("on");if(P2){const keep=player;try{if(P2!==keep)P2.destroy()}catch(e){}P2=null;try{const f=keep&&keep.getIframe&&keep.getIframe();if(f){f.classList.remove("ybg");f.style.visibility=""}keep.setVolume(100)}catch(e){}}}
+function infTick(){if(!LINF||!player||!player.getCurrentTime||XFADE)return;let st=-1;try{st=player.getPlayerState()}catch(e){}if(st!==1)return;const b=infBounds(player),t=player.getCurrentTime();if(t<b.e-b.xf-.05)return;
+  if(!b.xf||!P2||!P2.seekTo){player.seekTo(b.s,true);return}
+  XFADE=true;const a=player,n=P2;let r=1;try{r=a.getPlaybackRate()}catch(e){}try{n.setPlaybackRate(r);n.setVolume(0);n.seekTo(b.s,true);n.playVideo()}catch(e){XFADE=false;a.seekTo(b.s,true);return}
+  const t0=performance.now(),dur=b.xf*1000/r;let sw=false;const step=()=>{if(!LINF){XFADE=false;return}const k=Math.min(1,(performance.now()-t0)/dur);try{n.setVolume(Math.round(100*k));a.setVolume(Math.round(100*(1-k)))}catch(e){}
+    if(k>=.5&&!sw){sw=true;player=n;try{n.getIframe().classList.remove("ybg");a.getIframe().classList.add("ybg")}catch(e){}}
+    if(k<1)setTimeout(step,40);else{try{a.pauseVideo();a.setVolume(100)}catch(e){}P2=a;XFADE=false}};step()}
 const P=f=>{if(player&&player.getCurrentTime)f(player)};
 
 // ---------- métronome ----------
@@ -1066,6 +1080,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.rate){P(p=>p.setPlaybackRate(+d.rate));document.querySelectorAll("[data-rate]").forEach(x=>x.classList.toggle("on",x===b))}
   else if(b.id==="la")P(p=>{loopA=p.getCurrentTime();b.textContent="A "+fmt(loopA);b.classList.add("on")});
   else if(b.id==="lb")P(p=>{if(loopA==null)return;loopB=p.getCurrentTime();if(loopB<=loopA){loopB=null;return}b.textContent="B "+fmt(loopB);b.classList.add("on");p.seekTo(loopA,true)});
+  else if(b.id==="linf"){LINF?infOff():infOn()}
   else if(b.id==="lx"){loopA=loopB=null;$("la").textContent="Début A";$("lb").textContent="Fin B";$("la").classList.remove("on");$("lb").classList.remove("on")}
   else if(b.id==="gpGo"&&cur){GPON?stopMet():gpStart()}
   else if(b.id==="gpH1"||b.id==="gpH2"){const k=libKey(cur.a,cur.t);if(b.id==="gpH2")GPH[k]=1;else delete GPH[k];try{localStorage.setItem("setlists_gph",JSON.stringify(GPH))}catch(x){}if(GPON)stopMet();drawGrid()}
@@ -1544,7 +1559,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796071341";
+const APPVER="1796071470";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
