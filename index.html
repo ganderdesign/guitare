@@ -796,10 +796,12 @@ function drawGrid(){setTimeout(versHint,0);const s=cur;{const r=$("gReset");if(r
 
 // ---------- YouTube ----------
 let ytReady=!!(window.YT&&YT.Player);window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(cur&&!player)mkPlayer((cur.versions||[])[0]?.yt)};
-async function platPlay(s){const box=$("platPlay");if(!box||!s)return;const q=s.a+" "+String(s.t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"");let html="";
-  if(SPT){try{const j=await spFetch("/search?type=track&limit=1&q="+encodeURIComponent(q));const id=j.tracks?.items?.[0]?.id;if(id)html+=`<iframe class="platfr" src="https://open.spotify.com/embed/track/${id}" height="152" allow="encrypted-media; clipboard-write" loading="lazy" title="Écouter sur Spotify"></iframe>`}catch(e){}}
+let SPID=null,SPC=null,SPS=null,SPAPI=null,SPQ=null;function spLoad(){return new Promise(r=>{if(SPAPI)return r(SPAPI);if(SPQ){SPQ.push(r);return}SPQ=[r];window.onSpotifyIframeApiReady=api=>{SPAPI=api;SPQ.forEach(f=>f(api))};const sc=document.createElement("script");sc.src="https://open.spotify.com/embed/iframe-api/v1";sc.async=true;document.head.appendChild(sc)})}
+async function spCtl(id){try{const api=await spLoad();const el=$("spEmb");if(!el)return;el.innerHTML="<div></div>";api.createController(el.firstChild,{uri:"spotify:track:"+id,width:"100%",height:152},c=>{SPC=c;c.addListener("playback_update",e=>{SPS=e.data;const pb=$("pp");if(pb&&!player)pb.innerHTML=e.data.isPaused?ICO.play+" Lecture":ICO.pause+" Pause"})})}catch(e){}}
+async function platPlay(s){SPID=null;const box=$("platPlay");if(!box||!s)return;const q=s.a+" "+String(s.t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"");let html="";
+  if(SPT){try{const j=await spFetch("/search?type=track&limit=1&q="+encodeURIComponent(q));const id=j.tracks?.items?.[0]?.id;if(id){html+=`<div id="spEmb" class="platfr"><iframe class="platfr" src="https://open.spotify.com/embed/track/${id}" height="152" allow="encrypted-media; clipboard-write" loading="lazy" title="Écouter sur Spotify"></iframe></div>`;SPID=id}}catch(e){}}
   if(!html||plat==="deezer"){try{const j=await jsonp("https://api.deezer.com/search?q="+encodeURIComponent(q));const id=j.data?.[0]?.id;if(id)html+=`<iframe class="platfr" src="https://widget.deezer.com/widget/dark/track/${id}" height="150" allow="encrypted-media; clipboard-write" loading="lazy" title="Écouter sur Deezer"></iframe>`}catch(e){}}
-  const b=$("platPlay");if(!b)return;b.innerHTML=html?html+`<p class="lbl" style="color:#c9d2df;margin:6px 0 0">${SPT?"Connecté à Spotify : écoute complète.":"Extrait de 30 s, ou écoute complète si tu es connecté à Deezer dans ce navigateur."}</p>`:`<p class="lbl" style="color:#c9d2df">Morceau introuvable sur les plateformes.</p>`}
+  const b=$("platPlay");if(!b)return;SPC=null;SPS=null;setTimeout(()=>{if(SPID&&$("spEmb"))spCtl(SPID)},0);b.innerHTML=html?html+`<p class="lbl" style="color:#c9d2df;margin:6px 0 0">${SPT?"Connecté à Spotify : écoute complète.":"Extrait de 30 s, ou écoute complète si tu es connecté à Deezer dans ce navigateur."}</p>`:`<p class="lbl" style="color:#c9d2df">Morceau introuvable sur les plateformes.</p>`}
 const PLS={spotify:q=>"https://open.spotify.com/search/"+encodeURIComponent(q),deezer:q=>"https://www.deezer.com/search/"+encodeURIComponent(q),apple:q=>"https://music.apple.com/fr/search?term="+encodeURIComponent(q),ytm:q=>"https://music.youtube.com/search?q="+encodeURIComponent(q),youtube:q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q)};
 const sq=s=>s.a+" "+String(s.t).replace(/\s+-\s+.*$/,"").replace(/\s*\(.*\)\s*$/,"");
 function lsnBtn(s){return plat&&PLS[plat]?`<a class="morev lsn" href="${PLS[plat](sq(s))}" target="_blank" rel="noopener">${plIc(plat,"",1)}Écouter sur ${PL[plat]} ↗</a>`:`<button data-lsn="1" class="morev lsn">Écouter sur votre plateforme</button>`}
@@ -972,6 +974,9 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="gGo"&&cur){cur.grid=$("gT").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^:]+):\s*(.*)$/);return m?{s:m[1].trim(),c:m[2]}:{s:"Grille",c:x}});if(cur.local&&L.songs[V.dataset.song]){L.songs[V.dataset.song].grid=cur.grid;saveL()}pushSong(cur);drawGrid()}
   else if(b.id==="backBtn")location.hash=d.to==="all"?"all":d.to&&d.to!=="home"?"l-"+d.to:"";
   else if(d.v!==undefined&&cur){document.querySelectorAll("#vers [data-v]").forEach(x=>{const o=x.dataset.v===d.v;x.classList.toggle("on",o);x.style.background=o?"#fff":"transparent";x.style.color=o?"var(--ink)":"#fff"});const vv=cur.versions[+d.v];mkPlayer(vv.yt);loopA=loopB=null;if(vv.capo!=null)capo=vv.capo;drawGrid()}
+  else if(b.id==="pp"&&!player&&SPC)SPC.togglePlay();
+  else if(b.id==="rw"&&!player&&SPC&&SPS)SPC.seek(Math.max(0,SPS.position/1000-5));
+  else if(b.id==="ff"&&!player&&SPC&&SPS)SPC.seek(SPS.position/1000+5);
   else if(b.id==="pp")P(p=>p.getPlayerState()===1?p.pauseVideo():p.playVideo());
   else if(b.id==="rw")P(p=>p.seekTo(Math.max(0,p.getCurrentTime()-5),true));
   else if(b.id==="ff")P(p=>p.seekTo(p.getCurrentTime()+5,true));
@@ -1428,7 +1433,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796022803";
+const APPVER="1796022861";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
