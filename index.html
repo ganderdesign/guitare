@@ -386,6 +386,8 @@ svg.fret{--pc1:#b8860b;--pc2:#2f6f9f;--pc3:#6a4fa3;--pc4:#2e7d32;--pc5:#c0502e}
 .nvnote{margin:0 0 10px;font:600 13px "Inter Tight";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}.nvnote[hidden]{display:none}
 .crumb{display:flex;align-items:center;gap:6px;max-width:100%;margin:10px 0 0;padding:0!important;background:none!important;border:0!important;min-height:0!important;color:#f2efe9!important;font:600 14px "Inter Tight"!important;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;position:relative;z-index:1}.crumb span{font-size:18px;line-height:1}.crumb[hidden]{display:none!important}header.top{flex-wrap:wrap}header.top>.crumb{flex:1 1 100%;width:100%;order:9;justify-content:flex-start;margin-top:6px}
 .morev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wzdots button{background:none!important;border:0!important;padding:6px 3px!important;min-height:0!important;min-width:0!important;cursor:pointer}.wzdots button:disabled{opacity:.35;cursor:default}.wzdots button span{display:block;width:26px;height:5px;border-radius:3px;background:rgba(26,25,24,.2)}.wzdots button.done span{background:rgba(26,25,24,.55)}.wzdots button.on span{background:#1a1918}
+.wzskip{width:100%;margin-top:8px;background:none!important;border:0!important;text-decoration:underline;font-weight:600;min-height:36px}.wzswipe{margin:10px 0 0;text-align:center;font-size:12px;opacity:.55}@media(min-width:900px){.wzswipe{display:none}}
 </style>
 </head>
 <body>
@@ -1266,7 +1268,7 @@ function sparkSVG(){const h=(CO()?.hist||[]).slice(-12);if(h.length<2)return"";c
 // ----- l'assistant : 1 temps, 2 gamme, 3 ce qu'on travaille, 4 niveau et goûts -----
 let WZ=null;document.addEventListener("input",e=>{if(e.target.id!=="wzF")return;const v=e.target.value.toLowerCase().trim();document.querySelectorAll("[data-q]").forEach(b=>b.hidden=!!v&&!b.dataset.q.includes(v))});
 function wzOpen(step,only){const c=CO();WZ=WZ&&WZ.open?WZ:{dur:c?.dur||15,warm:c?.warm??5,freq:c?.freq||3,scs:c?.scs?.length?c.scs.map(x=>x.ty):["pentaMin"],key:c?.sc?.key||"A",tgts:c?.tgts?[...c.tgts]:[],door:null,add:null};WZ.open=1;WZ.step=step||1;WZ.only=only||0;wzDraw()}
-function wzDraw(){const W=WZ,n=W.step,dots=`<div class="wzdots">${[1,2,3,4].map(i=>`<span class="${i===n?"on":i<n?"done":""}"></span>`).join("")}</div>`;let b="";
+function wzDraw(){const W=WZ,n=W.step,canGo=i=>i<=3||W.tgts.length>0,dots=`<div class="wzdots">${[1,2,3,4].map(i=>`<button data-wzgo="${i}" aria-label="Étape ${i}" class="${i===n?"on":i<n?"done":""}" ${canGo(i)?"":"disabled"}><span></span></button>`).join("")}</div>`;let b="";
   if(n===1)b=`<span class="kicker">Étape 1 sur 4</span><h3 class="wzh">Combien de temps pour jouer ?</h3>
     <p class="wzq">Par séance</p><div class="chips">${[10,15,30,45,60].map(m=>`<button data-wz="dur:${m}" class="${W.dur===m?"on":""}">${m} min</button>`).join("")}</div>
     <p class="wzq">Échauffement</p><div class="chips">${[[0,"Je passe"],[5,"5 min"],[10,"10 min"]].map(([m,l])=>`<button data-wz="warm:${m}" class="${W.warm===m?"on":""}">${l}</button>`).join("")}</div>
@@ -1286,7 +1288,7 @@ function wzDraw(){const W=WZ,n=W.step,dots=`<div class="wzdots">${[1,2,3,4].map(
   if(n===4){const p=PR.prof||{};b=`<span class="kicker">Étape 4 sur 4</span><h3 class="wzh">Et toi, tu joues comment ?</h3><p class="lbl">Pour régler le tempo de départ et les conseils.</p>${PQ.filter(q=>["lvl","since","styles"].includes(q[0])).map(([k,qq,opts,multi])=>`<p class="wzq">${qq}</p><div class="chips" data-pq="${k}" data-multi="${multi}">${opts.map(([v,l])=>`<button data-pqv="${v}" class="${(multi?(p[k]||[]).includes(v):p[k]===v)?"on":""}">${l}</button>`).join("")}</div>`).join("")}`}
   const t=W.tgts[0]&&tgtInfo(W.tgts.find(x=>tgtInfo(x)?.key)||W.tgts[0]);const ok=n!==3||W.tgts.length>0;if(n===3&&t)b+=`<div style="margin-top:12px">${matchBtn(t,W.ty,W.key,'data-wz="match:1"')}</div>`;if(n===2&&t)b=b.replace("</h3>",`</h3><div style="margin:6px 0">${matchBtn(t,W.ty,W.key,'data-wz="match:1"')}</div>`);
   const nav=W.only?`<button class="pri" data-wzgo="save" style="width:100%;margin-top:16px" ${ok?"":"disabled"}>Valider</button>`:
-    `<div class="r2" style="margin-top:16px">${n>1?`<button data-wzgo="${n-1}">‹ Retour</button>`:"<span></span>"}${n<4?`<button class="pri" data-wzgo="${n+1}" ${ok?"":"disabled"}>${n===3&&W.tgts.length?`Suite · ${W.tgts.length} choisi${W.tgts.length>1?"s":""} ›`:"Suite ›"}</button>`:`<button class="pri" data-wzgo="go">C'est parti !</button>`}</div>`;
+    `<div class="r2" style="margin-top:16px">${n>1?`<button data-wzgo="${n-1}">‹ Retour</button>`:"<span></span>"}${n<4?`<button class="pri" data-wzgo="${n+1}" ${ok?"":"disabled"}>${n===3&&W.tgts.length?`Suite · ${W.tgts.length} choisi${W.tgts.length>1?"s":""} ›`:"Suite ›"}</button>`:`<button class="pri" data-wzgo="go">C'est parti !</button>`}</div>${n<4&&CO()&&W.tgts.length?`<button class="wzskip" data-wzgo="go">Garder le reste tel quel et lancer ›</button>`:""}<p class="wzswipe">Glisse l'écran pour passer d'une étape à l'autre.</p>`;
   sheet((W.only?"":dots)+b+nav)}
 function t0key(){const x=WZ.tgts.map(tgtInfo).find(y=>y&&y.key);return x&&x.key}
 function wzWarn(){const W=WZ,sp=spl(W.dur,W.warm),g=sp[1]/W.scs.length,o=sp[2]/Math.max(1,W.tgts.length);const m=[];if(W.scs.length>1&&g<3)m.push(`${W.scs.length} gammes en ${sp[1]} min, soit ${Math.round(g*10)/10} min chacune`);if(W.tgts.length>1&&o<4)m.push(`${W.tgts.length} morceaux en ${sp[2]} min, soit ${Math.round(o*10)/10} min chacun`);
@@ -1437,7 +1439,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796023201";
+const APPVER="1796023284";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
@@ -1481,6 +1483,8 @@ let TAPS=[];document.addEventListener("click",e=>{const b=e.target.closest("butt
  else if(b.id==="mTap"){const t=performance.now();TAPS=TAPS.filter(x=>t-x<2500);TAPS.push(t);if(TAPS.length>=2){const d2=(TAPS[TAPS.length-1]-TAPS[0])/(TAPS.length-1);met.bpm=Math.max(30,Math.min(240,Math.round(60000/d2)));metUI();const r=$("bpmR");if(r)r.value=met.bpm}}
  else if(b.id==="m5"||b.id==="p5"){const r=$("bpmR");if(r)r.value=met.bpm}});
 document.addEventListener("input",e=>{if(e.target.id==="bpmR"){met.bpm=+e.target.value;metUI()}});
+{let sx=0,sy=0;document.addEventListener("touchstart",e=>{if(!WZ||!WZ.open||WZ.only)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(!WZ||!WZ.open||WZ.only||!sx)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=0;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*.7)return;if(!e.target.closest||!e.target.closest("#sheet"))return;if(e.target.closest(".neckwrap,input,select"))return;const n=WZ.step,to=dx<0?n+1:n-1;if(to<1||to>4)return;if(to===4&&!WZ.tgts.length)return;WZ.step=to;wzDraw()},{passive:true})}
 }
 document.getElementById("crumb").onclick=()=>document.getElementById("backBtn").click();
 document.getElementById("tunBtn").onclick=()=>{location.hash="tuner"};
