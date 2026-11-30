@@ -418,6 +418,8 @@ body[data-inst="batterie"] .gpbar{display:none}
 .tamore{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border:1.5px solid var(--ink);border-radius:3px;background:var(--ink);color:#f2efe9!important;font-weight:600;text-decoration:none}
 .r3b:has(#linf){grid-template-columns:1fr 1fr 64px 1fr}#linf{font-size:24px;line-height:1}#linf.on{background:var(--ink);color:#f2efe9}
 .video iframe.ybg{visibility:hidden;pointer-events:none}
+.gploop{display:flex;align-items:center;gap:6px;margin:14px 0 0;flex-wrap:nowrap}.gploop .chb{justify-content:center;text-align:center;min-width:0}.gploop small{font-size:12px;opacity:.6;white-space:nowrap;margin-left:4px}
+.gptest{font-size:13px;margin:14px 0 0;padding:8px 10px;border:1.5px dashed var(--ink);border-radius:3px}.gpval{width:100%;min-height:42px;margin:6px 0 8px;background:transparent;border:1.5px solid var(--ink);border-radius:3px;font-weight:600}
 </style>
 </head>
 <body>
@@ -896,7 +898,7 @@ function chordNotes(c){const m=c.match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$
   if(/^(m|min)(?!aj)/.test(q))iv=[0,3,7];if(/dim|°/.test(q))iv=[0,3,6];if(/aug|\+/.test(q))iv=[0,4,8];if(/sus2/.test(q))iv=[0,2,7];if(/sus4|sus(?!2)/.test(q))iv=[0,5,7];
   if(/maj7|M7|Δ/.test(q))iv=[...iv,11];else if(/7/.test(q))iv=[...iv,10];if(/6/.test(q)&&!/maj7/.test(q))iv=[...iv,9];if(/add9|9/.test(q))iv=[...iv,14];
   const b=m[3]!==undefined?PC[m[3]]:r;return {bass:40+((b-4+12)%12),notes:iv.map(x=>52+((r-4+12)%12)+x)}}
-function gpSeq(){const s=cur,n=(s.capo||0)-capo+shift,c=cfg(),bpb0=c.six?6:c.beats,bpb=gpHalf()?Math.max(1,Math.round(bpb0/2)):bpb0,ev=[];
+function gpSeq(){const A=gpArr(cur);if(A){const ev=[];for(let r=0;r<200;r++)A.loop.forEach(([c,b],k)=>ev.push({loop:1,k,ch:c,tok:c,beats:b}));const c=cfg();return {ev,bpb:c.six?6:c.beats}}const s=cur,n=(s.capo||0)-capo+shift,c=cfg(),bpb0=c.six?6:c.beats,bpb=gpHalf()?Math.max(1,Math.round(bpb0/2)):bpb0,ev=[];
   (s.grid||[]).forEach((g,si)=>{let rep=1;const mm=g.c.match(/[×x]\s?(\d)/);if(mm)rep=Math.min(4,+mm[1]);const toks=g.c.split(/\s+/).filter(Boolean);let k=0;const items=toks.map(t=>{if(t==="|")return {bar:1};const ch=tr(t,n);return ch?{ch,tok:t,k:k++}:null}).filter(Boolean);
     const bars=items.filter(x=>!x.bar).map(x=>[x]);
     for(let r=0;r<rep;r++)for(const bar of bars){const base=Math.floor(bpb/bar.length);bar.forEach((x,j)=>ev.push({si,k:x.k,ch:x.ch,tok:x.tok,beats:j===0?bpb-base*(bar.length-1):base}))}});return {ev,bpb}}
@@ -904,12 +906,18 @@ let GPH={};try{GPH=JSON.parse(localStorage.getItem("setlists_gph")||"{}")}catch(
 const gpHalf=()=>!!(cur&&GPH[libKey(cur.a,cur.t)]);
 function gpResync(){if(!GPON||!GQ||GQ.i<0||!ac)return;const e=GQ.ev[GQ.i];if(!e)return;gpMark(e,ac.currentTime);const ch=gpCh(e);if(ch!==GQ.lastCh){const rest=Math.max(.3,(GQ.endAt||ac.currentTime)-ac.currentTime);gpChord(ch,ac.currentTime+.01,rest,1)}}
 function gpCh(e){return tr(e.tok,(cur&&cur.capo||0)-capo+shift)||e.ch}
-function gpBar(){if(!(cur&&cur.playOK))return "";return `<div class="gpbar"><button id="gpM" aria-label="Ralentir de 5 bpm">−5</button><button class="pri" id="gpGo">${GPON?"■ Arrêter":"▶ Jouer la grille"}</button><button id="gpP" aria-label="Accélérer de 5 bpm">+5</button><b id="gpB">${met.bpm} bpm</b></div><div class="gphalf"><button id="gpH1" class="${gpHalf()?"":"on"}">1 accord = 1 mesure</button><button id="gpH2" class="${gpHalf()?"on":""}">½ mesure</button></div><p class="lbl gplbl">Accompagnement synthétique : l'accord joué est entouré. Suit le capo et la tonalité.</p>`}
+const ARR={"lynyrdskynyrd|sweethomealabama":{bpm:98,loop:[["D",2],["C",2],["G",4]]},"bobdylan|knockinonheavensdoor":{bpm:70,loop:[["G",2],["D",2],["Am",4],["G",2],["D",2],["C",4]]}};
+const gpArr=s=>s&&ARR[libKey(s.a,s.t)];
+const gpOK=s=>!!(s&&(s.playOK||(R.songs[libKey(s.a,s.t)]||{}).playOK));
+const isAdm=()=>!!(ME&&ME.id===ADMIN);let GPT={};
+function gpBar(){const s=cur,a=gpArr(s);if(!a||!(gpOK(s)||isAdm()))return "";const k=libKey(s.a,s.t);if(!GPT[k]){GPT[k]=1;met.bpm=a.bpm;try{metUI()}catch(e){}}const n=(s.capo||0)-capo+shift;
+  return `${gpOK(s)?"":`<p class="gptest">Test visible par toi seul. Écoute 30 secondes à côté de la vidéo, puis valide si c'est fidèle.</p>`}<div class="gploop" id="gpLoop">${a.loop.map(([c,b])=>`<span class="chb" style="flex:${b}">${esc(tr(c,n)||c)}</span>`).join("")}<small>en boucle</small></div><div class="gpbar"><button id="gpM" aria-label="Ralentir de 5 bpm">−5</button><button class="pri" id="gpGo">${GPON?"■ Arrêter":"▶ Jouer la grille"}</button><button id="gpP" aria-label="Accélérer de 5 bpm">+5</button><b id="gpB">${met.bpm} bpm</b></div>${gpOK(s)?"":`<button id="gpVal" class="gpval">Valider pour le groupe</button>`}`}
+function gpBarOld(){if(!(cur&&cur.playOK))return "";return `<div class="gpbar"><button id="gpM" aria-label="Ralentir de 5 bpm">−5</button><button class="pri" id="gpGo">${GPON?"■ Arrêter":"▶ Jouer la grille"}</button><button id="gpP" aria-label="Accélérer de 5 bpm">+5</button><b id="gpB">${met.bpm} bpm</b></div><div class="gphalf"><button id="gpH1" class="${gpHalf()?"":"on"}">1 accord = 1 mesure</button><button id="gpH2" class="${gpHalf()?"on":""}">½ mesure</button></div><p class="lbl gplbl">Accompagnement synthétique : l'accord joué est entouré. Suit le capo et la tonalité.</p>`}
 function gpTempo(d){met.bpm=Math.max(30,Math.min(240,met.bpm+d));try{metUI()}catch(e){}const b=$("gpB");if(b)b.textContent=met.bpm+" bpm"}
 function gpMediaPause(){try{if(player&&player.getPlayerState&&player.getPlayerState()===1)player.pauseVideo()}catch(e){}try{if(SPC&&SPS&&!SPS.isPaused)SPC.togglePlay()}catch(e){}try{if(AU.on){auStop();auUI()}}catch(e){}}
 function gpStart(){gpMediaPause();const q=gpSeq();if(!q.ev.length)return;GQ={...q,i:-1,left:0,cnt:q.bpb};GPON=true;if(!on)startMet();const b=$("gpGo");if(b)b.textContent="■ Arrêter"}
 function gpOff(){GPON=false;GQ=null;document.querySelectorAll("#grid .chb.now").forEach(x=>x.classList.remove("now"));const b=$("gpGo");if(b)b.textContent="▶ Jouer la grille"}
-function gpMark(e,t){const d=Math.max(0,(t-ac.currentTime)*1000);setTimeout(()=>{if(!GPON)return;document.querySelectorAll("#grid .chb.now").forEach(x=>x.classList.remove("now"));const sec=document.querySelectorAll("#grid .sec")[e.si];const el=sec&&sec.querySelectorAll(".chb")[e.k];if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({block:"center",behavior:"smooth"})}},d)}
+function gpMark(e,t){const d=Math.max(0,(t-ac.currentTime)*1000);setTimeout(()=>{if(!GPON)return;document.querySelectorAll("#grid .chb.now").forEach(x=>x.classList.remove("now"));const sec=e.loop?null:document.querySelectorAll("#grid .sec")[e.si];const el=e.loop?document.querySelectorAll("#gpLoop .chb")[e.k]:sec&&sec.querySelectorAll(".chb")[e.k];if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({block:"center",behavior:"smooth"})}},d)}
 function gpBeat(t){if(!GQ||!document.getElementById("gpGo")){stopMet();return}if(GQ.cnt>0){GQ.cnt--;return}
   if(GQ.left<=0){GQ.i++;if(GQ.i>=GQ.ev.length){setTimeout(()=>stopMet(),Math.max(0,(t-ac.currentTime)*1000));return}const e=GQ.ev[GQ.i];GQ.left=e.beats;gpMark(e,t);gpChord(gpCh(e),t,e.beats*60/met.bpm/(cfg().six?2:1),1)}
   else{const e=GQ.ev[GQ.i];if(!cfg().six||GQ.left%3===0)gpChord(gpCh(e),t,60/met.bpm,.4)}GQ.left--}
@@ -1084,6 +1092,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="lx"){loopA=loopB=null;$("la").textContent="Début A";$("lb").textContent="Fin B";$("la").classList.remove("on");$("lb").classList.remove("on")}
   else if(b.id==="gpGo"&&cur){GPON?stopMet():gpStart()}
   else if(b.id==="gpH1"||b.id==="gpH2"){const k=libKey(cur.a,cur.t);if(b.id==="gpH2")GPH[k]=1;else delete GPH[k];try{localStorage.setItem("setlists_gph",JSON.stringify(GPH))}catch(x){}if(GPON)stopMet();drawGrid()}
+  else if(b.id==="gpVal"&&cur&&isAdm()){const k=libKey(cur.a,cur.t);b.disabled=true;b.textContent="Enregistrement…";(async()=>{try{const {data}=await sb.from("songs").select("data").eq("key",k);if(data&&data[0]){await sb.from("songs").update({data:{...data[0].data,playOK:true}}).eq("key",k)}else{await sb.from("songs").insert({key:k,a:cur.a,t:cur.t,data:{playOK:true}})}R.songs[k]={...(R.songs[k]||{}),playOK:true};drawGrid()}catch(x){b.disabled=false;b.textContent="Erreur, réessaie"}})()}
   else if(b.id==="gpM"){gpTempo(-5)}else if(b.id==="gpP"){gpTempo(5)}
   else if(b.id==="gReset"&&cur){capo=cur.capo||0;shift=0;drawGrid()}
   else if(b.id==="cm"&&capo>0){capo--;drawGrid()}else if(b.id==="cp"&&capo<9){capo++;drawGrid()}
@@ -1559,7 +1568,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796071683";
+const APPVER="1796077648";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
