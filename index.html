@@ -403,9 +403,9 @@ body[data-inst="batterie"] .amp,body[data-inst="batterie"] .gridb .stepper,body[
 body[data-inst="batterie"] [data-wzonly="2"]{display:none!important}
 body[data-inst="basse"] .cdrow{display:none}
 body[data-inst="batterie"] .nodrum,body[data-inst="batterie"] #tunBtn{display:none!important}
-.tbx{display:flex;gap:14px;align-items:flex-start}.tbx .tbt{flex:1;min-width:0}
-.tbic{flex:none}.tbic img{display:block;width:64px;height:64px;border-radius:15px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.stores{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.stores a{display:block;line-height:0}.stores img{display:block;height:36px;width:auto}.stores .gp{margin:-8px 0}.stores .gp img{height:53px}
+.tbx{display:flex;gap:14px;align-items:flex-start;margin-top:14px;font-size:15px}.tbx .tbt{flex:1;min-width:0}
+.tbic{flex:none}.tbic img{display:block;width:56px;height:56px;border-radius:13px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.stores{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.stores a{display:block;line-height:0}.stores img{display:block;height:28px;width:auto}.stores .gp{margin:-6px -4px}.stores .gp img{height:41px}.tbmac{font-size:13px;font-weight:600;color:inherit;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -627,12 +627,13 @@ const AMP={clair:{n:"Son clair",k:[["Gain",2],["Basses",5],["Médiums",5],["Aigu
  acoustique:{n:"Acoustique",k:[["Basses",5],["Médiums",5],["Aigus",5],["Reverb",2]],x:"Guitare folk ou électro-acoustique : réglage à plat. Sur une électrique : son clair, aigus à 6."}};
 function ampOf(s){if(s.amp&&AMP[s.amp])return s.amp;const st=(s.styles||[]).join(" ");
   if(/Metal|Grunge|Punk/.test(st))return"sature";if(/Rock|Blues/.test(st))return"crunch";if(/Funk|Soul/.test(st))return"funk";if(/Folk|Chanson|Ballade|Country|Classique/.test(st))return"acoustique";return"clair"}
+function tbURL(){const u=navigator.userAgent;if(/Android/i.test(u))return"https://play.google.com/store/apps/details?id=com.ultimateguitar.tonebridge";if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return"https://apps.apple.com/app/id1117291846";if(/Macintosh/.test(u))return"https://apps.apple.com/app/id1263858588";return"https://apps.apple.com/app/id1117291846"}
 function ampBento(s){const a=AMP[ampOf(s)];return `<section class="b blue amp"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Réglage de l'ampli</h3><p>${esc(a.n)} · point de départ, ajuste à l'oreille</p></div></div>
   <div class="knobs">${a.k.map(([l,v])=>`<div><small>${l}</small><b>${v}</b><i style="--v:${v*10}%"></i></div>`).join("")}</div>
   <p class="lbl">Volume : commence bas, puis monte au niveau du groupe. Potards de 0 à 10.${a.x?" "+esc(a.x):""}${s.ampNote?" "+esc(s.ampNote):""}</p>
-  <div class="tb tbx"><div class="tbt"><p style="margin:0"><b>Pas d'ampli ?</b> Tonebridge (gratuit) simule amplis et effets, avec des réglages prêts pour beaucoup de morceaux. Il faut une petite interface pour brancher la guitare au téléphone.</p>
-  <div class="stores"><a href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener" aria-label="Télécharger Tonebridge dans l'App Store"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger dans l'App Store" height="36"></a><a href="https://play.google.com/store/apps/details?id=com.ultimateguitar.tonebridge" target="_blank" rel="noopener" aria-label="Disponible sur Google Play" class="gp"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Disponible sur Google Play" height="53"></a></div></div>
-  <a class="tbic" href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener" aria-label="Tonebridge"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/09/08/13/09081389-5aef-116a-d58f-44b05aed919a/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/200x200bb.jpg" alt="Icône de l'application Tonebridge" width="64" height="64"></a></div></section>`}
+  <div class="tbx"><div class="tbt"><p style="margin:0"><b>Pas d'ampli ?</b> Tonebridge (gratuit) simule amplis et effets, avec des réglages prêts pour beaucoup de morceaux. Il faut une petite interface pour brancher la guitare au téléphone.</p>
+  <div class="stores"><a href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener" aria-label="Télécharger Tonebridge dans l'App Store"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger dans l'App Store" height="28"></a><a href="https://play.google.com/store/apps/details?id=com.ultimateguitar.tonebridge" target="_blank" rel="noopener" aria-label="Disponible sur Google Play" class="gp"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Disponible sur Google Play" height="41"></a><a class="tbmac" href="https://apps.apple.com/app/id1263858588" target="_blank" rel="noopener">Version Mac ›</a></div></div>
+  <a class="tbic" href="${tbURL()}" target="_blank" rel="noopener" aria-label="Tonebridge"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/09/08/13/09081389-5aef-116a-d58f-44b05aed919a/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/200x200bb.jpg" alt="Icône de l'application Tonebridge" width="64" height="64"></a></div></section>`}
 
 
 // ---------- diagrammes d'accords ----------
@@ -1488,7 +1489,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796068067";
+const APPVER="1796068170";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
