@@ -401,6 +401,8 @@ header.top.blue{padding-left:0!important;padding-right:0!important}
 body[data-inst="batterie"] .amp,body[data-inst="batterie"] .gridb .stepper,body[data-inst="batterie"] #gReset,body[data-inst="batterie"] .uglink,body[data-inst="basse"] .gridb .stepper:first-of-type,body[data-inst="basse"] .amp{display:none!important}
 .rud{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid rgba(26,25,24,.12)}.rud b{min-width:120px;font-size:14px}.rud span{display:flex;gap:6px;flex-wrap:wrap}.rud i{font:700 16px "Inter Tight";font-style:normal;width:26px;text-align:center}.rud i.acc{text-decoration:underline}
 body[data-inst="batterie"] [data-wzonly="2"]{display:none!important}
+body[data-inst="basse"] .cdrow{display:none}
+body[data-inst="batterie"] .nodrum,body[data-inst="batterie"] #tunBtn{display:none!important}
 </style>
 </head>
 <body>
@@ -769,7 +771,7 @@ let capo=0,shift=0,cur=null,player=null,loopA=null,loopB=null,loopT=null;
 function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" – "+s.t);countView(s);setTimeout(()=>enrichId(id,true),0);cur=s;capo=s.capo||0;shift=0;loopA=loopB=null;stopMet();
   subOn();$("backBtn").dataset.to=from||"";
   V.innerHTML=`<section class="b lime title stitle" style="--tab:70%">${covImg(s,"scov")}${insSw()}<h2>${esc(s.t)}</h2><p>${esc(s.a)}${(s.styles||[]).length?" · "+esc(s.styles.join(", ")):""}</p>
-    <div class="facts"><div><small>Tonalité</small>${esc(s.key||"—")}</div><div><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
+    <div class="facts"><div class="nodrum"><small>Tonalité</small>${esc(s.key||"—")}</div><div class="nodrum"><small>On la joue</small>${s.capo?"Capo "+s.capo:"Sans capo"}</div><div><small>Tempo</small>${s.bpm||"—"}</div>${s.sig==6?'<div><small>Mesure</small>6/8</div>':""}</div>
     ${s.note?`<p class="note">${esc(s.note)}</p>`:""}<div class="acts"><button class="pri" data-addsheet="${esc(id)}">+ Ajouter à une liste</button>${(D.suggestions||{})[id]?'<span class="lbl" style="align-self:center">Suggestion du jour</span>':""}</div></section>
   <div class="desk"><div>
     <div class="r3b" id="vers" style="margin-top:8px">${(s.versions||[]).map((v,i)=>`<button data-v="${i}" class="${i?"":"on"}" style="background:${i?"transparent":"#fff"};color:var(--ink);border-color:#fff;${i?"color:#fff":""}">${esc(v.l)}${v.k?" · "+esc(v.k):""}${v.capo!=null?" · "+(v.capo?"capo "+v.capo:"sans capo"):""}</button>`).join("")}<button data-morev="1" class="morev" id="morevB" hidden>+ Autres versions</button>${lsnBtn(s)}</div><div id="versHint"></div><div class="video"><div id="yt"></div></div>
@@ -780,11 +782,11 @@ function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" –
       <div class="r5">${[.5,.6,.75,.9,1].map(r=>`<button data-rate="${r}" class="${r===1?"on":""}">${Math.round(r*100)}%</button>`).join("")}</div>
       <p class="lbl">Boucle · répéter un passage</p>
       <div class="r3b"><button id="la">Début A</button><button id="lb">Fin B</button><button id="lx">Effacer</button></div>
-      <p class="lbl">Tonalité de la vidéo</p>
-      <button id="pitchHelp" style="width:100%">Changer la tonalité de la vidéo (Transpose)</button>
+      <p class="lbl nodrum">Tonalité de la vidéo</p>
+      <button id="pitchHelp" class="nodrum" style="width:100%">Changer la tonalité de la vidéo (Transpose)</button>
     </section>
     ${INST==="guitare"?`<section class="b sage tuto"><div class="head"><span class="dot">${ICO.play}</span><div><h3>Tuto vidéo</h3><p>${s.tuto?esc(s.tuto.l||"Cours gratuit sur YouTube"):"Gratuit, sur YouTube"}</p></div></div>
-      ${s.tuto&&s.tuto.yt?`<div class="tutobox"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.tuto.yt)}?rel=0" title="Tuto ${esc(s.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:`<p class="lbl" style="margin:0">Pas encore de tuto pour ce morceau.</p>`}</section>`:`<section class="b sage tuto"><div class="head"><span class="dot">${ICO.play}</span><div><h3>Tuto ${INST==="basse"?"basse":"batterie"}</h3><p>Les tutos enregistrés sont pour la guitare : cherche le tien sur YouTube.</p></div></div><a class="ytsearch" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.t.replace(/\s+-\s+.*$/,"")+" "+s.a+(INST==="basse"?" bass lesson":" drum lesson"))}" target="_blank" rel="noopener">Chercher le tuto ${INST==="basse"?"basse":"batterie"} sur YouTube ›</a></section>`}
+      ${s.tuto&&s.tuto.yt?`<div class="tutobox"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.tuto.yt)}?rel=0" title="Tuto ${esc(s.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:`<p class="lbl" style="margin:0">Pas encore de tuto pour ce morceau.</p>`}</section>`:`<section class="b sage tuto"><div class="head"><span class="dot">${ICO.play}</span><div><h3>Tuto ${INST==="basse"?"basse":"batterie"}</h3><p>${(s.tutos||{})[INST]?esc(s.tutos[INST].l||"Cours gratuit sur YouTube"):"Pas encore de tuto enregistré : cherche le tien sur YouTube."}</p></div></div>${(s.tutos||{})[INST]&&s.tutos[INST].yt?`<div class="tutobox"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.tutos[INST].yt)}?rel=0" title="Tuto ${esc(s.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:""}<a class="ytsearch" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.t.replace(/\s+-\s+.*$/,"")+" "+s.a+(INST==="basse"?" bass lesson":" drum lesson"))}" target="_blank" rel="noopener">${(s.tutos||{})[INST]?"Autres tutos sur YouTube ›":"Chercher le tuto "+(INST==="basse"?"basse":"batterie")+" sur YouTube ›"}</a></section>`}
     ${ampBento(s)}
   </div><div>
     <section class="b mint gridb" style="--tab:60%"><div class="head"><span class="dot">${ICO.grid}</span><div><h3>${INST==="batterie"?"Rythme":INST==="basse"?"Notes de basse":"Grille d'accords"}</h3><p>${INST==="batterie"?"Le schéma du groove, puis la structure":INST==="basse"?"Les fondamentales de chaque accord · suis la tonalité":"Change le capo : la grille suit."}</p></div></div>
@@ -798,7 +800,7 @@ function song(id,from){const s=SG(id);if(!s)return home();logEv("song",s.a+" –
       <div class="r3"><button id="m5" aria-label="Moins 5 bpm">−5</button><button class="pri ic" id="mp">${ICO.play} Démarrer</button><button id="p5" aria-label="Plus 5 bpm">+5</button></div>
       <select id="mode" aria-label="Son du métronome">${GRN.map(([k,n])=>`<option value="${k}">${k==="click"?n:"Batterie · "+n.toLowerCase()}</option>`).join("")}</select>
     </section>
-    <section class="b sand" id="audioBox"></section>
+    <section class="b sand nodrum" id="audioBox"></section>
   </div></div>`;
   met.bpm=s.bpm||80;met.sig=s.sig||4;met.mode=s.sig==6?"click":(s.groove||"click");$("mode").value=met.mode;$("mode").disabled=s.sig==6;
   drawGrid();metUI();mkPlayer((s.versions||[])[0]?.yt);V.dataset.song=id;auInit(id);scrollTo(0,0)}
@@ -1031,7 +1033,7 @@ const SB_URL="https://gtpcduoouahkwwnsxkdi.supabase.co",SB_KEY="sb_publishable_h
 let sb=null,ME=null,MYNAME="";const R={lists:[],songs:{}};
 try{MYNAME=localStorage.getItem("setlists_nom")||""}catch(e){}
 const songRef=id=>{const s=SG(id);return s?{k:libKey(s.a,s.t),a:s.a,t:s.t}:null};
-const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp","tuto","vc","cover"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
+const songRow=s=>{const dt={};for(const f of ["key","capo","bpm","sig","groove","styles","versions","grid","note","amp","tuto","tutos","vc","cover"]){const v=s[f];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))dt[f]=v}return {key:libKey(s.a,s.t),a:s.a,t:s.t,data:dt,status:dt.grid&&dt.versions?"complete":dt.versions?"partial":"pending"}};
 async function pushList(l){if(!sb||!ME)return;const row={name:l.name,year:l.year||null,songs:l.songs.map(songRef).filter(Boolean),src:l.src||null,owner_name:MYNAME,updated_at:new Date().toISOString()};if(Array.isArray(l.gids)){row.group_ids=l.gids;row.is_public=l.gids.length>0;row.collab=!!l.collab}if(l.prof!==undefined)row.on_profile=!!l.prof;
   if(l.rid){await sb.from("lists").update(row).eq("id",l.rid)}else{const {data}=await sb.from("lists").insert(row).select("id").single();if(data){l.rid=data.id;saveLocal();if(V.dataset.list===l.id&&location.hash==="#l-"+l.id)list(l.id)}}
   const rows=l.songs.map(SG).filter(Boolean).map(songRow);if(rows.length)await sb.from("songs").upsert(rows,{onConflict:"key",ignoreDuplicates:true})}
@@ -1293,7 +1295,8 @@ function wzDraw(){const W=WZ,n=W.step,canGo=i=>i<=3||W.tgts.length>0,dots=`<div 
     <p class="wzq">Échauffement</p><div class="chips">${[[0,"Je passe"],[5,"5 min"],[10,"10 min"]].map(([m,l])=>`<button data-wz="warm:${m}" class="${W.warm===m?"on":""}">${l}</button>`).join("")}</div>
     <p class="wzq">Par semaine</p><div class="chips">${[2,3,4,5].map(m=>`<button data-wz="freq:${m}" class="${W.freq===m?"on":""}">${m} fois</button>`).join("")}</div>
     <p class="lbl" style="margin-top:12px">Ta séance de ${W.dur} min : ${spl(W.dur,W.warm)[0]?spl(W.dur,W.warm)[0]+" min d'échauffement, ":""}${spl(W.dur,W.warm)[1]} min de gamme, ${spl(W.dur,W.warm)[2]} min sur un morceau ou une technique.</p>`;
-  if(n===2)b=`<span class="kicker">Étape 2 sur 4</span><h3 class="wzh">Quelles gammes ?</h3><p class="lbl">${spl(W.dur,W.warm)[1]} min de gamme à chaque séance. Coche-en une ou plusieurs, le temps se partage.</p>${wzWarn()}
+  if(n===2&&INST==="batterie")b=`<span class="kicker">Étape 2 sur 4</span><h3 class="wzh">Technique</h3><p class="lbl">À la batterie, ces ${spl(W.dur,W.warm)[1]} min sont consacrées aux rudiments : coups simples, coups doubles, paradiddle et fla. Rien à choisir ici : la séance les enchaîne au métronome.</p>`;
+  else if(n===2)b=`<span class="kicker">Étape 2 sur 4</span><h3 class="wzh">Quelles gammes ?</h3><p class="lbl">${spl(W.dur,W.warm)[1]} min de gamme à chaque séance. Coche-en une ou plusieurs, le temps se partage.</p>${wzWarn()}
     <div class="glist">${SCALES.map(([ty,nm,d])=>`<button data-wz="ty:${ty}" class="${W.scs.includes(ty)?"on":""}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div>
     <p class="wzq">Dans quelle tonalité ?</p><div class="chips kchips">${NN.map(k=>`<button data-wz="key:${k}" class="${W.key===k?"on":""}">${NFR[k]}</button>`).join("")}</div>`;
   if(n===3&&!W.door)b=`<span class="kicker">Étape 3 sur 4</span><h3 class="wzh">Qu'est-ce que tu as envie de travailler ?</h3><p class="lbl">${spl(W.dur,W.warm)[2]} min à chaque séance, sur 4 semaines, du plus lent au tempo réel. Tu peux choisir plusieurs morceaux, dans plusieurs catégories.</p>${wzPicked()}${wzWarn()}<div class="doors">${DOORS.map(([k,nm,d])=>`<button data-door="${k}"><b>${nm}</b><small>${d}</small><i>›</i></button>`).join("")}</div>`;
@@ -1330,8 +1333,8 @@ function wzClick(b){const W=WZ;if(!W)return;const d=b.dataset;if(d.wzarm){W.arm=
     W.step=+d.wzgo;wzDraw()}}
 // ----- tuile d'accueil -----
 function pratTile(){const c=CO(),t=c&&tgtInfo(c.tgt);
-  if(!t)return `<h2 class="sectitle">Routine</h2><section class="b pink prat"><h3>Routine</h3><p class="pdet">Progresse en jouant 10 à 30 minutes</p><p class="lbl" style="margin:6px 0 12px">Dis combien de temps tu as, choisis une gamme et un morceau : l'appli te prépare des séances qui avancent semaine après semaine, comme avec un prof.</p><div class="tchips"><button class="pri big" data-wzopen="1">Commencer</button><button class="tb t5" data-prat="5">Échauffement · 5 min</button></div></section>`;
-  const w=Math.min(4,c.week),si=scInfo(c.sc.ty);return `<h2 class="sectitle">Routine</h2><section class="b pink prat"><div class="prow"><div class="pleft"><h3>Routine</h3><p class="pdet">${esc(tName(t))} · ${esc(t.a||"")}${c.tgts.length>1?` + ${c.tgts.length-1} autre${c.tgts.length>2?"s":""}`:""} · gamme${c.scs.length>1?"s":""} : ${c.scs.map(g=>scInfo(g.ty)[1].toLowerCase()).join(", ")} de ${NFR[c.sc.key]}</p></div><div class="pright"><div class="tchips"><button class="pri big" data-coach="${c.dur}">▶ Lancer<span class="ls"> la séance</span> · ${c.dur} min</button><button class="tb t10" data-wzopen="1">Modifier</button></div><div class="ringbox" title="${weekSess()}/${c.freq} séances cette semaine">${ringSVG(w,4)}<small>semaine</small></div></div></div></section>`}
+  if(!t)return `<h2 class="sectitle">Routine</h2><section class="b pink prat"><h3>Routine</h3><p class="pdet">Progresse en jouant 10 à 30 minutes</p><p class="lbl" style="margin:6px 0 12px">Dis combien de temps tu as, choisis ${INST==="batterie"?"tes morceaux":"une gamme et un morceau"} : l'appli te prépare des séances qui avancent semaine après semaine, comme avec un prof.</p><div class="tchips"><button class="pri big" data-wzopen="1">Commencer</button><button class="tb t5" data-prat="5">Échauffement · 5 min</button></div></section>`;
+  const w=Math.min(4,c.week),si=scInfo(c.sc.ty);return `<h2 class="sectitle">Routine</h2><section class="b pink prat"><div class="prow"><div class="pleft"><h3>Routine</h3><p class="pdet">${esc(tName(t))} · ${esc(t.a||"")}${c.tgts.length>1?` + ${c.tgts.length-1} autre${c.tgts.length>2?"s":""}`:""}${INST==="batterie"?" · rudiments":` · gamme${c.scs.length>1?"s":""} : ${c.scs.map(g=>scInfo(g.ty)[1].toLowerCase()).join(", ")} de ${NFR[c.sc.key]}`}</p></div><div class="pright"><div class="tchips"><button class="pri big" data-coach="${c.dur}">▶ Lancer<span class="ls"> la séance</span> · ${c.dur} min</button><button class="tb t10" data-wzopen="1">Modifier</button></div><div class="ringbox" title="${weekSess()}/${c.freq} séances cette semaine">${ringSVG(w,4)}<small>semaine</small></div></div></div></section>`}
 // ----- la séance -----
 function coachView(m){const c=CO(),t=c&&tgtInfo(c.tgt);if(!t){home();wzOpen(1);return}subOn();$("backBtn").dataset.to="home";stopMet();const w=Math.min(4,c.week);
   const sp=spl(m,c.warm);const dz=pickWarm();const plan=[];
@@ -1423,7 +1426,7 @@ const INSN={guitare:"Guitare",basse:"Basse",batterie:"Batterie"};
 let INST="guitare";try{INST=localStorage.getItem("setlists_inst")||"guitare"}catch(e){}
 function insts(){let a=null;try{a=(typeof PR!=="undefined"&&PR.prof&&PR.prof.ins)||JSON.parse(localStorage.getItem("setlists_insts")||"null")}catch(e){}return Array.isArray(a)&&a.length?a:["guitare"]}
 function setInst(i,noRoute){INST=i;document.body.dataset.inst=i;try{localStorage.setItem("setlists_inst",i)}catch(e){}OPS=i==="basse"?[28,33,38,43]:OPS_G;TUNS=i==="basse"?TUNS_B:TUNS_G;if(TU.t>=TUNS.length)TU.t=0;const tb=document.getElementById("tunBtn");if(tb)tb.hidden=i==="batterie";if(!noRoute)route()}
-function insSw(){const a=insts();if(a.length<2)return"";return `<div class="seg insw" role="radiogroup" aria-label="Instrument">${a.map(k=>`<button role="radio" data-insw="${k}" class="${k===INST?"on":""}" aria-checked="${k===INST}">${INSN[k]}</button>`).join("")}</div>`}
+function insSw(ex){const a=insts().filter(k=>k!==ex);if(a.length<2)return"";return `<div class="seg insw" role="radiogroup" aria-label="Instrument">${a.map(k=>`<button role="radio" data-insw="${k}" class="${k===INST?"on":""}" aria-checked="${k===INST}">${INSN[k]}</button>`).join("")}</div>`}
 let TU={t:0,lock:null,on:false,st:null,an:null,raf:0,hist:[]};try{TU.t=+localStorage.getItem("setlists_tun")||0}catch(e){}
 function tunerTile(){const [n,s]=TUNS[TU.t];return `<section class="b sage tunt"><div class="tuntx"><span class="kicker">Accordeur</span><h3>${esc(n)}</h3><p class="tunnotes">${s.split(" ").map(x=>nFR(midiOf(x))).join(" · ")}</p></div><button class="pri" data-tuner="1">🎙 Accorder</button></section>`}
 
@@ -1447,8 +1450,8 @@ function metroView(){subOn();$("backBtn").dataset.to="home";const M=GRN;
    <div class="mvrow" id="mvSig" ${met.mode==="click"?"":"hidden"}><span class="lbl">Mesure</span><div class="chips">${[2,3,4,6].map(n=>`<button data-msig="${n}" class="${met.sig==n?"on":""}">${n===6?"6/8":n+"/4"}</button>`).join("")}</div></div>
    <div class="r2"><button id="mTap">Taper le tempo</button><button class="pri ic" id="mp">${on?ICO.pause+" Arrêter":ICO.play+" Démarrer"}</button></div></section>`;
   metUI();const r=$("bpmR");if(r)r.value=met.bpm}
-function tunerView(){subOn();$("backBtn").dataset.to="home";const [n,s]=TUNS[TU.t];const strs=s.split(" ").map(midiOf);
-  V.innerHTML=`<section class="b lhero title tunhero"><div class="lhtop"><h2>Accordeur</h2><p>${esc(n)}</p></div>${insSw()}
+function tunerView(){if(INST==="batterie"){location.hash="";return}subOn();$("backBtn").dataset.to="home";const [n,s]=TUNS[TU.t];const strs=s.split(" ").map(midiOf);
+  V.innerHTML=`<section class="b lhero title tunhero"><div class="lhtop"><h2>Accordeur</h2><p>${esc(n)}</p></div>${insSw("batterie")}
    <div class="chips tunsel">${TUNS.map(([l],i)=>`<button data-tun="${i}" class="${i===TU.t?"on":""}">${esc(l)}</button>`).join("")}</div>
    <div class="tunbox"><svg viewBox="0 0 300 170" class="tungauge" aria-hidden="true">${[-50,-25,0,25,50].map(c=>{const a=(c/50)*60*Math.PI/180;return `<line x1="${150+Math.sin(a)*112}" y1="${150-Math.cos(a)*112}" x2="${150+Math.sin(a)*128}" y2="${150-Math.cos(a)*128}" stroke="rgba(242,239,233,${c?.4:.9})" stroke-width="${c?2:4}"/>`}).join("")}<path d="M ${150-Math.sin(Math.PI/36)*120} ${150-Math.cos(Math.PI/36)*120} A 120 120 0 0 1 ${150+Math.sin(Math.PI/36)*120} ${150-Math.cos(Math.PI/36)*120}" stroke="#4cd37a" stroke-width="10" fill="none" opacity=".6"/><line id="tneedle" x1="150" y1="150" x2="150" y2="34" stroke="#f2efe9" stroke-width="4" stroke-linecap="round" style="transition:transform .12s;transform-origin:150px 150px"/><circle cx="150" cy="150" r="8" fill="#f2efe9"/></svg>
     <div class="tunread"><b id="tnote">—</b><span id="tcents">Active le micro et joue une corde</span><div class="tlv"><i id="tlvl"></i></div><small class="tlvl">Niveau du micro</small></div></div>
@@ -1481,7 +1484,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796065707";
+const APPVER="1796066638";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
