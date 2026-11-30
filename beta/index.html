@@ -631,7 +631,7 @@ function ampBento(s){const a=AMP[ampOf(s)];return `<section class="b blue amp"><
   <div class="knobs">${a.k.map(([l,v])=>`<div><small>${l}</small><b>${v}</b><i style="--v:${v*10}%"></i></div>`).join("")}</div>
   <p class="lbl">Volume : commence bas, puis monte au niveau du groupe. Potards de 0 à 10.${a.x?" "+esc(a.x):""}${s.ampNote?" "+esc(s.ampNote):""}</p>
   <div class="tb tbx"><div class="tbt"><p style="margin:0"><b>Pas d'ampli ?</b> Tonebridge (gratuit) simule amplis et effets, avec des réglages prêts pour beaucoup de morceaux. Il faut une petite interface pour brancher la guitare au téléphone.</p>
-  <div class="stores"><a href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener" aria-label="Télécharger Tonebridge dans l'App Store"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/fr-fr?size=250x83" alt="Télécharger dans l'App Store" height="36"></a><a href="https://play.google.com/store/apps/details?id=com.ultimateguitar.tonebridge" target="_blank" rel="noopener" aria-label="Disponible sur Google Play" class="gp"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" alt="Disponible sur Google Play" height="53"></a></div></div>
+  <div class="stores"><a href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener" aria-label="Télécharger Tonebridge dans l'App Store"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger dans l'App Store" height="36"></a><a href="https://play.google.com/store/apps/details?id=com.ultimateguitar.tonebridge" target="_blank" rel="noopener" aria-label="Disponible sur Google Play" class="gp"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Disponible sur Google Play" height="53"></a></div></div>
   <a class="tbic" href="https://apps.apple.com/app/id1117291846" target="_blank" rel="noopener" aria-label="Tonebridge"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/09/08/13/09081389-5aef-116a-d58f-44b05aed919a/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/200x200bb.jpg" alt="Icône de l'application Tonebridge" width="64" height="64"></a></div></section>`}
 
 
@@ -1488,7 +1488,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796067934";
+const APPVER="1796068014";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
