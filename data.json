@@ -514,7 +514,9 @@
      "c": "E | A | D G C C/B Am | E"
     }
    ],
-   "note": "Capo 2. Grille simplifiée. Grille à vérifier en répétition."
+   "note": "Capo 2. Grille simplifiée. Grille à vérifier en répétition.",
+   "bpm": 92,
+   "groove": "shuffle"
   },
   {
    "a": "The Smashing Pumpkins",
@@ -545,7 +547,9 @@
      "c": "C#m B A"
     }
    ],
-   "note": "Accordage un demi-ton plus bas (Eb). Grille à vérifier en répétition."
+   "note": "Accordage un demi-ton plus bas (Eb). Grille à vérifier en répétition.",
+   "bpm": 127,
+   "groove": "rock"
   },
   {
    "a": "The Rolling Stones",
@@ -600,7 +604,9 @@
      "s": "Refrain",
      "c": "D G D (×2) | G F G | A | D G D"
     }
-   ]
+   ],
+   "bpm": 113,
+   "groove": "rock"
   },
   {
    "a": "Dire Straits",
@@ -686,7 +692,9 @@
      "c": "E D E D (à vérifier)"
     }
    ],
-   "note": "Capo 2, formes de Em. Refrain à vérifier."
+   "note": "Capo 2, formes de Em. Refrain à vérifier.",
+   "bpm": 120,
+   "groove": "rock"
   },
   {
    "a": "The Beach Boys",
@@ -729,7 +737,9 @@
      "c": "F"
     }
    ],
-   "note": "Intro en A, couplets en F. Variante : capo 3, formes de D."
+   "note": "Intro en A, couplets en F. Variante : capo 3, formes de D.",
+   "bpm": 125,
+   "groove": "rock"
   },
   {
    "a": "Nirvana",
@@ -757,7 +767,9 @@
      "c": "C# F# | C# F# | Em G"
     }
    ],
-   "note": "Version MTV Unplugged. Grille à vérifier en répétition."
+   "note": "Version MTV Unplugged. Grille à vérifier en répétition.",
+   "bpm": 121,
+   "groove": "rock"
   },
   {
    "a": "John Lennon",
@@ -816,7 +828,9 @@
      "s": "Refrain",
      "c": "G Am F C | G Am F C G"
     }
-   ]
+   ],
+   "bpm": 91,
+   "groove": "ballade"
   },
   {
    "a": "Green Day",
@@ -844,7 +858,9 @@
      "c": "Em C G D (à vérifier)"
     }
    ],
-   "note": "Couplet sûr ; refrain à vérifier."
+   "note": "Couplet sûr ; refrain à vérifier.",
+   "bpm": 98,
+   "groove": "rock"
   },
   {
    "a": "Lynyrd Skynyrd",
@@ -904,7 +920,9 @@
      "c": "F# F Em (×3)"
     }
    ],
-   "note": "Grille simplifiée (riff de basse et enrichissements omis). Pré-refrain incertain selon les sources. Grille à vérifier en répétition."
+   "note": "Grille simplifiée (riff de basse et enrichissements omis). Pré-refrain incertain selon les sources. Grille à vérifier en répétition.",
+   "bpm": 123,
+   "groove": "rock"
   },
   {
    "a": "The Rolling Stones",
@@ -974,7 +992,9 @@
      "c": "E (riff) | A E | D A E"
     }
    ],
-   "note": "Rythme « Bo Diddley ». Grille à vérifier en répétition."
+   "note": "Rythme « Bo Diddley ». Grille à vérifier en répétition.",
+   "bpm": 109,
+   "groove": "rock"
   },
   {
    "a": "Red Hot Chili Peppers",
@@ -1009,7 +1029,9 @@
      "c": "Em G D C (×3) | Em7"
     }
    ],
-   "note": "Grille simplifiée (arpèges et riffs dans l'original). Grille à vérifier en répétition."
+   "note": "Grille simplifiée (arpèges et riffs dans l'original). Grille à vérifier en répétition.",
+   "bpm": 70,
+   "groove": "ballade"
   },
   {
    "a": "Queen",
@@ -1111,7 +1133,9 @@
    ],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "bpm": 66,
+   "groove": "ballade"
   },
   {
    "a": "Dusty Springfield",
@@ -1150,7 +1174,9 @@
      "c": "A | D A | A | D A | E D7"
     }
    ],
-   "note": "Modulation en A pour le dernier refrain. Grille à vérifier en répétition."
+   "note": "Modulation en A pour le dernier refrain. Grille à vérifier en répétition.",
+   "bpm": 91,
+   "groove": "shuffle"
   },
   {
    "a": "David Bowie",
@@ -1186,7 +1212,9 @@
      "c": "F F#dim Gm G#dim Am Bb Bbm"
     }
    ],
-   "note": "Grille partielle : la montée du pré-refrain et les fins de refrain et d'outro ne concordent pas selon les sources. Grille à vérifier en répétition."
+   "note": "Grille partielle : la montée du pré-refrain et les fins de refrain et d'outro ne concordent pas selon les sources. Grille à vérifier en répétition.",
+   "bpm": 117,
+   "groove": "ballade"
   },
   {
    "a": "The Little Rabbits",
@@ -1241,7 +1269,9 @@
      "c": "E5 A G C"
     }
    ],
-   "note": "Accordage un demi-ton plus bas (Eb) : formes en E. Grille simplifiée (violoncelle et riff omis). Grille à vérifier en répétition."
+   "note": "Accordage un demi-ton plus bas (Eb) : formes en E. Grille simplifiée (violoncelle et riff omis). Grille à vérifier en répétition.",
+   "bpm": 114,
+   "groove": "rock"
   },
   {
    "a": "The Rolling Stones",
@@ -1359,7 +1389,9 @@
      "c": "Dm C E"
     }
    ],
-   "note": "Grille à vérifier en répétition."
+   "note": "Grille à vérifier en répétition.",
+   "bpm": 73,
+   "groove": "ballade"
   },
   {
    "a": "Simon & Garfunkel",
@@ -1399,7 +1431,9 @@
      "c": "C Bb A7 Dm (×3)"
     }
    ],
-   "note": "Riff descendant omis. Grille à vérifier en répétition."
+   "note": "Riff descendant omis. Grille à vérifier en répétition.",
+   "bpm": 142,
+   "groove": "rock"
   },
   {
    "a": "The Beatles",
@@ -1473,7 +1507,9 @@
      "c": "G# | E | G# | A | B"
     }
    ],
-   "note": "Version studio. Grille simplifiée (sus et septièmes omis). Variante : capo 4, formes de C. Grille à vérifier en répétition."
+   "note": "Version studio. Grille simplifiée (sus et septièmes omis). Variante : capo 4, formes de C. Grille à vérifier en répétition.",
+   "bpm": 115,
+   "groove": "ballade"
   },
   {
    "a": "Bruno Mars",
@@ -1508,7 +1544,9 @@
      "c": "Am D Em (×3)"
     }
    ],
-   "note": "Capo 4, formes de G."
+   "note": "Capo 4, formes de G.",
+   "bpm": 87,
+   "groove": "funk"
   },
   {
    "a": "Creedence Clearwater Revival",
@@ -1539,7 +1577,9 @@
      "c": "A Bm | D"
     }
    ],
-   "note": "Grille à vérifier en répétition."
+   "note": "Grille à vérifier en répétition.",
+   "bpm": 121,
+   "groove": "rock"
   },
   {
    "a": "Elvis Presley",
@@ -1562,7 +1602,9 @@
      "c": "A | A | A | A7 | D | D | A | A | E | D | A | E"
     }
    ],
-   "note": "Rock'n'roll en 12 mesures. Grille à vérifier en répétition."
+   "note": "Rock'n'roll en 12 mesures. Grille à vérifier en répétition.",
+   "bpm": 95,
+   "groove": "shuffle"
   },
   {
    "a": "The Kinks",
@@ -1676,7 +1718,9 @@
      "c": "Em Am D G (en boucle)"
     }
    ],
-   "note": "Le refrain « Hip hip » reste sur la même boucle."
+   "note": "Le refrain « Hip hip » reste sur la même boucle.",
+   "bpm": 115,
+   "groove": "rock"
   },
   {
    "a": "Low",
@@ -1764,7 +1808,10 @@
    "versions": [],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "bpm": 142,
+   "groove": "click",
+   "sig": 6
   },
   {
    "a": "David Bowie",
@@ -1775,7 +1822,9 @@
    "versions": [],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "bpm": 120,
+   "groove": "rock"
   },
   {
    "a": "Led Zeppelin",
@@ -1804,7 +1853,9 @@
      "c": "Am G F G (×7) | F G Am"
     }
    ],
-   "note": "Grille simplifiée (enrichissements Fmaj7, G/B omis ; pont non concordant selon les sources). Grille à vérifier en répétition."
+   "note": "Grille simplifiée (enrichissements Fmaj7, G/B omis ; pont non concordant selon les sources). Grille à vérifier en répétition.",
+   "bpm": 82,
+   "groove": "ballade"
   },
   {
    "a": "Elvis Presley",
@@ -1825,7 +1876,9 @@
      "c": "G A G A D"
     }
    ],
-   "note": "Une source note Em7 et A7. Riff d'intro en drop D. Grille à vérifier en répétition."
+   "note": "Une source note Em7 et A7. Riff d'intro en drop D. Grille à vérifier en répétition.",
+   "bpm": 84,
+   "groove": "shuffle"
   },
   {
    "a": "Ricky Nelson",
@@ -1854,7 +1907,9 @@
      "c": "C Cm G Em | C D G C | G"
     }
    ],
-   "note": "Formes de G ; tonalité et capo d'origine non confirmés (une source : B, capo 4). Em parfois noté G7 dans le couplet ; fin de pont incertaine. Grille simplifiée. Grille à vérifier en répétition."
+   "note": "Formes de G ; tonalité et capo d'origine non confirmés (une source : B, capo 4). Em parfois noté G7 dans le couplet ; fin de pont incertaine. Grille simplifiée. Grille à vérifier en répétition.",
+   "bpm": 76,
+   "groove": "ballade"
   },
   {
    "a": "Creedence Clearwater Revival",
@@ -1875,7 +1930,9 @@
      "c": "E7 | A C7 B7 E7"
     }
    ],
-   "note": "Tonique notée E ou E7 selon les sources. Longues parties instrumentales sur E7. Grille à vérifier en répétition."
+   "note": "Tonique notée E ou E7 selon les sources. Longues parties instrumentales sur E7. Grille à vérifier en répétition.",
+   "bpm": 130,
+   "groove": "rock"
   },
   {
    "a": "Pink Floyd",
@@ -1892,7 +1949,9 @@
      "c": "Em7 G Em7 A7sus4 G"
     }
    ],
-   "note": "Grille partielle : seul le riff d'intro concorde selon les sources ; couplet et refrain non relevés. Grille à vérifier en répétition."
+   "note": "Grille partielle : seul le riff d'intro concorde selon les sources ; couplet et refrain non relevés. Grille à vérifier en répétition.",
+   "bpm": 61,
+   "groove": "ballade"
   },
   {
    "a": "David Bowie",
@@ -1913,7 +1972,9 @@
      "c": "Am G F G (×2) | D E"
     }
    ],
-   "note": "Grille simplifiée (intro au riff non relevée, accords enrichis omis). Grille à vérifier en répétition."
+   "note": "Grille simplifiée (intro au riff non relevée, accords enrichis omis). Grille à vérifier en répétition.",
+   "bpm": 78,
+   "groove": "rock"
   },
   {
    "a": "David Bowie",
@@ -1935,7 +1996,9 @@
      "c": "F Dm Am C C7 (×2)"
     }
    ],
-   "note": "Grille partielle : fin de refrain et intro non concordantes selon les sources. Grille à vérifier en répétition."
+   "note": "Grille partielle : fin de refrain et intro non concordantes selon les sources. Grille à vérifier en répétition.",
+   "bpm": 108,
+   "groove": "rock"
   },
   {
    "a": "The Beatles",
@@ -1986,7 +2049,9 @@
      "c": "Bm D G D G D E (×2)"
     }
    ],
-   "note": "Grille simplifiée (accords de passage D/F#, C/B omis). Grille à vérifier en répétition."
+   "note": "Grille simplifiée (accords de passage D/F#, C/B omis). Grille à vérifier en répétition.",
+   "bpm": 75,
+   "groove": "ballade"
   },
   {
    "a": "The Cure",
@@ -2008,7 +2073,9 @@
      "c": "A Bm C#m D"
     }
    ],
-   "note": "Une source transcrit la chanson un ton et demi plus haut (C). Grille à vérifier en répétition."
+   "note": "Une source transcrit la chanson un ton et demi plus haut (C). Grille à vérifier en répétition.",
+   "bpm": 168,
+   "groove": "rock"
   },
   {
    "a": "Steve Miller Band",
@@ -2029,7 +2096,9 @@
      "c": "G C D C (×3) | G C D Dsus4"
     }
    ],
-   "note": "Formes de G ; tonalité d'origine non confirmée (une source : original accordé un ton plus bas). Fin de refrain parfois notée D7. Grille à vérifier en répétition."
+   "note": "Formes de G ; tonalité d'origine non confirmée (une source : original accordé un ton plus bas). Fin de refrain parfois notée D7. Grille à vérifier en répétition.",
+   "bpm": 83,
+   "groove": "rock"
   },
   {
    "a": "ZZ Top",
@@ -2047,7 +2116,9 @@
      "c": "G | C | G | D C | G"
     }
    ],
-   "note": "Grille simplifiée : le morceau repose sur un riff shuffle en G. Grille à vérifier en répétition."
+   "note": "Grille simplifiée : le morceau repose sur un riff shuffle en G. Grille à vérifier en répétition.",
+   "bpm": 146,
+   "groove": "shuffle"
   },
   {
    "a": "The Beatles",
@@ -2058,7 +2129,9 @@
    "versions": [],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "bpm": 94,
+   "groove": "click"
   },
   {
    "a": "Lenny Kravitz",
@@ -2069,7 +2142,9 @@
    "versions": [],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "bpm": 69,
+   "groove": "ballade"
   },
   {
    "a": "John Mayer",
@@ -2080,7 +2155,9 @@
    "versions": [],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "bpm": 62,
+   "groove": "ballade"
   }
  ]
 }
