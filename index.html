@@ -388,6 +388,9 @@ svg.fret{--pc1:#b8860b;--pc2:#2f6f9f;--pc3:#6a4fa3;--pc4:#2e7d32;--pc5:#c0502e}
 .morev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .wzdots button{background:none!important;border:0!important;padding:6px 3px!important;min-height:0!important;min-width:0!important;cursor:pointer}.wzdots button:disabled{opacity:.35;cursor:default}.wzdots button span{display:block;width:26px;height:5px;border-radius:3px;background:rgba(26,25,24,.2)}.wzdots button.done span{background:rgba(26,25,24,.55)}.wzdots button.on span{background:#1a1918}
 .wzskip{width:100%;margin-top:8px;background:none!important;border:0!important;text-decoration:underline;font-weight:600;min-height:36px}.wzswipe{margin:10px 0 0;text-align:center;font-size:12px;opacity:.55}@media(min-width:900px){.wzswipe{display:none}}
+.pk2{display:flex;flex-direction:column;gap:6px}.pkc{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border:1.5px solid #1a1918;border-radius:3px;background:rgba(255,255,255,.4);user-select:none;-webkit-user-select:none}.pkc.drag{opacity:.5}.pkc.over{outline:2px dashed #1a1918;outline-offset:2px}.pkh{cursor:grab;touch-action:none;font-size:20px;line-height:1;padding:6px 4px;opacity:.6}.pkn{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pkx{min-height:36px!important;min-width:40px;padding:0 10px!important;flex:none}.pkx.armed{background:#c0392b!important;border-color:#c0392b!important;color:#fff!important}
+@media(max-width:640px){#view .sctl{display:flex!important;flex-direction:row;align-items:center;gap:4px}#view .sctl .grip{display:flex!important;align-items:center;justify-content:center;width:36px;height:48px;font-size:18px;opacity:.7}#view .sctl [data-up],#view .sctl [data-dn]{display:none!important}#view .sctl [data-rm]{height:40px!important;min-height:40px!important;width:34px}}
+#view .sctl [data-rm].armed{width:auto!important;padding:0 10px!important;background:#c0392b!important;border-color:#c0392b!important;color:#fff!important;font-size:13px!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -917,7 +920,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.coach)location.hash="coach-"+d.coach;
   else if(d.wzopen)wzOpen(1);
   else if(d.wzonly){WZ=null;wzOpen(+d.wzonly,1)}
-  else if(WZ&&WZ.open&&(d.wz||d.door!==undefined||d.wzgo||d.addgo||d.addlist!==undefined))wzClick(b);
+  else if(WZ&&WZ.open&&(d.wz||d.door!==undefined||d.wzgo||d.wzarm||d.addgo||d.addlist!==undefined))wzClick(b);
   else if(d.easy)easySheet();
   else if(d.tuner)location.hash="tuner";
   else if(d.tun){tunStop();TU.t=+d.tun;TU.lock=null;try{localStorage.setItem("setlists_tun",TU.t)}catch(x){}tunerView()}
@@ -968,7 +971,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(d.adopt){if(!ME){nameSheet();return}const g=findList(d.adopt);const n={id:"p-"+uid(),name:g.name,year:g.year,songs:[...g.songs],gids:[],src:g.id};L.lists.push(n);saveL();location.hash="l-"+n.id;setTimeout(()=>shareSheet(n.id),80)}
   else if(d.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer : supprimer ?";return}const gone=L.lists.find(x=>x.id===d.del);L.lists=L.lists.filter(x=>x.id!==d.del);saveLocal();if(gone)delRemote(gone.rid);location.hash=""}
   else if(d.up!==undefined||d.dn!==undefined||d.rm!==undefined){const l=editable(V.dataset.list);if(!l)return;const k=+(d.up??d.dn??d.rm);
-    if(d.rm!==undefined)l.songs.splice(k,1);else{const j=d.up!==undefined?k-1:k+1;[l.songs[k],l.songs[j]]=[l.songs[j],l.songs[k]]}saveL();list(l.id)}
+    if(d.rm!==undefined){if(b.dataset.sure!=="1"){document.querySelectorAll("[data-rm][data-sure]").forEach(x=>{delete x.dataset.sure;x.textContent="×";x.classList.remove("armed")});b.dataset.sure="1";b.textContent="Retirer ?";b.classList.add("armed");return}l.songs.splice(k,1)}else{const j=d.up!==undefined?k-1:k+1;[l.songs[k],l.songs[j]]=[l.songs[j],l.songs[k]]}saveL();list(l.id)}
   else if(d.plat){plat=d.plat;try{localStorage.setItem("setlists_plat",plat)}catch(x){}list(V.dataset.list)}
   else if(d.export)exportList(findList(d.export));
   else if(d.pick){const l=editable(d.lid);if(l&&!l.songs.includes(d.pick)){l.songs.push(d.pick);saveL()}closeSheet();list(d.lid)}
@@ -1293,7 +1296,7 @@ function wzDraw(){const W=WZ,n=W.step,canGo=i=>i<=3||W.tgts.length>0,dots=`<div 
 function t0key(){const x=WZ.tgts.map(tgtInfo).find(y=>y&&y.key);return x&&x.key}
 function wzWarn(){const W=WZ,sp=spl(W.dur,W.warm),g=sp[1]/W.scs.length,o=sp[2]/Math.max(1,W.tgts.length);const m=[];if(W.scs.length>1&&g<3)m.push(`${W.scs.length} gammes en ${sp[1]} min, soit ${Math.round(g*10)/10} min chacune`);if(W.tgts.length>1&&o<4)m.push(`${W.tgts.length} morceaux en ${sp[2]} min, soit ${Math.round(o*10)/10} min chacun`);
   if(!m.length)return"";const up=W.dur<60?{10:15,15:30,30:45,45:60}[W.dur]:0;return `<div class="warn"><b>Attention :</b> ${m.join(" ; ")}. Ça passe, mais c'est court.${up?` <button class="lnk" data-wz="dur:${up}">Passer à ${up} min</button>`:" Tu peux aussi ajouter des minutes pendant la séance."}</div>`}
-function wzPicked(){const W=WZ;if(!W.tgts.length)return"";return `<div class="picked">${W.tgts.map(x=>{const i=tgtInfo(x);return i?`<button data-wz="untgt:x:${esc(x.id)}" title="Retirer">${esc(i.n)} ✕</button>`:""}).join("")}</div>`}
+function wzPicked(){const W=WZ;if(!W.tgts.length)return"";return `<div class="picked pk2">${W.tgts.map((x,k)=>{const i=tgtInfo(x);return i?`<div class="pkc" data-pi="${k}"><span class="pkh" aria-label="Glisser pour déplacer">⠿</span><span class="pkn">${esc(i.n)}</span>${W.arm===x.id?`<button class="pkx armed" data-wz="untgt:x:${esc(x.id)}">Retirer ?</button>`:`<button class="pkx" data-wzarm="${esc(x.id)}" aria-label="Retirer ${esc(i.n)}">✕</button>`}</div>`:""}).join("")}</div>${W.tgts.length>1?`<p class="lbl" style="margin:4px 0 0">Glisse ⠿ pour changer l\'ordre.</p>`:""}`}
 function wzAddForm(door){const W=WZ;if(W.add)return `<div class="addbox"><p class="wzq">Dans quelle liste ranger « ${esc(W.add.t)} » ?</p><div class="glist">${L.lists.filter(l=>!l.ro).map(l=>`<button data-addlist="${esc(l.id)}"><b>${esc(l.name)}</b><small>${l.songs.length} morceaux</small></button>`).join("")}</div><p class="wzq">Ou une nouvelle liste</p><input class="in" id="addNew" placeholder="Ex. Mes solos" aria-label="Nom de la nouvelle liste"><button class="pri" data-addlist="" style="width:100%;margin-top:8px">Créer la liste et ajouter</button><p class="lbl" id="addMsg"></p></div>`;
   return `<div class="addbox"><p class="wzq">${door==="sol"?"Un autre solo en tête ?":"Un autre morceau en tête ?"}</p><p class="lbl" style="margin:0 0 6px">Il n'est dans aucune liste ? Ajoute-le : l'appli le range dans la liste de ton choix et cherche ${door==="sol"?"un tuto du solo":"un tuto"}.</p><input class="in" id="addT" placeholder="Titre, ex. Comfortably Numb" aria-label="Titre"><input class="in" id="addA" placeholder="Artiste, ex. Pink Floyd" aria-label="Artiste" style="margin-top:6px"><button class="pri" data-addgo="${door}" style="width:100%;margin-top:8px">Ajouter</button></div>`}
 function wzAdd(door){const t=($("addT")?.value||"").trim(),a=($("addA")?.value||"").trim();if(!t){$("addT")?.focus();return}WZ.add={t,a,solo:door==="sol"};wzDraw()}
@@ -1301,7 +1304,7 @@ function wzAddTo(lid){const W=WZ,x=W.add;if(!x)return;let l;if(lid)l=L.lists.fin
   const id="m-"+uid();L.songs[id]={t:x.t,a:x.a,y:[new Date().getFullYear()],styles:[],key:"",capo:0,bpm:null,sig:4,groove:"click",versions:[],grid:[],local:1};l.songs.push(id);saveL();
   W.tgts.push({k:"s",id,solo:x.solo?1:0});W.add=null;wzDraw();try{enrichId(id)}catch(e){}if(x.solo)soloTuto(id)}
 async function soloTuto(id){const s=L.songs[id];if(!sb||!s)return;try{const r=await sb.functions.invoke("enrich",{body:{q:`${s.t} ${s.a} solo tuto guitare`}});const f=r.data&&r.data.found&&r.data.found[0];if(f){s.tuto={yt:f.id,l:"Tuto du solo"};s.solo=1;saveL()}}catch(e){}}
-function wzClick(b){const W=WZ;if(!W)return;const d=b.dataset;
+function wzClick(b){const W=WZ;if(!W)return;const d=b.dataset;if(d.wzarm){W.arm=d.wzarm;wzDraw();return}if(!(d.wz||"").startsWith("untgt"))W.arm=null;
   if(d.wz){const [k,v,...r]=d.wz.split(":");const w=r.join(":");if(k==="match"){const ms=matchScale(t0key());if(ms){W.scs=[ms[0]];W.key=ms[1]}}else if(k==="dur"||k==="freq"||k==="warm")W[k]=+v;else if(k==="ty"){W.scs=W.scs.includes(v)?(W.scs.length>1?W.scs.filter(x=>x!==v):W.scs):[...W.scs,v]}else if(k==="key")W.key=v;else if(k==="tgt"){W.tgts=W.tgts.some(x=>x.id===w)?W.tgts.filter(x=>x.id!==w):[...W.tgts,tgFix({k:v,id:w})]}else if(k==="untgt")W.tgts=W.tgts.filter(x=>x.id!==w);wzDraw();return}
   if(d.addgo){wzAdd(d.addgo);return}if(d.addlist!==undefined){wzAddTo(d.addlist);return}
   if(d.door!==undefined){W.door=d.door||null;wzDraw();return}
@@ -1439,7 +1442,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796023284";
+const APPVER="1796023331";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
@@ -1485,6 +1488,9 @@ let TAPS=[];document.addEventListener("click",e=>{const b=e.target.closest("butt
 document.addEventListener("input",e=>{if(e.target.id==="bpmR"){met.bpm=+e.target.value;metUI()}});
 {let sx=0,sy=0;document.addEventListener("touchstart",e=>{if(!WZ||!WZ.open||WZ.only)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
 document.addEventListener("touchend",e=>{if(!WZ||!WZ.open||WZ.only||!sx)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=0;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*.7)return;if(!e.target.closest||!e.target.closest("#sheet"))return;if(e.target.closest(".neckwrap,input,select"))return;const n=WZ.step,to=dx<0?n+1:n-1;if(to<1||to>4)return;if(to===4&&!WZ.tgts.length)return;WZ.step=to;wzDraw()},{passive:true})}
+{let DR=null;document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".pkh");if(!h||!WZ)return;const c=h.closest(".pkc");DR={from:+c.dataset.pi,el:c};c.classList.add("drag");e.preventDefault()});
+document.addEventListener("pointermove",e=>{if(!DR)return;const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest&&t.closest(".pkc");document.querySelectorAll(".pkc.over").forEach(x=>x.classList.remove("over"));if(c&&c!==DR.el)c.classList.add("over")});
+document.addEventListener("pointerup",e=>{if(!DR)return;const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest&&t.closest(".pkc");const f=DR.from;DR.el.classList.remove("drag");DR=null;if(c&&WZ){const to=+c.dataset.pi;if(to!==f){const a=WZ.tgts.splice(f,1)[0];WZ.tgts.splice(to,0,a);wzDraw()}else document.querySelectorAll(".pkc.over").forEach(x=>x.classList.remove("over"))}})}
 }
 document.getElementById("crumb").onclick=()=>document.getElementById("backBtn").click();
 document.getElementById("tunBtn").onclick=()=>{location.hash="tuner"};
