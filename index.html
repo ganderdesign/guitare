@@ -410,7 +410,8 @@ body[data-inst="batterie"] .nodrum,body[data-inst="batterie"] #tunBtn{display:no
 .talist{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}.talist button{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left;padding:6px;min-height:0;width:100%;border:1.5px solid rgba(26,25,24,.15);border-radius:4px;background:transparent;color:inherit}.talist button.on{border-color:var(--ink);background:rgba(26,25,24,.06)}
 .talist img{width:96px;height:54px;object-fit:cover;border-radius:3px;flex:none}.talist span{display:flex;flex-direction:column;min-width:0}.talist b{font-size:15px}.talist small{font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tstar{font-style:normal;color:#ff8a1e}
 .ytopen{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.gpbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}.gpbar .pri{min-height:40px;padding:0 16px}.gpbar small{font-size:13px;opacity:.75;flex:1;min-width:160px}
+.gpbar{display:grid;grid-template-columns:56px 1fr 56px auto;align-items:center;gap:8px;margin:14px 0 4px}.gpbar button{min-height:42px}.gpbar .pri{padding:0 12px}#gpB{font-size:15px;white-space:nowrap;min-width:64px;text-align:right}.gplbl{font-size:13px;margin:0 0 10px!important}
+body[data-inst="batterie"] .gplbl{display:none}
 .chb.now{background:transparent;box-shadow:0 0 0 2.5px #ff8a1e;border-radius:999px;transition:box-shadow .08s}
 body[data-inst="batterie"] .gpbar{display:none}
 </style>
@@ -840,7 +841,7 @@ function drawGrid(){setTimeout(versHint,0);const s=cur;if(INST==="batterie"){$("
   $("capoV").textContent=capo?`Capo ${capo}`:"Sans capo";
   const kr=(s.key||"").match(/^([A-G][#b]?)(m?)/);$("keyV").textContent=kr?`Tonalité ${tr(kr[1],shift)}${kr[2]}${shift?"":" (origine)"}`:(shift?`Tonalité ${shift>0?"+":""}${shift}`:"Tonalité d'origine");
   const uniq=[...new Set(s.grid.flatMap(g=>g.c.split(/\s+/).map(t=>tr(t,n)).filter(Boolean)))];
-  $("grid").innerHTML=`<div class="gpbar"><button class="pri" id="gpGo">${GPON?"■ Arrêter":"▶ Jouer la grille"}</button><small>Accompagnement au tempo du métronome. L'accord joué est entouré.</small></div><div class="cdrow" id="cdrow">${uniq.map(chordSVG).join("")}</div>`+s.grid.map(g=>`<div class="sec"><b>${esc(g.s)}</b><div class="chords">${chordsHTML(g.c,n)}</div></div>`).join("")+
+  $("grid").innerHTML=`<div class="cdrow" id="cdrow">${uniq.map(chordSVG).join("")}</div>${gpBar()}`+s.grid.map(g=>`<div class="sec"><b>${esc(g.s)}</b><div class="chords">${chordsHTML(g.c,n)}</div></div>`).join("")+
    `<p class="lbl">${capo!==(s.capo||0)||shift?`Capo d'origine : ${s.capo||0}. `:""}${shift?"La vidéo reste dans la tonalité d'origine.":""}</p>`}
 
 // ---------- YouTube ----------
@@ -880,15 +881,18 @@ function chordNotes(c){const m=c.match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$
   if(/maj7|M7|Δ/.test(q))iv=[...iv,11];else if(/7/.test(q))iv=[...iv,10];if(/6/.test(q)&&!/maj7/.test(q))iv=[...iv,9];if(/add9|9/.test(q))iv=[...iv,14];
   const b=m[3]!==undefined?PC[m[3]]:r;return {bass:40+((b-4+12)%12),notes:iv.map(x=>52+((r-4+12)%12)+x)}}
 function gpSeq(){const s=cur,n=(s.capo||0)-capo+shift,c=cfg(),bpb=c.six?6:c.beats,ev=[];
-  (s.grid||[]).forEach((g,si)=>{let rep=1;const mm=g.c.match(/[×x]\s?(\d)/);if(mm)rep=Math.min(4,+mm[1]);const toks=g.c.split(/\s+/).filter(Boolean);let k=0;const items=toks.map(t=>{if(t==="|")return {bar:1};const ch=tr(t,n);return ch?{ch,k:k++}:null}).filter(Boolean);
+  (s.grid||[]).forEach((g,si)=>{let rep=1;const mm=g.c.match(/[×x]\s?(\d)/);if(mm)rep=Math.min(4,+mm[1]);const toks=g.c.split(/\s+/).filter(Boolean);let k=0;const items=toks.map(t=>{if(t==="|")return {bar:1};const ch=tr(t,n);return ch?{ch,tok:t,k:k++}:null}).filter(Boolean);
     const bars=items.filter(x=>!x.bar).map(x=>[x]);
-    for(let r=0;r<rep;r++)for(const bar of bars){const base=Math.floor(bpb/bar.length);bar.forEach((x,j)=>ev.push({si,k:x.k,ch:x.ch,beats:j===0?bpb-base*(bar.length-1):base}))}});return {ev,bpb}}
+    for(let r=0;r<rep;r++)for(const bar of bars){const base=Math.floor(bpb/bar.length);bar.forEach((x,j)=>ev.push({si,k:x.k,ch:x.ch,tok:x.tok,beats:j===0?bpb-base*(bar.length-1):base}))}});return {ev,bpb}}
+function gpCh(e){return tr(e.tok,(cur&&cur.capo||0)-capo+shift)||e.ch}
+function gpBar(){return `<div class="gpbar"><button id="gpM" aria-label="Ralentir de 5 bpm">−5</button><button class="pri" id="gpGo">${GPON?"■ Arrêter":"▶ Jouer la grille"}</button><button id="gpP" aria-label="Accélérer de 5 bpm">+5</button><b id="gpB">${met.bpm} bpm</b></div><p class="lbl gplbl">Accompagnement synthétique : l'accord joué est entouré. Suit le capo et la tonalité.</p>`}
+function gpTempo(d){met.bpm=Math.max(30,Math.min(240,met.bpm+d));try{metUI()}catch(e){}const b=$("gpB");if(b)b.textContent=met.bpm+" bpm"}
 function gpStart(){const q=gpSeq();if(!q.ev.length)return;GQ={...q,i:-1,left:0,cnt:q.bpb};GPON=true;if(!on)startMet();const b=$("gpGo");if(b)b.textContent="■ Arrêter"}
 function gpOff(){GPON=false;GQ=null;document.querySelectorAll("#grid .chb.now").forEach(x=>x.classList.remove("now"));const b=$("gpGo");if(b)b.textContent="▶ Jouer la grille"}
 function gpMark(e,t){const d=Math.max(0,(t-ac.currentTime)*1000);setTimeout(()=>{if(!GPON)return;document.querySelectorAll("#grid .chb.now").forEach(x=>x.classList.remove("now"));const sec=document.querySelectorAll("#grid .sec")[e.si];const el=sec&&sec.querySelectorAll(".chb")[e.k];if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({block:"center",behavior:"smooth"})}},d)}
 function gpBeat(t){if(!GQ||!document.getElementById("gpGo")){stopMet();return}if(GQ.cnt>0){GQ.cnt--;return}
-  if(GQ.left<=0){GQ.i++;if(GQ.i>=GQ.ev.length){setTimeout(()=>stopMet(),Math.max(0,(t-ac.currentTime)*1000));return}const e=GQ.ev[GQ.i];GQ.left=e.beats;gpMark(e,t);gpChord(e.ch,t,e.beats*60/met.bpm/(cfg().six?2:1),1)}
-  else{const e=GQ.ev[GQ.i];if(!cfg().six||GQ.left%3===0)gpChord(e.ch,t,60/met.bpm,.4)}GQ.left--}
+  if(GQ.left<=0){GQ.i++;if(GQ.i>=GQ.ev.length){setTimeout(()=>stopMet(),Math.max(0,(t-ac.currentTime)*1000));return}const e=GQ.ev[GQ.i];GQ.left=e.beats;gpMark(e,t);gpChord(gpCh(e),t,e.beats*60/met.bpm/(cfg().six?2:1),1)}
+  else{const e=GQ.ev[GQ.i];if(!cfg().six||GQ.left%3===0)gpChord(gpCh(e),t,60/met.bpm,.4)}GQ.left--}
 function gpChord(ch,t,dur,v){const n=chordNotes(ch);if(!n)return;const out=ac.createGain();out.gain.value=.16*v;out.connect(ac.destination);const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;lp.connect(out);
   const voice=(midi,at,len,amp,type)=>{const f=440*Math.pow(2,(midi-69)/12);[-4,4].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.detune.value=dt;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(amp,at+.006);g.gain.exponentialRampToValueAtTime(amp*.35,at+.35);g.gain.setValueAtTime(amp*.35,at+Math.max(.36,len-.06));g.gain.exponentialRampToValueAtTime(.0001,at+len+.25);o.connect(g);g.connect(lp);o.start(at);o.stop(at+len+.3)})};
   n.notes.forEach((m,i)=>voice(m,t+i*.014,dur,.5,"sawtooth"));voice(n.bass,t,dur,.9,"triangle")}
@@ -915,7 +919,7 @@ function tick(){const c=cfg();while(nxt<ac.currentTime+.12){play(nxt,st);if(st%c
 function anim(){if(!on)return;while(q.length&&q[0].t<=ac.currentTime){const b=q.shift().b;[...$("beats").children].forEach((x,i)=>x.classList.toggle("lit",i===b))}requestAnimationFrame(anim)}
 function startMet(){A();on=true;st=0;q=[];nxt=ac.currentTime+.06;tmr=setInterval(tick,25);tick();requestAnimationFrame(anim);$("mp").innerHTML=ICO.pause+" Arrêter"}
 function stopMet(){on=false;if(GPON)gpOff();try{if(SIL&&!SCP)SIL.pause()}catch(e){}clearInterval(tmr);if($("mp")){$("mp").innerHTML=ICO.play+" Démarrer";[...$("beats").children].forEach(x=>x.classList.remove("lit"))}}
-function metUI(){$("bpmV").textContent=met.bpm;const c=cfg();$("beats").innerHTML=[...Array(c.beats)].map((_,i)=>`<i class="${i===0||(c.six&&i===3)?"a":""}"></i>`).join("")}
+function metUI(){$("bpmV").textContent=met.bpm;{const g=document.getElementById("gpB");if(g)g.textContent=met.bpm+" bpm"}const c=cfg();$("beats").innerHTML=[...Array(c.beats)].map((_,i)=>`<i class="${i===0||(c.six&&i===3)?"a":""}"></i>`).join("")}
 
 // ---------- événements ----------
 document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();return}const b=e.target.closest("button,[data-l]");if(!b)return;const d=b.dataset;
@@ -1057,6 +1061,7 @@ document.addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();ret
   else if(b.id==="lb")P(p=>{if(loopA==null)return;loopB=p.getCurrentTime();if(loopB<=loopA){loopB=null;return}b.textContent="B "+fmt(loopB);b.classList.add("on");p.seekTo(loopA,true)});
   else if(b.id==="lx"){loopA=loopB=null;$("la").textContent="Début A";$("lb").textContent="Fin B";$("la").classList.remove("on");$("lb").classList.remove("on")}
   else if(b.id==="gpGo"&&cur){GPON?stopMet():gpStart()}
+  else if(b.id==="gpM"){gpTempo(-5)}else if(b.id==="gpP"){gpTempo(5)}
   else if(b.id==="gReset"&&cur){capo=cur.capo||0;shift=0;drawGrid()}
   else if(b.id==="cm"&&capo>0){capo--;drawGrid()}else if(b.id==="cp"&&capo<9){capo++;drawGrid()}
   else if(b.id==="tm"&&shift>-6){shift--;drawGrid()}else if(b.id==="tp"&&shift<6){shift++;drawGrid()}
@@ -1531,7 +1536,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796069467";
+const APPVER="1796069688";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
