@@ -378,12 +378,16 @@ svg.fret{--pc1:#b8860b;--pc2:#2f6f9f;--pc3:#6a4fa3;--pc4:#2e7d32;--pc5:#c0502e}
 .sctype{margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.sctype select{-webkit-appearance:none;appearance:none;width:100%;font:600 15px "Inter Tight";padding:8px 30px 8px 12px;min-height:42px;border:1.5px solid #1a1918;border-radius:3px;color:#1a1918;background:rgba(255,255,255,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231a1918'/%3E%3C/svg%3E") no-repeat right 12px center}
 .cstep #mp{display:none!important}.mline .bpm{font-weight:800!important;font-size:30px!important;letter-spacing:-.03em}.mline .bpm small{font-weight:700}@media(max-width:640px){.mline .bpm{font-size:28px!important}}
 .novid{padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.novid .lbl{margin:0}.ytsearch{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1.5px solid currentColor;border-radius:3px;font:700 15px "Inter Tight";text-decoration:none;color:inherit}
+.mview{max-width:640px;margin:16px auto}.mvbig{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0 6px}.mvbig .bpm{font:800 clamp(64px,16vw,104px) "Inter Tight"!important;letter-spacing:-.04em;line-height:1;text-align:center;min-width:3ch}.mvbig .bpm small{font-size:16px;font-weight:700}.mvbig button{min-width:56px;min-height:56px;font-size:20px}
+#bpmR{width:100%;accent-color:#1a1918;margin:6px 0 10px}.mview .beats{justify-content:center;margin:10px 0 14px}.mvrow{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}.mvrow .lbl{min-width:58px;margin:0}.mvrow .chips{margin:0;gap:6px}.mview .r2{margin-top:14px}.mview #mp{min-height:52px}
+#backBtn.arr{width:44px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}@media(max-width:640px){#backBtn.arr{width:40px}}
+.mvrow[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="topbg" aria-hidden="true"></div>
 <div class="wrap">
-<header class="b blue top"><div class="hcov" id="hcov" aria-hidden="true"></div><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="playcol"><span class="play">Let's <span class="fk">f***ing</span> play!</span><span class="hdrbtns"><button class="back tunbtn" id="tunBtn" aria-label="Accordeur" title="Accordeur"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v7a3 3 0 0 0 6 0V3"/><path d="M12 13v8"/><path d="M9.5 21h5"/></svg></button><button class="back" id="backBtn" hidden>← Retour</button><button class="back" id="meBtn" hidden></button></span></span></div></div></header>
+<header class="b blue top"><div class="hcov" id="hcov" aria-hidden="true"></div><div class="brand"><div class="brandrow"><button class="logo" id="home" aria-label="Accueil">Set<br>lists</button><span class="playcol"><span class="play">Let's <span class="fk">f***ing</span> play!</span><span class="hdrbtns"><button class="back tunbtn" id="metBtn" aria-label="Métronome" title="Métronome"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6l4 18H5z"/><path d="M12 15l5-8"/><path d="M7.5 15h9"/></svg></button><button class="back tunbtn" id="tunBtn" aria-label="Accordeur" title="Accordeur"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v7a3 3 0 0 0 6 0V3"/><path d="M12 13v8"/><path d="M9.5 21h5"/></svg></button><button class="back" id="backBtn" hidden>← Retour</button><button class="back" id="meBtn" hidden></button></span></span></div></div></header>
 <div id="sheet" class="sheetbg" hidden><div class="sheetin" id="sheetIn"></div></div>
 <main id="view"><p class="empty">Chargement…</p></main>
 </div>
@@ -638,7 +642,7 @@ let L={lists:[],songs:{}};try{const o=JSON.parse(localStorage.getItem("setlists_
 const saveLocal=()=>{try{localStorage.setItem("setlists_perso",JSON.stringify(L))}catch(e){}};let pushT=null;
 const saveL=()=>{saveLocal();clearTimeout(pushT);pushT=setTimeout(pushAll,700)};
 function subOff(){$("backBtn").hidden=true;document.body.classList.remove("sub")}
-function subOn(){const b=$("backBtn");b.hidden=false;document.body.classList.add("sub");setTimeout(()=>{const t=b.dataset.to;const l=t&&t!=="home"&&t!=="all"?findList(t):null;b.textContent="← "+(t==="all"?"Tous les morceaux":l?l.name:"Accueil")},0)}
+function subOn(){const b=$("backBtn");b.hidden=false;document.body.classList.add("sub");setTimeout(()=>{const t=b.dataset.to;const l=t&&t!=="home"&&t!=="all"?findList(t):null;if(t==="all"||l){b.textContent="← "+(t==="all"?"Tous les morceaux":l.name);b.classList.remove("arr")}else{b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>';b.classList.add("arr");b.setAttribute("aria-label","Retour à l'accueil")}},0)}
 const allLists=()=>{const taken=new Set([...R.lists,...L.lists].map(l=>l.src).filter(Boolean));return [...D.lists.filter(l=>!taken.has(l.id)).map(l=>({...l,ro:1,grp:1,songs:(L.over||{})[l.id]||l.songs})),...R.lists,...L.lists]};
 const canEdit=l=>!l.by||!!l.collab;
 const editable=id=>{const o=L.lists.find(x=>x.id===id);if(o)return o;const r=R.lists.find(x=>x.id===id&&x.collab);if(r){r.dirty=1;return r}const g=D.lists.find(x=>x.id===id);if(!g)return null;L.over=L.over||{};if(!L.over[id])L.over[id]=[...g.songs];return {id,songs:L.over[id]}};
@@ -977,7 +981,7 @@ function pageName(){const x=location.hash.slice(1);if(!x)return "Accueil";if(x==
 function trackView(){if(!sb||!ME)return;const p=pageName();if(p!==LASTV){LASTV=p;logEv("vue",p)}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){TACT+=Date.now()-TVIS;const s=Math.round(TACT/1000);if(s>=10)logEv("duree",String(s));TACT=0}else TVIS=Date.now()});
 function route(){setTimeout(hdrCov,600);if(location.hash!=="#tuner"&&TU.on)tunStop();setTimeout(paBar,0);setTimeout(onlUI,0);setTimeout(trackView,400);if(!location.hash.startsWith("#prat-")&&!location.hash.startsWith("#coach-")&&typeof PT!=="undefined"){clearInterval(PT);PS=null;if(typeof GP!=="undefined"&&GP&&GP.destroy){try{GP.destroy()}catch(e){}GP=null}}if(!location.hash.startsWith("#s-"))auReset();if($("intro"))$("intro").hidden=!!location.hash.slice(1);const h=location.hash.slice(1);if(!h.startsWith("s-")){stopMet();if(player&&player.destroy){try{player.destroy()}catch(e){}player=null}cur=null}
-  if(h==="all")allView();else if(h==="sugg")suggView();else if(h.startsWith("prat-"))pratView(+h.slice(5));else if(h.startsWith("coach-"))coachView(+h.slice(6));else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("me-")){home();const c=h.slice(3);try{sessionStorage.setItem("setlists_link",c)}catch(e){}if(sb)linkDevice(c)}else if(h==="stats")statsView();else if(h==="tuner")tunerView();else if(h.startsWith("u-")){const [u,n]=h.slice(2).split("~");userView(u,decodeURIComponent(n||"?"))}else if(h.startsWith("join-")){home();joinFlow(h.slice(5))}else if(h.startsWith("g-")){const l=allLists().find(x=>x.rid===h.slice(2));if(l)location.replace("#l-"+l.id);else home()}else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
+  if(h==="all")allView();else if(h==="sugg")suggView();else if(h.startsWith("prat-"))pratView(+h.slice(5));else if(h.startsWith("coach-"))coachView(+h.slice(6));else if(h.startsWith("l-"))list(h.slice(2));else if(h.startsWith("me-")){home();const c=h.slice(3);try{sessionStorage.setItem("setlists_link",c)}catch(e){}if(sb)linkDevice(c)}else if(h==="stats")statsView();else if(h==="tuner")tunerView();else if(h==="metro")metroView();else if(h.startsWith("u-")){const [u,n]=h.slice(2).split("~");userView(u,decodeURIComponent(n||"?"))}else if(h.startsWith("join-")){home();joinFlow(h.slice(5))}else if(h.startsWith("g-")){const l=allLists().find(x=>x.rid===h.slice(2));if(l)location.replace("#l-"+l.id);else home()}else if(h.startsWith("s-")){const [id,from]=h.slice(2).split("~");song(id,from)}else home()}
 addEventListener("hashchange",route);
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("#audioBox"))e.preventDefault()});document.addEventListener("drop",e=>{const b=e.target.closest&&e.target.closest("#audioBox");if(b&&e.dataTransfer.files[0]){e.preventDefault();auLoad(e.dataTransfer.files[0],V.dataset.song)}});
 // ---------- compte par prénom et listes partagées (Supabase) ----------
@@ -1370,6 +1374,16 @@ const midiOf=n=>{const m=n.match(/^([A-G]#?)(\d)$/);return NN.indexOf(m[1])+12*(
 const nFR=m=>NFR[NN[m%12]].replace("#","♯");
 let TU={t:0,lock:null,on:false,st:null,an:null,raf:0,hist:[]};try{TU.t=+localStorage.getItem("setlists_tun")||0}catch(e){}
 function tunerTile(){const [n,s]=TUNS[TU.t];return `<section class="b sage tunt"><div class="tuntx"><span class="kicker">Accordeur</span><h3>${esc(n)}</h3><p class="tunnotes">${s.split(" ").map(x=>nFR(midiOf(x))).join(" · ")}</p></div><button class="pri" data-tuner="1">🎙 Accorder</button></section>`}
+
+function metroView(){subOn();$("backBtn").dataset.to="home";const M=[["click","Bip"],["rock","Rock"],["ballade","Ballade"],["shuffle","Shuffle"],["funk","Funk"]];
+  V.innerHTML=`<section class="b pink mview"><div class="head"><span class="dot">${ICO.pulse}</span><div><h3>Métronome</h3><p>Bip simple ou rythmes de batterie</p></div></div>
+   <div class="mvbig"><button id="m5" aria-label="Moins 5 bpm">−5</button><div class="bpm"><span id="bpmV"></span><small> bpm</small></div><button id="p5" aria-label="Plus 5 bpm">+5</button></div>
+   <input type="range" id="bpmR" min="30" max="240" step="1" value="${met.bpm}" aria-label="Tempo">
+   <div class="beats" id="beats"></div>
+   <div class="mvrow"><span class="lbl">Son</span><div class="chips">${M.map(([k,n])=>`<button data-mgm="${k}" class="${met.mode===k?"on":""}">${n}</button>`).join("")}</div></div>
+   <div class="mvrow" id="mvSig" ${met.mode==="click"?"":"hidden"}><span class="lbl">Mesure</span><div class="chips">${[2,3,4,6].map(n=>`<button data-msig="${n}" class="${met.sig==n?"on":""}">${n===6?"6/8":n+"/4"}</button>`).join("")}</div></div>
+   <div class="r2"><button id="mTap">Taper le tempo</button><button class="pri ic" id="mp">${on?ICO.pause+" Arrêter":ICO.play+" Démarrer"}</button></div></section>`;
+  metUI();const r=$("bpmR");if(r)r.value=met.bpm}
 function tunerView(){subOn();$("backBtn").dataset.to="home";const [n,s]=TUNS[TU.t];const strs=s.split(" ").map(midiOf);
   V.innerHTML=`<section class="b lhero title tunhero"><div class="lhtop"><h2>Accordeur</h2><p>${esc(n)}</p></div>
    <div class="chips tunsel">${TUNS.map(([l],i)=>`<button data-tun="${i}" class="${i===TU.t?"on":""}">${esc(l)}</button>`).join("")}</div>
@@ -1401,7 +1415,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1795987718";
+const APPVER="1796022218";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
@@ -1438,6 +1452,13 @@ async function sbInit(){if(!window.supabase){return}sb=supabase.createClient(SB_
 fetch((BETA?"../":"")+"data.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;route();spCallback();sbInit()}).catch(()=>{V.innerHTML='<p class="empty">Impossible de charger les morceaux.</p>'});
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="scKey"){const run=!!SCP;if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}SCV.key=e.target.value;const hp=document.querySelector("#scbox .head p");if(hp)hp.textContent=SC[SCV.ty].n+" de "+NFR[SCV.key]+" · une note par clic du métronome";scRender();if(run)scStart(0)}});
 document.addEventListener("change",e=>{if(e.target&&(e.target.id==="scType"||e.target.id==="scMode")&&e.target.value){const run=!!SCP;if(SCP){SCP.tms.forEach(clearTimeout);SCP=null}SCV.ty=e.target.value;const hp=document.querySelector("#scbox .head p");if(hp)hp.textContent=SC[SCV.ty].n+" de "+NFR[SCV.key]+" · une note par clic du métronome";const o=$(e.target.id==="scType"?"scMode":"scType");if(o){if(![...o.options].some(x=>x.value===""))o.insertAdjacentHTML("afterbegin",`<option value="">${o.id==="scMode"?"Mode…":"Gamme…"}</option>`);o.value=""}scRender();if(run)scStart(0)}});
+document.getElementById("metBtn").onclick=()=>{location.hash="metro"};
+let TAPS=[];document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.mgm){const w=on;if(w)stopMet();met.mode=d.mgm;if(d.mgm!=="click")met.sig=4;document.querySelectorAll("[data-mgm]").forEach(x=>x.classList.toggle("on",x===b));const sg=$("mvSig");if(sg)sg.hidden=d.mgm!=="click";metUI();if(w)startMet()}
+ else if(d.msig){const w=on;if(w)stopMet();met.sig=+d.msig;document.querySelectorAll("[data-msig]").forEach(x=>x.classList.toggle("on",x===b));metUI();if(w)startMet()}
+ else if(b.id==="mTap"){const t=performance.now();TAPS=TAPS.filter(x=>t-x<2500);TAPS.push(t);if(TAPS.length>=2){const d2=(TAPS[TAPS.length-1]-TAPS[0])/(TAPS.length-1);met.bpm=Math.max(30,Math.min(240,Math.round(60000/d2)));metUI();const r=$("bpmR");if(r)r.value=met.bpm}}
+ else if(b.id==="m5"||b.id==="p5"){const r=$("bpmR");if(r)r.value=met.bpm}});
+document.addEventListener("input",e=>{if(e.target.id==="bpmR"){met.bpm=+e.target.value;metUI()}});
 }
 document.getElementById("tunBtn").onclick=()=>{location.hash="tuner"};
 </script>
