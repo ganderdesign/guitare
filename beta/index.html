@@ -643,7 +643,7 @@ function tbURL(){const d=tbDev();return d==="android"?"https://play.google.com/s
 let TPICK={};try{TPICK=JSON.parse(localStorage.getItem("setlists_tpick")||"{}")}catch(e){}
 const fmtV=n=>!n?"":n>=1e6?(Math.round(n/1e5)/10+"").replace(".",",")+" M vues":n>=1e3?Math.round(n/1e3)+" k vues":n+" vues";
 function tutoDef(s){if(INST==="guitare")return s.tuto&&s.tuto.yt?{yt:s.tuto.yt,l:s.tuto.l||"Cours gratuit sur YouTube"}:null;const t=(s.tutos||{})[INST];return t&&t.yt?{yt:t.yt,l:/^Reprise/.test(t.l||"")?"Pas de cours trouvé : une reprise filmée, à imiter.":"Cours gratuit sur YouTube"}:null}
-function tutoAlts(s){const d=tutoDef(s),l=((s.tutoAlt||{})[INST]||[]).map(([yt,ch,v,f,ti])=>({yt,ch,v,f,ti}));return d&&!l.some(x=>x.yt===d.yt)?[{yt:d.yt,ch:d.l.split(" · ")[0],v:0,f:0,ti:"Choix de départ de l'appli",def:1},...l]:l}
+function tutoAlts(s){const d=tutoDef(s),l=((s.tutoAlt||{})[INST]||[]).map(([yt,ch,v,f,ti])=>({yt,ch,v,f,ti}));if(!d)return l;const m=l.find(x=>x.yt===d.yt);return [{yt:d.yt,ch:m?m.ch:d.l.split(" · ")[0],v:m?m.v:0,f:0,ti:"Tuto d'origine",def:1},...l.filter(x=>x.yt!==d.yt)]}
 function tutoCur(s){const k=libKey(s.a,s.t)+"|"+INST,p=TPICK[k],d=tutoDef(s);if(p){const a=tutoAlts(s).find(x=>x.yt===p);if(a)return {yt:a.yt,l:a.ch+(a.v?" · "+fmtV(a.v):"")}}return d}
 function tutoSection(s){const c=tutoCur(s),n=tutoAlts(s).length,nm=INST==="guitare"?"Tuto vidéo":"Tuto "+(INST==="basse"?"basse":"batterie");
   return `<section class="b sage tuto"><div class="head"><span class="dot">${ICO.play}</span><div><h3>${nm}</h3><p>${c?esc(c.l):"Pas encore de tuto enregistré."}</p></div><button class="tutalt" data-tutalt="1">Autres tutos</button></div>${c?`<div class="tutobox"><iframe src="https://www.youtube.com/embed/${esc(c.yt)}?rel=0" title="Tuto ${esc(s.t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><a class="ytopen" href="https://www.youtube.com/watch?v=${esc(c.yt)}" target="_blank" rel="noopener">Ouvrir dans YouTube, sans pub avec Premium ›</a>`:""}</section>`}
@@ -1559,7 +1559,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796071470";
+const APPVER="1796071683";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
