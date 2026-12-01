@@ -911,7 +911,11 @@ function flStep(){if(!FL.on)return;if(!document.getElementById("flGo")){flStop()
 function flMark(snd){const S=FL.seq;if(!S.length)return;let j=-1;const tv=FL.tpl.get(snd);for(let d=1;d<=S.length;d++){const i=(FL.pos+d)%S.length;if(S[i].snd===snd||(tv&&cosv(FL.tpl.get(S[i].snd)||[],tv)>.88)){j=i;break}}if(j<0)return;FL.pos=j;const e=S[j];
   document.querySelectorAll("#grid .chb.now").forEach(x=>x.classList.remove("now"));const sec=document.querySelectorAll("#grid .sec")[e.si];const el=sec&&sec.querySelectorAll(".chb")[e.k];if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({block:"center",behavior:"smooth"})}}
 async function flStart(src){A();if(GPON)stopMet();try{if(TU&&TU.on)tunStop()}catch(e){}FL.seq=flSeq();if(!FL.seq.length)return;FL.tpl=new Map();FL.disp={};FL.seq.forEach(e=>{if(!FL.tpl.has(e.snd)){const v=flTpl(e.snd);if(v)FL.tpl.set(e.snd,v)}FL.disp[e.snd]=e.disp});
-  let node=src;if(!node){try{FL.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){const l=$("flLab");if(l)l.textContent="Micro refusé : autorise-le dans les réglages du navigateur.";return}node=ac.createMediaStreamSource(FL.st)}
+  let node=src;if(!node){const l=$("flLab");try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(e){}try{if(SIL&&!SIL.paused)SIL.pause()}catch(e){}const pr=ac.resume&&ac.resume();
+    let err=null;for(const c of [{audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}},{audio:true}]){try{FL.st=await navigator.mediaDevices.getUserMedia(c);err=null;break}catch(e){err=e}}
+    try{await pr;if(ac.state!=="running")await ac.resume()}catch(x){}
+    if(!FL.st){if(l)l.textContent=err&&err.name==="NotAllowedError"?"Micro refusé. Sur iPhone : Réglages > Safari > Micro (ou Réglages > Confidentialité > Micro), puis recharge la page.":"Micro indisponible ("+((err&&err.name)||"inconnu")+"). Ferme l'accordeur ou les autres apps qui utilisent le micro, puis réessaie.";return}
+    const boost=ac.createGain();boost.gain.value=4;ac.createMediaStreamSource(FL.st).connect(boost);node=boost}
   FL.an=ac.createAnalyser();FL.an.fftSize=8192;FL.an.smoothingTimeConstant=.5;FL.buf=new Float32Array(FL.an.frequencyBinCount);node.connect(FL.an);FL.floor=.02;FL.chroma.fill(0);FL.last=null;FL.cand=null;FL.cn=0;FL.pos=-1;FL.on=true;clearInterval(FL.tm);FL.tm=setInterval(flStep,140);flUI()}
 function flStop(){FL.on=false;clearInterval(FL.tm);if(FL.st)FL.st.getTracks().forEach(t=>t.stop());FL.st=null;FL.an=null;document.querySelectorAll("#grid .chb.now").forEach(x=>x.classList.remove("now"));flUI()}
 function flUI(){const b=$("flGo"),l=$("flLab");if(b)b.textContent=FL.on?"■ Arrêter l'écoute":"🎤 Suivre à l'écoute";if(l&&!FL.on)l.textContent="Lance la vidéo ou Spotify sur le haut-parleur : l'accord entendu est entouré."}
@@ -1595,7 +1599,7 @@ async function pullPR(){if(!sb||!ME)return;try{const {data}=await sb.from("prati
   const empty=!(PR.co&&PR.co.tgts&&PR.co.tgts.some(x=>tgtInfo(x)));const takeR=r&&r.co&&(empty||(PR._at?(r._at||0)>PR._at:rich(r)>=rich(PR)));
   if(takeR){PR=r;savePR(true);if(!location.hash||location.hash==="#")route()}else if(PR.co){if(!PR._at)PR._at=Date.now();savePR(true);pushPR()}}catch(e){}}
 // ---------- mise à jour automatique (app de l'écran d'accueil comprise) ----------
-const APPVER="1796108163";
+const APPVER="1796111293";
 async function checkVer(){try{const t=await (await fetch(location.pathname+"?cv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPVER="(\d+)"/);if(m&&m[1]!==APPVER&&!(PS&&PS.run)&&!PA){location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}
 setTimeout(checkVer,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVer();pullPR()}});
 // ---------- scanner un QR code pour relier l'appareil ----------
