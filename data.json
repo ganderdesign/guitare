@@ -2366,6 +2366,376 @@
     }
    ],
    "note": "Le riff est remplacé par les accords E et D. Solo en blues de E, omis. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Beatles",
+   "t": "While My Guitar Gently Weeps",
+   "key": "Am",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Pop"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Am Am/G D/F# F | Am G D E | Am Am/G D/F# F | Am G C E"
+    },
+    {
+     "s": "Refrain",
+     "c": "A C#m F#m C#m | Bm E (×2)"
+    },
+    {
+     "s": "Solo",
+     "c": "Grille du couplet"
+    }
+   ],
+   "bpm": 114,
+   "note": "Refrain en A majeur. Basses descendantes jouables en Am G D F. Intro non relevée. Grille à vérifier en répétition.",
+   "groove": "ballade"
+  },
+  {
+   "a": "Pixies",
+   "t": "Where Is My Mind?",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E C#m G# A (×4)"
+    },
+    {
+     "s": "Couplet",
+     "c": "E C#m G# A"
+    },
+    {
+     "s": "Refrain",
+     "c": "E C#m G# A"
+    },
+    {
+     "s": "Outro",
+     "c": "E C#m G# A (jusqu'à la fin)"
+    }
+   ],
+   "bpm": 81,
+   "note": "Même boucle tout le morceau. Variante courante : C Am E F avec capo 4.",
+   "groove": "rock"
+  },
+  {
+   "a": "Crosby, Stills, Nash & Young",
+   "t": "Ohio",
+   "key": "Dm",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Folk"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Dm F C (×4)"
+    },
+    {
+     "s": "Couplet",
+     "c": "Dm F C (×4)"
+    },
+    {
+     "s": "Pont",
+     "c": "Gm7 C (×4)"
+    },
+    {
+     "s": "Refrain",
+     "c": "Dm F C"
+    },
+    {
+     "s": "Outro",
+     "c": "Dm F C (en boucle)"
+    }
+   ],
+   "note": "Gm7 jouable en Gm. Accordage en drop D possible (non confirmé). Grille à vérifier en répétition.",
+   "groove": "rock"
+  },
+  {
+   "a": "The Verve",
+   "t": "Lucky Man",
+   "key": "D",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Pop"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "G D Asus4 (×8)"
+    },
+    {
+     "s": "Couplet",
+     "c": "G D Asus4 | Asus4 G | G D Asus4"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "Em | G | D Asus4"
+    },
+    {
+     "s": "Refrain",
+     "c": "G D Asus4 | G D Asus4"
+    },
+    {
+     "s": "Outro",
+     "c": "G D Asus4 (fondu)"
+    }
+   ],
+   "note": "Grille simplifiée (pont central omis ; sus2 souvent ajoutés). Grille à vérifier en répétition.",
+   "groove": "rock"
+  },
+  {
+   "a": "Green Day",
+   "t": "Basket Case",
+   "key": "Eb",
+   "capo": 0,
+   "styles": [
+    "Rock",
+    "Punk"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "E B | C#m G#m | A E B"
+    },
+    {
+     "s": "Refrain",
+     "c": "A B E"
+    }
+   ],
+   "bpm": 170,
+   "note": "Accordage un demi-ton plus bas (Eb) : formes en E, power chords. Pont et outro non relevés. Grille à vérifier en répétition.",
+   "groove": "rock"
+  },
+  {
+   "a": "Steppenwolf",
+   "t": "Born To Be Wild",
+   "key": "E",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "E (riff)"
+    },
+    {
+     "s": "Couplet",
+     "c": "E (riff)"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "G A E | G A E | G A E G A E"
+    },
+    {
+     "s": "Refrain",
+     "c": "E | G | A G E | E D E D | E D E D"
+    },
+    {
+     "s": "Solo (orgue)",
+     "c": "E"
+    }
+   ],
+   "bpm": 145,
+   "note": "Riff réduit à E5. Grille à vérifier en répétition.",
+   "groove": "rock"
+  },
+  {
+   "a": "Creedence Clearwater Revival",
+   "t": "Fortunate Son",
+   "key": "G",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "G F | C G | G F | C G"
+    },
+    {
+     "s": "Refrain",
+     "c": "G D C G | G D C G"
+    }
+   ],
+   "bpm": 134,
+   "note": "Intro au riff sur G non relevée. D7 et C7 possibles au refrain. Grille à vérifier en répétition.",
+   "groove": "rock"
+  },
+  {
+   "a": "U2",
+   "t": "Sunday Bloody Sunday",
+   "key": "Bm",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro / riff",
+     "c": "Bm D G6"
+    },
+    {
+     "s": "Couplet",
+     "c": "Bm D G"
+    },
+    {
+     "s": "How long…",
+     "c": "D Em | D Em"
+    },
+    {
+     "s": "Refrain",
+     "c": "Bm D G"
+    }
+   ],
+   "bpm": 100,
+   "note": "Riff arpégé remplacé par les accords. Original probablement accordé un demi-ton plus bas (Bbm), à confirmer. Grille à vérifier en répétition.",
+   "groove": "rock"
+  },
+  {
+   "a": "Tom Petty",
+   "t": "Free Fallin'",
+   "key": "F",
+   "capo": 3,
+   "styles": [
+    "Rock",
+    "Folk"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D | G | D | A (×2)"
+    },
+    {
+     "s": "Couplet",
+     "c": "D | G | D | A (en boucle)"
+    },
+    {
+     "s": "Refrain",
+     "c": "D | G | D | A (en boucle)"
+    },
+    {
+     "s": "Fin",
+     "c": "D"
+    }
+   ],
+   "note": "Capo 3, formes de D. Variantes Dsus4 et Asus4. Grille à vérifier en répétition.",
+   "groove": "ballade"
+  },
+  {
+   "a": "Bob Dylan",
+   "t": "Knockin' On Heaven's Door",
+   "key": "G",
+   "capo": 0,
+   "styles": [
+    "Folk",
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "G | D | Am | Am | G | D | C | C"
+    },
+    {
+     "s": "Couplet",
+     "c": "G D Am | G D C (×2)"
+    },
+    {
+     "s": "Refrain",
+     "c": "G D Am | G D C (×2)"
+    }
+   ],
+   "bpm": 69,
+   "note": "Am souvent joué en Am7.",
+   "groove": "ballade"
+  },
+  {
+   "a": "The Who",
+   "t": "Behind Blue Eyes",
+   "key": "Em",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Esus4 (arpège)"
+    },
+    {
+     "s": "Couplet",
+     "c": "Em | G | D | C | A"
+    },
+    {
+     "s": "2e partie",
+     "c": "C D | G | C D | E | Bm | C | D | A"
+    },
+    {
+     "s": "Pont rapide",
+     "c": "E Bm A | E Bm A | E Bm G D | Bm A D | Bm A E"
+    },
+    {
+     "s": "Fin",
+     "c": "Em | G | D | C | A"
+    }
+   ],
+   "note": "Pont en E. Grille simplifiée (Dsus4, Cadd9, Asus2 retirés ; transition du pont non relevée). Grille à vérifier en répétition.",
+   "groove": "ballade"
+  },
+  {
+   "a": "The Troggs",
+   "t": "Wild Thing",
+   "key": "A",
+   "capo": 0,
+   "styles": [
+    "Rock"
+   ],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "A D | E"
+    },
+    {
+     "s": "Couplet / refrain",
+     "c": "A D | E D (en boucle) | A D | E"
+    },
+    {
+     "s": "Pont",
+     "c": "G A | G A"
+    },
+    {
+     "s": "Solo",
+     "c": "A D | E D (en boucle)"
+    },
+    {
+     "s": "Fin",
+     "c": "A D | E D | A"
+    }
+   ],
+   "bpm": 103,
+   "note": "D joué en anticipation. Pont parfois joué sur un riff en A. Grille à vérifier en répétition.",
+   "groove": "rock"
   }
  ]
 }
