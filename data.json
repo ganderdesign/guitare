@@ -1802,13 +1802,29 @@
   {
    "a": "Metallica",
    "t": "Nothing Else Matters",
-   "key": "",
+   "key": "Em",
    "capo": 0,
    "styles": [],
    "versions": [],
-   "grid": [],
-   "note": "Grille à relever.",
-   "checked": "2026-11-29",
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Em | Am | C | D | Em"
+    },
+    {
+     "s": "Couplet",
+     "c": "Em D C | Em D C | Em D C | G B7 Em"
+    },
+    {
+     "s": "Refrain",
+     "c": "D C A | D C A | D C A | Em"
+    },
+    {
+     "s": "Solo",
+     "c": "Em D C | Em D C | G B7 | Em"
+    }
+   ],
+   "note": "Mesure 6/8, arpèges. Sans les add9, Dsus4, Cadd2. Grille à vérifier en répétition.",
    "bpm": 142,
    "groove": "click",
    "sig": 6
@@ -1820,9 +1836,29 @@
    "capo": 0,
    "styles": [],
    "versions": [],
-   "grid": [],
-   "note": "Grille à relever.",
-   "checked": "2026-11-29",
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "A7 | Dm | F | Dm"
+    },
+    {
+     "s": "Couplet",
+     "c": "A7 Dm | A7 F | C A7 | Dm C"
+    },
+    {
+     "s": "Refrain",
+     "c": "C F | Bbm F | C F | Bbm"
+    },
+    {
+     "s": "Interlude",
+     "c": "A7 | Dm | F | Dm"
+    },
+    {
+     "s": "Outro",
+     "c": "A7 | Dm | F | Dm (en boucle)"
+    }
+   ],
+   "note": "Riff principal non noté. Une source donne Cmaj7 à la place de Bbm. Grille à vérifier en répétition.",
    "bpm": 120,
    "groove": "rock"
   },
@@ -2736,6 +2772,258 @@
    "bpm": 103,
    "note": "D joué en anticipation. Pont parfois joué sur un riff en A. Grille à vérifier en répétition.",
    "groove": "rock"
+  },
+  {
+   "a": "The Kinks",
+   "t": "You Really Got Me",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "F G | F G"
+    },
+    {
+     "s": "Couplet",
+     "c": "F G | F G | F G | F G | G A | G A | C D | C D"
+    },
+    {
+     "s": "Refrain",
+     "c": "C D | C D | C D"
+    },
+    {
+     "s": "Solo",
+     "c": "F G | F G"
+    }
+   ],
+   "bpm": null,
+   "note": "Power chords (F5 G5…). Le single original sonnerait un demi-ton plus haut (F# G#). Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Rolling Stones",
+   "t": "(I Can't Get No) Satisfaction",
+   "key": "E",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro (riff)",
+     "c": "E D | E D"
+    },
+    {
+     "s": "Couplet « I can't get no »",
+     "c": "E A | E A | E B7 | E A"
+    },
+    {
+     "s": "Refrain (riff)",
+     "c": "E D | E D"
+    }
+   ],
+   "bpm": 137,
+   "note": "Couplet « When I'm driving » non confirmé par deux sources. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Elvis Presley",
+   "t": "Suspicious Minds",
+   "key": "G",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "G C | D C G | G C | D C D C | Bm D7"
+    },
+    {
+     "s": "Refrain",
+     "c": "C G | Bm C | D | Em Bm | C D"
+    },
+    {
+     "s": "Pont",
+     "c": "Em Bm | C | D | Em Bm | C | D"
+    }
+   ],
+   "bpm": null,
+   "note": "Fin du 2e refrain : C B7 (B7sus4 selon une source). Fin du pont variable selon les sources. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Stevie Wonder",
+   "t": "Isn't She Lovely",
+   "key": "E",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "C#m7 F#9 | B11 E"
+    },
+    {
+     "s": "Couplet",
+     "c": "C#m7 F#9 | B11 E"
+    },
+    {
+     "s": "Refrain",
+     "c": "Amaj7 | G#7b9 G#7 | C#m7 F#9 | B11 E"
+    },
+    {
+     "s": "Outro",
+     "c": "C#m7 F#9 | B11 E (en boucle)"
+    }
+   ],
+   "bpm": 119,
+   "note": "Variante courante : formes de C avec capo 4 (Am7 D9 F/G C). Mesure 12/8."
+  },
+  {
+   "a": "Tears For Fears",
+   "t": "Everybody Wants To Rule The World",
+   "key": "D",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Dmaj7 G/D | Dmaj7 G/D"
+    },
+    {
+     "s": "Couplet",
+     "c": "Dmaj7 G/D | Dmaj7 G/D"
+    },
+    {
+     "s": "Refrain",
+     "c": "Em F#m | G F#m | Em F#m | G A"
+    },
+    {
+     "s": "Pont",
+     "c": "G D | A"
+    }
+   ],
+   "bpm": 112,
+   "note": "Ordre des accords du pont incertain (G D A ou D A G). Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Cure",
+   "t": "Inbetween Days",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "A D | A D"
+    },
+    {
+     "s": "Couplet",
+     "c": "A D | A D | A D | A D"
+    },
+    {
+     "s": "Refrain",
+     "c": "Bm E | Bm E | A D"
+    }
+   ],
+   "bpm": null,
+   "note": "D peut être joué Dmaj7, Bm en Bm9. Variante : formes G C / Am D avec capo 2. Grille à vérifier en répétition."
+  },
+  {
+   "a": "David Bowie",
+   "t": "\"Heroes\" - 2017 Remaster",
+   "key": "D",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D G | D G"
+    },
+    {
+     "s": "Couplet",
+     "c": "D G | D G | D G | D G"
+    },
+    {
+     "s": "Outro",
+     "c": "D G D | G D | G D | G"
+    }
+   ],
+   "bpm": 113,
+   "note": "Montée « We can be heroes » à relever : sources divergentes (C D | Am Em D | C G D, ou Amaj7 G D). Grille à vérifier en répétition."
+  },
+  {
+   "a": "Bryan Adams",
+   "t": "Summer Of '69 - MTV Unplugged Version",
+   "key": "D",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D A | D A"
+    },
+    {
+     "s": "Couplet",
+     "c": "D A | D A | D A | D A"
+    },
+    {
+     "s": "Refrain",
+     "c": "Bm A | D G | Bm A | D G | Bm A | D A"
+    },
+    {
+     "s": "Pont",
+     "c": "F Bb | C Bb | F Bb | C"
+    }
+   ],
+   "bpm": 139,
+   "note": "Unplugged : D et A joués en arpèges avec sus2/sus4. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Billy Idol",
+   "t": "Dancing With Myself",
+   "key": "E",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "E A | B A"
+    },
+    {
+     "s": "Refrain",
+     "c": "E A | B A"
+    },
+    {
+     "s": "Solo",
+     "c": "E A | B A"
+    }
+   ],
+   "bpm": 179,
+   "note": "B parfois joué Badd11. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Travis",
+   "t": "Sing",
+   "key": "F#m",
+   "capo": 2,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Em Am | Am Em | Em Am | Am Em"
+    },
+    {
+     "s": "Refrain",
+     "c": "G D | Am | G D | Am"
+    }
+   ],
+   "bpm": 82,
+   "note": "Formes en Em, capo 2 (sonne F#m). Intro et pont sur la grille du couplet selon une source. Grille à vérifier en répétition."
   }
  ]
 }
