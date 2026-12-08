@@ -3024,6 +3024,229 @@
    ],
    "bpm": 82,
    "note": "Formes en Em, capo 2 (sonne F#m). Intro et pont sur la grille du couplet selon une source. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Eddie Vedder",
+   "t": "Society",
+   "key": "Bm",
+   "capo": 2,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "Am"
+    },
+    {
+     "s": "Couplet",
+     "c": "C G C | C F G | F G Am | F G Am"
+    },
+    {
+     "s": "Refrain",
+     "c": "F C G Am"
+    }
+   ],
+   "note": "Capo 2, formes de Am (sonne Bm). Solo sur la grille du refrain. Fin sur C. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Peter Frampton",
+   "t": "Show Me The Way",
+   "key": "D",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "D Bm Bb C"
+    }
+   ],
+   "bpm": 128,
+   "note": "Grille partielle : seule l'intro concorde selon les sources (D Dmaj7 Bm Bb C). Couplet et refrain non relevés. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Britney Spears",
+   "t": "...Baby One More Time",
+   "key": "Cm",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Refrain",
+     "c": "Cm G Eb Fm G"
+    }
+   ],
+   "bpm": 93,
+   "note": "Grille partielle : seul l'enchaînement du refrain concorde selon les sources. Variante : capo 3, formes de Am (Am E C Dm E). Couplet non relevé (sources divergentes). Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "The Rolling Stones",
+   "t": "Can't You Hear Me Knocking - 2009 Mix",
+   "key": "G",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Refrain",
+     "c": "G F C G"
+    }
+   ],
+   "note": "Grille partielle : couplet et jam final non concordants selon les sources. Original en open G (Keith Richards). Grille à vérifier en répétition."
+  },
+  {
+   "a": "Jimi Hendrix",
+   "t": "Little Wing",
+   "key": "Em",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Em G Am Em | Bm Am C | G F C D"
+    }
+   ],
+   "note": "Accordage un demi-ton plus bas (sonne D#m). Même grille tout le morceau. Enrichissements et ornements omis. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "AC/DC",
+   "t": "Whole Lotta Rosie",
+   "key": "A",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "A5 D5 (riff)"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "F D"
+    },
+    {
+     "s": "Refrain",
+     "c": "A G A G A G"
+    }
+   ],
+   "bpm": 160,
+   "note": "Couplet sur le riff en A. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Liam Gallagher",
+   "t": "Champagne Supernova - MTV Unplugged Live at Hull City Hall",
+   "key": "A",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "Asus2 Asus2/G Asus2/F# E"
+    },
+    {
+     "s": "Refrain",
+     "c": "A G F#m6 E"
+    },
+    {
+     "s": "Pont",
+     "c": "G A G D E"
+    }
+   ],
+   "note": "1er refrain sur la grille du couplet. Solo : A G F#m6 F G. Version unplugged non vérifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Neil Young",
+   "t": "Cinnamon Girl - 2009 Remaster",
+   "key": "D",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "D Am7 C G"
+    },
+    {
+     "s": "Pont",
+     "c": "C Gm7"
+    }
+   ],
+   "bpm": 105,
+   "note": "Accordage double drop D (D A D G B D). Riff d'intro non relevé ; fin du pont notée A ou Am7 selon les sources. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Duran Duran",
+   "t": "Ordinary World - Acoustic",
+   "key": "C#m",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "C#m7 E F#7sus4"
+    },
+    {
+     "s": "Pré-refrain",
+     "c": "C#m G#m D#7 E"
+    },
+    {
+     "s": "Refrain",
+     "c": "B F#m D A/C# E"
+    }
+   ],
+   "bpm": 70,
+   "note": "Refrain en B. Enrichissements (add9, sus) simplifiés. Version acoustique non vérifiée. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Blur",
+   "t": "Parklife",
+   "key": "E",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Refrain",
+     "c": "E Bb B | E Bb B"
+    }
+   ],
+   "bpm": 139,
+   "note": "Grille partielle : seule l'ouverture du refrain concorde selon les sources. Couplet sur E Esus4 selon une source. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Blur",
+   "t": "Coffee & TV",
+   "key": "E",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Couplet",
+     "c": "B A E | G F | Bb C#"
+    },
+    {
+     "s": "Refrain",
+     "c": "C#m B A | C#m E | A D"
+    }
+   ],
+   "bpm": 122,
+   "note": "Refrain en C#m. A parfois noté Am dans le couplet. Solo et outro non relevés. Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Bruce Springsteen",
+   "t": "Born to Run",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-12-08"
   }
  ]
 }
