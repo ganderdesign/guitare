@@ -955,7 +955,7 @@
   {
    "a": "The Libertines",
    "t": "Night of the Hunter",
-   "key": "",
+   "key": "A",
    "capo": 0,
    "styles": [
     "Rock"
@@ -967,9 +967,17 @@
      "yt": "hbJlQfPZvJQ"
     }
    ],
-   "grid": [],
-   "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "F#m (×4) | A Dmaj7 A Dmaj7 | C#7 F#m"
+    },
+    {
+     "s": "Couplet",
+     "c": "A Dmaj7 A Dmaj7 | A E F E F | F#m A Dmaj7 A Dmaj7 A | E F E F"
+    }
+   ],
+   "note": "Refrain et pont à relever (une seule source). Grille simplifiée. Grille à vérifier en répétition."
   },
   {
    "a": "U2",
@@ -1655,7 +1663,7 @@
    ],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-12-10"
   },
   {
    "a": "Roger Glover",
@@ -1731,7 +1739,7 @@
    "versions": [],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-12-10"
   },
   {
    "a": "Low",
@@ -1741,8 +1749,8 @@
    "styles": [],
    "versions": [],
    "grid": [],
-   "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "note": "Grille à relever. Une seule source trouvée (Ultimate Guitar), pas de seconde source concordante.",
+   "checked": "2026-12-10"
   },
   {
    "a": "Low",
@@ -1753,7 +1761,7 @@
    "versions": [],
    "grid": [],
    "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "checked": "2026-12-10"
   },
   {
    "a": "Low",
@@ -1763,8 +1771,8 @@
    "styles": [],
    "versions": [],
    "grid": [],
-   "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "note": "Grille à relever. Une seule source trouvée (Ultimate Guitar), pas de seconde source concordante.",
+   "checked": "2026-12-10"
   },
   {
    "a": "Khruangbin",
@@ -1785,8 +1793,8 @@
    "styles": [],
    "versions": [],
    "grid": [],
-   "note": "Grille à relever.",
-   "checked": "2026-11-29"
+   "note": "Grille à relever. Une seule transcription trouvée (Ultimate Guitar, recopiée sur Recifra).",
+   "checked": "2026-12-10"
   },
   {
    "a": "Puddle Of Mudd",
@@ -3374,6 +3382,81 @@
    "grid": [],
    "note": "Grille à relever.",
    "checked": "2026-12-09"
+  },
+  {
+   "a": "Supertramp",
+   "t": "Give a little bit",
+   "key": "D",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [
+    {
+     "s": "Intro",
+     "c": "A7 D A7 D G (×4)"
+    },
+    {
+     "s": "Couplet",
+     "c": "D A7 D G A G A | D A7 D G A G A"
+    },
+    {
+     "s": "Pont",
+     "c": "Bm Esus4 E | G Bm A D"
+    },
+    {
+     "s": "Solo sax",
+     "c": "F#m Bm F#m Bm | F#m G C G | A7 D"
+    },
+    {
+     "s": "Fin",
+     "c": "C G C G A D | A7 D (×3)"
+    }
+   ],
+   "note": "Grille simplifiée. Grille à vérifier en répétition."
+  },
+  {
+   "a": "Low",
+   "t": "Fly",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever. Seule une tablature de riff trouvée.",
+   "checked": "2026-12-10"
+  },
+  {
+   "a": "Low",
+   "t": "Always Trying to Work It Out",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever. Une seule source trouvée (Ultimate Guitar), pas de seconde source concordante.",
+   "checked": "2026-12-10"
+  },
+  {
+   "a": "Guided By Voices",
+   "t": "A Good Flying Bird",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever.",
+   "checked": "2026-12-10"
+  },
+  {
+   "a": "Kaiak",
+   "t": "Basket Case - Acoustic Version",
+   "key": "",
+   "capo": 0,
+   "styles": [],
+   "versions": [],
+   "grid": [],
+   "note": "Grille à relever. Reprise de Green Day : tonalité de cette version non confirmée.",
+   "checked": "2026-12-10"
   }
  ]
 }
